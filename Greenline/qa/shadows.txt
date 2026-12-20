@@ -1,0 +1,18 @@
+front:setpos_exact 3094 1280 582;setang -9 0 0
+frontblue:setpos_exact -3094 -1280 582;setang -9 -180 0
+turn:setpos_exact 3079 960 531;setang 0.5 115 0
+corner:setpos_exact 3091 941 550;setang -4 136 0
+early:setpos_exact 2912.64 799.33 573.03;setang 0.88 36 0
+seam:setpos_exact 2918.64 829.33 573.03;setang 0.88 36 0
+fromspawn:setpos_exact 4144 860 576;setang -3 153 0
+slopes:setpos_exact 3904 700 576;setang 12 149 0
+reverse:setpos_exact 3848 1760 646;setang 4 -135 0
+landing:setpos_exact 3458 1552 627;setang 32 -55 0
+supply:setpos_exact 3292 1028 531;setang 6 -116 0
+low:setpos_exact 3138 1310 484;setang -10 -29 0
+right:setpos_exact 3440 1000 536;setang 12 -46 0
+left:setpos_exact 3440 1560 536;setang 12 46 0
+pipeface:setpos_exact 3575 940 950;setang -15 -63 0
+upper:setpos_exact 3670 1160 920;setang -11 -34 0
+passage:setpos_exact 3739 893 586;setang -8 -34 0
+

@@ -1,0 +1,2372 @@
+{
+  "sha": "c7b52734b252bb521cd22e8243bca6f81dd3ab41",
+  "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/c7b52734b252bb521cd22e8243bca6f81dd3ab41",
+  "tree": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0680efb7f1b819ecffb9b048723b0079783ec11",
+      "size": 308,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e0680efb7f1b819ecffb9b048723b0079783ec11"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2e9c0fdf80e04db02b348a999ff0efdf8334f4fa",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/2e9c0fdf80e04db02b348a999ff0efdf8334f4fa"
+    },
+    {
+      "path": ".github/CODE_OF_CONDUCT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bddf01be3f11f462d2d3af574deb9d4cd62958f",
+      "size": 5236,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5bddf01be3f11f462d2d3af574deb9d4cd62958f"
+    },
+    {
+      "path": ".github/CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb9e49c488fc57c8407695595d343ef66cd687c5",
+      "size": 11613,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/eb9e49c488fc57c8407695595d343ef66cd687c5"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6545c7b7994bc7a21e6d3abd4322f59a43e955e6",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/6545c7b7994bc7a21e6d3abd4322f59a43e955e6"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "085aeb45fbada0031751a129ec8e2f33f3c4bddb",
+      "size": 757,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/085aeb45fbada0031751a129ec8e2f33f3c4bddb"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d056dab31ad861b70f4e186aafad60f0c45e95a",
+      "size": 171,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1d056dab31ad861b70f4e186aafad60f0c45e95a"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f6af4b08673e5e114f3a68e11e820417917b532",
+      "size": 625,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8f6af4b08673e5e114f3a68e11e820417917b532"
+    },
+    {
+      "path": ".github/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "014ef8650ef6407a778dff05b37335490264f588",
+      "size": 3763,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/014ef8650ef6407a778dff05b37335490264f588"
+    },
+    {
+      "path": ".github/SUPPORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc2a4fd97f0da3e55aa7077f5dd3eb2cb0550bd1",
+      "size": 331,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/dc2a4fd97f0da3e55aa7077f5dd3eb2cb0550bd1"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d08e261a2ae9d87844cc5092013cf01f98b301d",
+      "size": 536,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0d08e261a2ae9d87844cc5092013cf01f98b301d"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a4645cf0fef255870d3b6ae37a3c8c652d1bb38f",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/a4645cf0fef255870d3b6ae37a3c8c652d1bb38f"
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec831b10961995127d2a7686fbfa18795cc38d19",
+      "size": 2641,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ec831b10961995127d2a7686fbfa18795cc38d19"
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aeff6b669f7a96532aabc9412b40a8d33e2b4b6c",
+      "size": 1994,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/aeff6b669f7a96532aabc9412b40a8d33e2b4b6c"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90eb61335324085c35d1c5f4825ac14b01e92df5",
+      "size": 1278,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/90eb61335324085c35d1c5f4825ac14b01e92df5"
+    },
+    {
+      "path": ".github/workflows/repo.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdc6e65e7714db7a41e92f114588b8559889900c",
+      "size": 336,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/fdc6e65e7714db7a41e92f114588b8559889900c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aafbd22645eb07cb119197508eb58c1fd1bc5a08",
+      "size": 500,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/aafbd22645eb07cb119197508eb58c1fd1bc5a08"
+    },
+    {
+      "path": ".remarkrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa75148b45ab2b87883f1807f523a1632f4fe005",
+      "size": 2557,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/fa75148b45ab2b87883f1807f523a1632f4fe005"
+    },
+    {
+      "path": "LICENSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25a1c452b83e82ada4af9dce2f22f6bea017c2ae",
+      "size": 1072,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/25a1c452b83e82ada4af9dce2f22f6bea017c2ae"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2b9dca82e338238eb576107800a2ebb656d2e13",
+      "size": 1099,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/a2b9dca82e338238eb576107800a2ebb656d2e13"
+    },
+    {
+      "path": "config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f255f4851258cca6d35a312848f8536897d97e88",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/f255f4851258cca6d35a312848f8536897d97e88"
+    },
+    {
+      "path": "config/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3dcb628f44c16e1fa7853f282ae99a477ece33",
+      "size": 1845,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2f3dcb628f44c16e1fa7853f282ae99a477ece33"
+    },
+    {
+      "path": "config/addons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "da3bc0e7697ed27f0da08503df389b9a76843198",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/da3bc0e7697ed27f0da08503df389b9a76843198"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-footsteps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f5e074b2462f46782e978c240c933d3f0c32a6bc",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/f5e074b2462f46782e978c240c933d3f0c32a6bc"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-footsteps/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "704f59b83575425bed6393228cd39fb0b93b2eda",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/704f59b83575425bed6393228cd39fb0b93b2eda"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-footsteps/scripts/surfaceproperties.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dbdee2fab0e1a423b27668e0865eda7873ff197",
+      "size": 442,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8dbdee2fab0e1a423b27668e0865eda7873ff197"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-footsteps/scripts/surfaceproperties_manifest.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b05248365dc794ecb8b223fbbed705f02f81ed98",
+      "size": 72,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/b05248365dc794ecb8b223fbbed705f02f81ed98"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-pyroland",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6808d95afb19691dae4f5fbe0f0fb89a0c5c9314",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/6808d95afb19691dae4f5fbe0f0fb89a0c5c9314"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-pyroland/cfg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e9f9083b930e42ea52f15ecc82c8c6ed802d46cb",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/e9f9083b930e42ea52f15ecc82c8c6ed802d46cb"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-pyroland/cfg/mtp.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d9ec1b4543cfecc2a4a8374e343e64bfa1fe2e0",
+      "size": 36,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0d9ec1b4543cfecc2a4a8374e343e64bfa1fe2e0"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-soundscapes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f67971de7b3e13656744063b367a697cc3007740",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/f67971de7b3e13656744063b367a697cc3007740"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-soundscapes/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9819b8fffcaf4e0af368dfc4270bb85da92cc6c",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/a9819b8fffcaf4e0af368dfc4270bb85da92cc6c"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-soundscapes/scripts/birds.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8466b6a6ca042f8bf3435e488a7e802fb715282",
+      "size": 10,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/b8466b6a6ca042f8bf3435e488a7e802fb715282"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-soundscapes/scripts/soundscapes_manifest.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21ea984e5d22691508518789daecf70521e90932",
+      "size": 25,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/21ea984e5d22691508518789daecf70521e90932"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-tutorial",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "65a4c4656d82c2e6b16892e8d469dca0dd776694",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/65a4c4656d82c2e6b16892e8d469dca0dd776694"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-tutorial/media",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6e5b962a14e41748f4cfdb6aac98a9d73c561f88",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/6e5b962a14e41748f4cfdb6aac98a9d73c561f88"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-no-tutorial/media/viewed.res",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d3cb9d2375a0399b76376b27bc0ab1df4d7807c6",
+      "size": 7074,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d3cb9d2375a0399b76376b27bc0ab1df4d7807c6"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-override-1",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2c445bb04dda78e9969eabe152368942c192ab9b",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/2c445bb04dda78e9969eabe152368942c192ab9b"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-override-1/dxsupport_override.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7169fed6a0a0e114f7b5fda945712e0bb9ae0995",
+      "size": 2799,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7169fed6a0a0e114f7b5fda945712e0bb9ae0995"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-override-2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f904186d0cb85493fc5bba100b75f7f3d10b5513",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/f904186d0cb85493fc5bba100b75f7f3d10b5513"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-override-2/dxsupport_override.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "420b31baf3f84b7aadd5425982ea15b3dbd07cec",
+      "size": 2823,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/420b31baf3f84b7aadd5425982ea15b3dbd07cec"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-override-3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b3ae6721667df272c2f199df62c06c49d8de0581",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/b3ae6721667df272c2f199df62c06c49d8de0581"
+    },
+    {
+      "path": "config/addons/mastercomfig-addon-override-3/dxsupport_override.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "940499696b2b28cc9fb94e5e71fc6b6d4ba78b24",
+      "size": 2823,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/940499696b2b28cc9fb94e5e71fc6b6d4ba78b24"
+    },
+    {
+      "path": "config/cfg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ccfaa819d3d38e5f931b4684083a7baf0e03288f",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/ccfaa819d3d38e5f931b4684083a7baf0e03288f"
+    },
+    {
+      "path": "config/cfg/addons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bd3596b8b99356f5e07e8db167379ceb474187ff",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/bd3596b8b99356f5e07e8db167379ceb474187ff"
+    },
+    {
+      "path": "config/cfg/addons/flat-mouse.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c2e7ae472a5400c391497d404f084e7692438f7",
+      "size": 576,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8c2e7ae472a5400c391497d404f084e7692438f7"
+    },
+    {
+      "path": "config/cfg/addons/lowmem.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f451845eaf818a41bd3a665956d316e6ae5ff25",
+      "size": 504,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4f451845eaf818a41bd3a665956d316e6ae5ff25"
+    },
+    {
+      "path": "config/cfg/addons/no-footsteps.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fa4b36478d75cdf22606a1aa1f08ea5fdf5c1e2",
+      "size": 56,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4fa4b36478d75cdf22606a1aa1f08ea5fdf5c1e2"
+    },
+    {
+      "path": "config/cfg/addons/no-pyroland.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "997df35c9eebc26e60e14ff79410210fcc685a72",
+      "size": 54,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/997df35c9eebc26e60e14ff79410210fcc685a72"
+    },
+    {
+      "path": "config/cfg/addons/no-soundscapes.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a68919919c9c587406ec11d3aa8005906afd7351",
+      "size": 106,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/a68919919c9c587406ec11d3aa8005906afd7351"
+    },
+    {
+      "path": "config/cfg/addons/no-tutorial.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd1ea9a84a2bac2693bd4da44c646e78265b63c1",
+      "size": 1826,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/cd1ea9a84a2bac2693bd4da44c646e78265b63c1"
+    },
+    {
+      "path": "config/cfg/addons/null-canceling-movement.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e461cd008d64e2970e20268f8f82295fc582be05",
+      "size": 537,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e461cd008d64e2970e20268f8f82295fc582be05"
+    },
+    {
+      "path": "config/cfg/addons/override-1.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "302ea4de8a460eaeaa586305e76af4dbb5224720",
+      "size": 69,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/302ea4de8a460eaeaa586305e76af4dbb5224720"
+    },
+    {
+      "path": "config/cfg/addons/override-2.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d010e676f92ffb07b8c760002b4144ead66e1b4",
+      "size": 75,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/6d010e676f92ffb07b8c760002b4144ead66e1b4"
+    },
+    {
+      "path": "config/cfg/addons/override-3.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "005db2a3084aa6cebad45027af52d9e9d94582ff",
+      "size": 85,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/005db2a3084aa6cebad45027af52d9e9d94582ff"
+    },
+    {
+      "path": "config/cfg/addons/transparent-viewmodels.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "752e2cbc0f254bce3383376802b2a48688cea089",
+      "size": 398,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/752e2cbc0f254bce3383376802b2a48688cea089"
+    },
+    {
+      "path": "config/cfg/presets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "89cf9ddaf2c53fd8b7e1e9f640050c0468efddc1",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/89cf9ddaf2c53fd8b7e1e9f640050c0468efddc1"
+    },
+    {
+      "path": "config/cfg/presets/destitute.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e27c128555d36ffa38d21d290b9a4fe04782bd0",
+      "size": 3198,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3e27c128555d36ffa38d21d290b9a4fe04782bd0"
+    },
+    {
+      "path": "config/cfg/presets/high.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "432192de467fd72438450d60bfeea0fd24989cb7",
+      "size": 547,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/432192de467fd72438450d60bfeea0fd24989cb7"
+    },
+    {
+      "path": "config/cfg/presets/low.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5915415bf8e8ba9e51f374aa1be232010e631024",
+      "size": 782,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5915415bf8e8ba9e51f374aa1be232010e631024"
+    },
+    {
+      "path": "config/cfg/presets/medium.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1d58cc60b6ab81f0c99c18053c0ca0825423d18",
+      "size": 553,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e1d58cc60b6ab81f0c99c18053c0ca0825423d18"
+    },
+    {
+      "path": "config/cfg/presets/ultra.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1095573164e1123b567b1bad9f683a62cff3f46d",
+      "size": 557,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1095573164e1123b567b1bad9f683a62cff3f46d"
+    },
+    {
+      "path": "config/mastercomfig",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "48d296b1bb5ee6ea09efd13ae40b6b4c206ff843",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/48d296b1bb5ee6ea09efd13ae40b6b4c206ff843"
+    },
+    {
+      "path": "config/mastercomfig/cfg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1a88e71f4215a7659734fd22d1987b78e67a1b13",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/1a88e71f4215a7659734fd22d1987b78e67a1b13"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "30197a8d23f3f9fdff86254164ff6d47ab9ed85d",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/30197a8d23f3f9fdff86254164ff6d47ab9ed85d"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/comfig.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3af4e4b4109326a8bafe14d2fb411df255890e5",
+      "size": 111278,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f3af4e4b4109326a8bafe14d2fb411df255890e5"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/define_presets.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc29846cb388a66f6bec3eb0187660cf12b53e66",
+      "size": 776,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/fc29846cb388a66f6bec3eb0187660cf12b53e66"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/destitute_reset.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0787e5ca1c75652fc35f6c212f72a49e68c2a4fb",
+      "size": 405,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0787e5ca1c75652fc35f6c212f72a49e68c2a4fb"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/echo.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "548ddc6d0b756013567455503ef718442f3b2115",
+      "size": 2232,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/548ddc6d0b756013567455503ef718442f3b2115"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/finalize.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06c6b04298d4ed278ed5ce8f56b621e0a25c42a2",
+      "size": 289,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/06c6b04298d4ed278ed5ce8f56b621e0a25c42a2"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/game_overrides.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce373963bb8c4a3bf935e9a9d46d98dd7e308eb5",
+      "size": 788,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ce373963bb8c4a3bf935e9a9d46d98dd7e308eb5"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/legacy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cdcbdb212654c6caa7fb30aa2a03d1ba5abf2f2b",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/cdcbdb212654c6caa7fb30aa2a03d1ba5abf2f2b"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/legacy/opengl.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e23d174668437639738445d36630a9e34f3cea90",
+      "size": 667,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e23d174668437639738445d36630a9e34f3cea90"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/legacy_tweaks.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea7662768996a707985e52bc22f8e8637cf4a959",
+      "size": 380,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ea7662768996a707985e52bc22f8e8637cf4a959"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/mm_override.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21a4f4b931dd2e0cb5f9dcee36bcbdf81f2143bc",
+      "size": 1306,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/21a4f4b931dd2e0cb5f9dcee36bcbdf81f2143bc"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/module_levels.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e01a11cd55e492753db0cef924b9a1f85658bc4d",
+      "size": 930,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e01a11cd55e492753db0cef924b9a1f85658bc4d"
+    },
+    {
+      "path": "config/mastercomfig/cfg/comfig/modules_run.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d644c36ed378a2b04b98485a6c34fdbbd6bcaf55",
+      "size": 589,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d644c36ed378a2b04b98485a6c34fdbbd6bcaf55"
+    },
+    {
+      "path": "config/mastercomfig/cfg/demoman.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3306edeb726c1ee4c267ae7f1bbd0124fe407882",
+      "size": 345,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3306edeb726c1ee4c267ae7f1bbd0124fe407882"
+    },
+    {
+      "path": "config/mastercomfig/cfg/engineer.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cc2c9b65464ccda940b28a24944f917d3fa4054",
+      "size": 571,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8cc2c9b65464ccda940b28a24944f917d3fa4054"
+    },
+    {
+      "path": "config/mastercomfig/cfg/heavyweapons.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e840579a9892011d4fbd55cb04bab841a4a65ee5",
+      "size": 246,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e840579a9892011d4fbd55cb04bab841a4a65ee5"
+    },
+    {
+      "path": "config/mastercomfig/cfg/listenserver.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bb24f6cfd834cd3a5932d02504dd1353aaff0fa",
+      "size": 360,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5bb24f6cfd834cd3a5932d02504dd1353aaff0fa"
+    },
+    {
+      "path": "config/mastercomfig/cfg/medic.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b94ced4e0a98352f7d313faa6ec607af7aa4935",
+      "size": 401,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8b94ced4e0a98352f7d313faa6ec607af7aa4935"
+    },
+    {
+      "path": "config/mastercomfig/cfg/mtp.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5af6fa9b37052ddd560238cc2200227669afeda6",
+      "size": 1803,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5af6fa9b37052ddd560238cc2200227669afeda6"
+    },
+    {
+      "path": "config/mastercomfig/cfg/pyro.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ffefddda47a3c7b51cf1a272c960317e608395",
+      "size": 329,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d1ffefddda47a3c7b51cf1a272c960317e608395"
+    },
+    {
+      "path": "config/mastercomfig/cfg/scout.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f458161d945053bb1dfc042c48c87e41503ef0e",
+      "size": 333,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3f458161d945053bb1dfc042c48c87e41503ef0e"
+    },
+    {
+      "path": "config/mastercomfig/cfg/sniper.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85d5d7f0a6ba2b31bcc484d42b6982bb48d98863",
+      "size": 347,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/85d5d7f0a6ba2b31bcc484d42b6982bb48d98863"
+    },
+    {
+      "path": "config/mastercomfig/cfg/soldier.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63d1852f77653145453513debcf077dc1d63f244",
+      "size": 321,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/63d1852f77653145453513debcf077dc1d63f244"
+    },
+    {
+      "path": "config/mastercomfig/cfg/spy.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b19c79b3965f1c133e6948ed6951b0d82be2f04",
+      "size": 342,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1b19c79b3965f1c133e6948ed6951b0d82be2f04"
+    },
+    {
+      "path": "config/mastercomfig/dxsupport_override.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a20a285294aa0f9e51e8255a9c6951cfa1d9b15",
+      "size": 2799,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4a20a285294aa0f9e51e8255a9c6951cfa1d9b15"
+    },
+    {
+      "path": "config/mastercomfig/glbaseshaders.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "config/mastercomfig/glshaders.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "config/mastercomfig/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a82c7190e9c655e40cda1507eff466d916440144",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/a82c7190e9c655e40cda1507eff466d916440144"
+    },
+    {
+      "path": "config/mastercomfig/scripts/client_precache.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f051f5d390c1d32a419157e1d2ee9f4171f58e01",
+      "size": 9639,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f051f5d390c1d32a419157e1d2ee9f4171f58e01"
+    },
+    {
+      "path": "config/mastercomfig/scripts/vscripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46dd88a84365c63c3aef425668d1e6da6edff2fd",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/46dd88a84365c63c3aef425668d1e6da6edff2fd"
+    },
+    {
+      "path": "config/mastercomfig/scripts/vscripts/getpointservercommand.nut",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f8fe02e36e33e8b3341604debe71c2f8f316ab",
+      "size": 197,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/39f8fe02e36e33e8b3341604debe71c2f8f316ab"
+    },
+    {
+      "path": "config/mastercomfig/scripts/vscripts/randommenumusic.nut",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e552f169f20f983dd0e86548ed298bc947772da",
+      "size": 1544,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2e552f169f20f983dd0e86548ed298bc947772da"
+    },
+    {
+      "path": "config/mastercomfig/texture_preload_list.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e88e8d8c592ce99df843120304b617f315f1e0d",
+      "size": 40053,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7e88e8d8c592ce99df843120304b617f315f1e0d"
+    },
+    {
+      "path": "config/templates",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dd9de526e07001b527778561cb777c206ec0c60c",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/dd9de526e07001b527778561cb777c206ec0c60c"
+    },
+    {
+      "path": "config/templates/config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ccfb493ecc55efbdd1b49e6245d1cd3150f70087",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/ccfb493ecc55efbdd1b49e6245d1cd3150f70087"
+    },
+    {
+      "path": "config/templates/config/config_template.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55ea5ce1f43a42b255518a8249a9d19e548a0047",
+      "size": 63017,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/55ea5ce1f43a42b255518a8249a9d19e548a0047"
+    },
+    {
+      "path": "config/templates/overrides",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d10007a72ece9c5ff1a92c128af48c448eb35aad",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/d10007a72ece9c5ff1a92c128af48c448eb35aad"
+    },
+    {
+      "path": "config/templates/overrides/autoexec.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "090b72f33cb3885c8599c23f5c6ecc24aa6da923",
+      "size": 61,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/090b72f33cb3885c8599c23f5c6ecc24aa6da923"
+    },
+    {
+      "path": "config/templates/overrides/demoman.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04c1fe20708f013a326b3ffcc160c78cc1184af0",
+      "size": 53,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/04c1fe20708f013a326b3ffcc160c78cc1184af0"
+    },
+    {
+      "path": "config/templates/overrides/engineer.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b9db1cb0371d22543044835c2c6dc6ac78c7d73",
+      "size": 54,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7b9db1cb0371d22543044835c2c6dc6ac78c7d73"
+    },
+    {
+      "path": "config/templates/overrides/game_overrides.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09179f3726f2aa1638aff8f63701fffcc6b42fee",
+      "size": 52,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/09179f3726f2aa1638aff8f63701fffcc6b42fee"
+    },
+    {
+      "path": "config/templates/overrides/heavyweapons.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "227e91577504205b1cdba381d0156830610e1da2",
+      "size": 51,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/227e91577504205b1cdba381d0156830610e1da2"
+    },
+    {
+      "path": "config/templates/overrides/listenserver.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd8b30e2baaddaf6257237548ef1dfe3fcda6b8b",
+      "size": 64,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/dd8b30e2baaddaf6257237548ef1dfe3fcda6b8b"
+    },
+    {
+      "path": "config/templates/overrides/medic.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80162fca445e8ce1bfb86db0581e8e493ea4e121",
+      "size": 51,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/80162fca445e8ce1bfb86db0581e8e493ea4e121"
+    },
+    {
+      "path": "config/templates/overrides/modules.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afc1898cc53e5ff121f7dacf6734755da5a9a9bc",
+      "size": 118,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/afc1898cc53e5ff121f7dacf6734755da5a9a9bc"
+    },
+    {
+      "path": "config/templates/overrides/pre_init.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10e03deb296012cef11a8234050688d2155d1c6f",
+      "size": 62,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/10e03deb296012cef11a8234050688d2155d1c6f"
+    },
+    {
+      "path": "config/templates/overrides/pyro.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aecf14aeb428c66226464c8ab0d4cda82d4165e9",
+      "size": 50,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/aecf14aeb428c66226464c8ab0d4cda82d4165e9"
+    },
+    {
+      "path": "config/templates/overrides/scout.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eea262d807596bd4ae14fa68a810b0ab137e8efc",
+      "size": 51,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/eea262d807596bd4ae14fa68a810b0ab137e8efc"
+    },
+    {
+      "path": "config/templates/overrides/setup_hook.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6f792bce2a4dc040ecb1b31b1fc8820d61c8e7b",
+      "size": 106,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d6f792bce2a4dc040ecb1b31b1fc8820d61c8e7b"
+    },
+    {
+      "path": "config/templates/overrides/sniper.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfe987b5c9cb83e398ab19b921a1efeef3a56069",
+      "size": 52,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/bfe987b5c9cb83e398ab19b921a1efeef3a56069"
+    },
+    {
+      "path": "config/templates/overrides/soldier.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7bf4c4778f5b2d3e178582df2347637363bc60d",
+      "size": 53,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e7bf4c4778f5b2d3e178582df2347637363bc60d"
+    },
+    {
+      "path": "config/templates/overrides/spy.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef93c9224ad403d078596bcd3f50a593f2b2023e",
+      "size": 49,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ef93c9224ad403d078596bcd3f50a593f2b2023e"
+    },
+    {
+      "path": "data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3397b832bc07af0dd05c1ac017e3066280b40a70",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/3397b832bc07af0dd05c1ac017e3066280b40a70"
+    },
+    {
+      "path": "data/comfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "604d116bd7482986099f8ce05df2dedfa1aabeb2",
+      "size": 1382,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/604d116bd7482986099f8ce05df2dedfa1aabeb2"
+    },
+    {
+      "path": "data/comfig.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3c8e8f88fc063c2ba8dbc0fc9afae2bc1b7305f",
+      "size": 4071,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c3c8e8f88fc063c2ba8dbc0fc9afae2bc1b7305f"
+    },
+    {
+      "path": "data/comfig.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11c3b66401fc58adaf8079ca7d1118ab5f94b31c",
+      "size": 621,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/11c3b66401fc58adaf8079ca7d1118ab5f94b31c"
+    },
+    {
+      "path": "data/constants.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "data/customs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ded92adfe2c7fd74863ca639e975ceafc535895",
+      "size": 5169,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1ded92adfe2c7fd74863ca639e975ceafc535895"
+    },
+    {
+      "path": "data/cvars.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd9767f54b4a18041ec39e43e7ef7abee983b85d",
+      "size": 39824,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/bd9767f54b4a18041ec39e43e7ef7abee983b85d"
+    },
+    {
+      "path": "data/dynamic.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fda342938ee7833233aeae7432e7fce2cd5324b",
+      "size": 3619,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9fda342938ee7833233aeae7432e7fce2cd5324b"
+    },
+    {
+      "path": "data/manifests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d367bf985ea26594cc067c738a32a49e2e08f8",
+      "size": 1131,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c7d367bf985ea26594cc067c738a32a49e2e08f8"
+    },
+    {
+      "path": "data/module_values.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a7d36ffab2124e9d8a910e924ba2b74e161cff2",
+      "size": 7926,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8a7d36ffab2124e9d8a910e924ba2b74e161cff2"
+    },
+    {
+      "path": "data/modules.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acb9ad3044077d02323dc419893d4677f0cf8f41",
+      "size": 21171,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/acb9ad3044077d02323dc419893d4677f0cf8f41"
+    },
+    {
+      "path": "data/modules_7.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70e1e7dd69be56a20ab3cc9c4f60ea495cd96079",
+      "size": 35904,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/70e1e7dd69be56a20ab3cc9c4f60ea495cd96079"
+    },
+    {
+      "path": "data/not-launch-options.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c53517935e47b052ed8156e74d467a5a231d3ca4",
+      "size": 120,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c53517935e47b052ed8156e74d467a5a231d3ca4"
+    },
+    {
+      "path": "data/plugins",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5d48a0d6bfbd42befb6c07fdfdcb4630e0394237",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/5d48a0d6bfbd42befb6c07fdfdcb4630e0394237"
+    },
+    {
+      "path": "data/plugins/addon_generator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3da823022cb23e9401b0bff4943815b97dca872a",
+      "size": 131,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3da823022cb23e9401b0bff4943815b97dca872a"
+    },
+    {
+      "path": "data/plugins/addon_packager.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57046c91d49e21a934a475e6617ce8fc8ec6d29f",
+      "size": 118,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/57046c91d49e21a934a475e6617ce8fc8ec6d29f"
+    },
+    {
+      "path": "data/plugins/vpk_generator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e46fefe9b009a07b849e23e31a9738ed84d77fe4",
+      "size": 12440,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e46fefe9b009a07b849e23e31a9738ed84d77fe4"
+    },
+    {
+      "path": "data/plugins/vpk_packager.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7310d82ebcd9d7131dcf4693f0a84569e602eec8",
+      "size": 45,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7310d82ebcd9d7131dcf4693f0a84569e602eec8"
+    },
+    {
+      "path": "data/preset_modules.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d5867c8851a120ef3153ebe513fffe24a05b4ed",
+      "size": 5171,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1d5867c8851a120ef3153ebe513fffe24a05b4ed"
+    },
+    {
+      "path": "data/schema.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c4e6b10e8bd7003621701362917c4093808ac17",
+      "size": 5595,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0c4e6b10e8bd7003621701362917c4093808ac17"
+    },
+    {
+      "path": "data/settings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "224109337be8b09a465d12865009f34dab80704b",
+      "size": 2478,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/224109337be8b09a465d12865009f34dab80704b"
+    },
+    {
+      "path": "dev",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "be89896717118f727e67534d894fd235adb6712f",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/be89896717118f727e67534d894fd235adb6712f"
+    },
+    {
+      "path": "dev/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46f6c5bc24764edbae74ec26a29f65636c6af336",
+      "size": 2645,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/46f6c5bc24764edbae74ec26a29f65636c6af336"
+    },
+    {
+      "path": "dev/addons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b41d84f7b3238543769913fad969889f9aa92f60",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/b41d84f7b3238543769913fad969889f9aa92f60"
+    },
+    {
+      "path": "dev/addons/package.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d2d361c9f3be8c4f5fe7519902100d41050195ff",
+      "size": 624,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d2d361c9f3be8c4f5fe7519902100d41050195ff"
+    },
+    {
+      "path": "dev/announce.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "7fa29c10a14bb7919ff7a14ccb16ecbcd5679acf",
+      "size": 1335,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7fa29c10a14bb7919ff7a14ccb16ecbcd5679acf"
+    },
+    {
+      "path": "dev/comfig",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1df6c0aa3f9d470a883d13458d8fe60e61608573",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/1df6c0aa3f9d470a883d13458d8fe60e61608573"
+    },
+    {
+      "path": "dev/comfig/package.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "08d706b2aa4b28f4a5d2a154b7a721edae093245",
+      "size": 555,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/08d706b2aa4b28f4a5d2a154b7a721edae093245"
+    },
+    {
+      "path": "dev/common.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f889d524001a5788fe045e91b09f9e05ecf13c2",
+      "size": 2452,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/6f889d524001a5788fe045e91b09f9e05ecf13c2"
+    },
+    {
+      "path": "dev/deploy.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "7447275f8e1b53d597bebb95f175d9e2fc2bcfac",
+      "size": 973,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7447275f8e1b53d597bebb95f175d9e2fc2bcfac"
+    },
+    {
+      "path": "dev/generate_viewed.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "761d9a35796ced8c7af5b68937ba2480e377fb96",
+      "size": 714,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/761d9a35796ced8c7af5b68937ba2480e377fb96"
+    },
+    {
+      "path": "dev/info.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7d79d195d8ee8d03a10bf9befaf2328f2772b22",
+      "size": 45,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e7d79d195d8ee8d03a10bf9befaf2328f2772b22"
+    },
+    {
+      "path": "dev/no_tutorial_viewed.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "cb8040d015adf029a7b0ef8f6b692f8d65dadffc",
+      "size": 557,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/cb8040d015adf029a7b0ef8f6b692f8d65dadffc"
+    },
+    {
+      "path": "dev/package.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "22af7d3360177f13e895524d22888d9f33f03b6d",
+      "size": 302,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/22af7d3360177f13e895524d22888d9f33f03b6d"
+    },
+    {
+      "path": "dev/patch.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b813af37ee9a0ea37a128011b2659220af68dfb7",
+      "size": 519,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/b813af37ee9a0ea37a128011b2659220af68dfb7"
+    },
+    {
+      "path": "dev/presets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e9387c3c312ce1dcb1910bfcb9be33b310f0256f",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/e9387c3c312ce1dcb1910bfcb9be33b310f0256f"
+    },
+    {
+      "path": "dev/presets/package.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "abb7c582eab92d81be083cf12fee9edc28d5c5f6",
+      "size": 929,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/abb7c582eab92d81be083cf12fee9edc28d5c5f6"
+    },
+    {
+      "path": "dev/release.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5a877db0c7173dc843a92593414cd6f194c75091",
+      "size": 1016,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5a877db0c7173dc843a92593414cd6f194c75091"
+    },
+    {
+      "path": "dev/shrink_key_values.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a6efdef45ad6a1f3c8def3ef68d9376feea5ce67",
+      "size": 1543,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/a6efdef45ad6a1f3c8def3ef68d9376feea5ce67"
+    },
+    {
+      "path": "dev/template",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2ca669d2ecb4303e77ce3679cdd5a7f4c44d36e3",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/2ca669d2ecb4303e77ce3679cdd5a7f4c44d36e3"
+    },
+    {
+      "path": "dev/template/package.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9614da13456754af9997fea915d966239fb1b392",
+      "size": 233,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9614da13456754af9997fea915d966239fb1b392"
+    },
+    {
+      "path": "dev/update.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d9fa69d3eb8e69874b0eba67b5b16f51818a5298",
+      "size": 248,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d9fa69d3eb8e69874b0eba67b5b16f51818a5298"
+    },
+    {
+      "path": "dev/vpk_cli.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dcd4b6b87ca3369df55cfa44f86f20df207744a",
+      "size": 428,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4dcd4b6b87ca3369df55cfa44f86f20df207744a"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b6244b60646138ff87f499e01bd6e93f6b42777e",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/b6244b60646138ff87f499e01bd6e93f6b42777e"
+    },
+    {
+      "path": "docs/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6a99b3092997dfb95f18c66034abec19ddc7c65a",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/6a99b3092997dfb95f18c66034abec19ddc7c65a"
+    },
+    {
+      "path": "docs/assets/files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "071f68a7e55cb8d30f93b1f681d4f50796add97a",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/071f68a7e55cb8d30f93b1f681d4f50796add97a"
+    },
+    {
+      "path": "docs/assets/files/tf2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b37af0d176ac0cfdc71b4b2ba78d665767631f5c",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/b37af0d176ac0cfdc71b4b2ba78d665767631f5c"
+    },
+    {
+      "path": "docs/assets/files/tf2/huds",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f12758b1b4dabb6d269f0b6de85b1b4a9f85eefe",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/f12758b1b4dabb6d269f0b6de85b1b4a9f85eefe"
+    },
+    {
+      "path": "docs/assets/files/tf2/huds/custom_intro_vid",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1e735414f93c5906b9c3c28cf747947aebad8c8a",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/1e735414f93c5906b9c3c28cf747947aebad8c8a"
+    },
+    {
+      "path": "docs/assets/files/tf2/huds/custom_intro_vid/Custom Intro for TF2.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a06d3f1394c79881284374a7f1ddd64685f187e",
+      "size": 395888,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3a06d3f1394c79881284374a7f1ddd64685f187e"
+    },
+    {
+      "path": "docs/assets/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a05557b53edb19041e15d5195f54430f2694a17b",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/a05557b53edb19041e15d5195f54430f2694a17b"
+    },
+    {
+      "path": "docs/assets/images/combatlab.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57428c834d958ddc980c1df2cf9c6419c6c14566",
+      "size": 77716,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/57428c834d958ddc980c1df2cf9c6419c6c14566"
+    },
+    {
+      "path": "docs/assets/images/staredown.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a47f97ed352acb1125c38f29cb9047a51467dfb",
+      "size": 248544,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9a47f97ed352acb1125c38f29cb9047a51467dfb"
+    },
+    {
+      "path": "docs/assets/images/tf2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b6de2396e81cca7085a7fd729540529625c0161c",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/b6de2396e81cca7085a7fd729540529625c0161c"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7007950d88e02bccb02943f1e59d7510d2bf896b",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/7007950d88e02bccb02943f1e59d7510d2bf896b"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/custom_intro_vid",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "195bb71b68b152f09855e219d5e719fe394a197f",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/195bb71b68b152f09855e219d5e719fe394a197f"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/custom_intro_vid/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a54ee7d3a9979e02d94169b80b4ed85b117f928",
+      "size": 86019,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0a54ee7d3a9979e02d94169b80b4ed85b117f928"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/custom_intro_vid/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bb9dcacd0483c418911c8bac3d1d609f69594ee",
+      "size": 25447,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4bb9dcacd0483c418911c8bac3d1d609f69594ee"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/custom_intro_vid/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4505dc42cff33349c1243ef72820c1c23e2b20fe",
+      "size": 21404,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4505dc42cff33349c1243ef72820c1c23e2b20fe"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/custom_intro_vid/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df3f449fc74ef158743368fc498c7c3e82fd0204",
+      "size": 9455,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/df3f449fc74ef158743368fc498c7c3e82fd0204"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/custom_intro_vid/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bbfd72fafdc7275af10803ed1350cea838f26ab",
+      "size": 15567,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4bbfd72fafdc7275af10803ed1350cea838f26ab"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8efc5d105a7091015bd109e2e1d16b9286e7e8dc",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/8efc5d105a7091015bd109e2e1d16b9286e7e8dc"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/clientscheme_font.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe75c2f5f40ade74af65d7c3277e4765805e6530",
+      "size": 11710,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/fe75c2f5f40ade74af65d7c3277e4765805e6530"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/clientscheme_fontfile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f7de3a1c1bcdde83529906ddb1778267954ff24",
+      "size": 34027,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2f7de3a1c1bcdde83529906ddb1778267954ff24"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/clientscheme_fontfile_added.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d91de83fe89971c42b9e88e4e323992baa859d00",
+      "size": 33916,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d91de83fe89971c42b9e88e4e323992baa859d00"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/enabling_crosshair.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10581754bd99b3e034fa5c1242a7026d999631c0",
+      "size": 13101,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/10581754bd99b3e034fa5c1242a7026d999631c0"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/font_data.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abf287ae69ce5a6af68ed557438604a0ff303834",
+      "size": 11689,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/abf287ae69ce5a6af68ed557438604a0ff303834"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/font_folder.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74ad77716f6a1b1ddc5694decf66360b6f44492f",
+      "size": 23821,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/74ad77716f6a1b1ddc5694decf66360b6f44492f"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/font_path.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8501a15a141a40bf5d0accb004898d3ffb0f05c0",
+      "size": 2814,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8501a15a141a40bf5d0accb004898d3ffb0f05c0"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/hudlayout.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85b4a7591c2bc7797504b1e880cc53cdac46fff8",
+      "size": 34120,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/85b4a7591c2bc7797504b1e880cc53cdac46fff8"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/font_crosshairs/hudlayout_added.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0c5948c77b51f854813e5922ed30dce55ad60ad",
+      "size": 38463,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/a0c5948c77b51f854813e5922ed30dce55ad60ad"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1826693f247e1aae3f95b36cbba3b50b80b52a76",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/1826693f247e1aae3f95b36cbba3b50b80b52a76"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/3dplayermodel.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5158ce7df7e89feffd4d0ab228560e540d3dfeec",
+      "size": 28418,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5158ce7df7e89feffd4d0ab228560e540d3dfeec"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/alignment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8adc454a440465146bfa82062d7cbea306c17258",
+      "size": 45622,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8adc454a440465146bfa82062d7cbea306c17258"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/animated_crosshair1.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8fffab73557c9b2ec55b913846605c33c77a2f8",
+      "size": 12739382,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d8fffab73557c9b2ec55b913846605c33c77a2f8"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/animated_crosshair2.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c59a97598707ce5da88661a1a49fe16b08ffc634",
+      "size": 7468802,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c59a97598707ce5da88661a1a49fe16b08ffc634"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/cutoff.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97090a11df3bb154da1c190a510ab447af3d91b5",
+      "size": 26239,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/97090a11df3bb154da1c190a510ab447af3d91b5"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/fogscrosshairs.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50ae7a29fc501cc6cac1107d8c3cf8eb250c0e41",
+      "size": 32338,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/50ae7a29fc501cc6cac1107d8c3cf8eb250c0e41"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/hudxhair_color.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1a84cc00223285a58013d4fce5afa2206eea434",
+      "size": 125025,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f1a84cc00223285a58013d4fce5afa2206eea434"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/import.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be7b2f562d6c12d4cabae39d671fab04504a847",
+      "size": 21709,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4be7b2f562d6c12d4cabae39d671fab04504a847"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/pow2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fc19559428117a3817fe8bbbf7e64db1b2adf26",
+      "size": 34021,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2fc19559428117a3817fe8bbbf7e64db1b2adf26"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/resizing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8fd47f9b5ea3d25ad58917bbb7129e38fd85b65",
+      "size": 50658,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d8fd47f9b5ea3d25ad58917bbb7129e38fd85b65"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/transparent_viewmodels.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e1bf4c84c99d02a2386131944545b5fb4389e1c",
+      "size": 125330,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/6e1bf4c84c99d02a2386131944545b5fb4389e1c"
+    },
+    {
+      "path": "docs/assets/images/tf2/huds/hud_crosshairs/xhairguide_xpos.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b3e50ed0dae0f9ae64c594e77b5dc32eef6c3ad",
+      "size": 215101,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1b3e50ed0dae0f9ae64c594e77b5dc32eef6c3ad"
+    },
+    {
+      "path": "docs/benchmarks.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42e4e1a67fe87098fcf56f20f82d3fffee23e5a0",
+      "size": 1194,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/42e4e1a67fe87098fcf56f20f82d3fffee23e5a0"
+    },
+    {
+      "path": "docs/benchmarks.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf0b820d58222b521382ad625a423bdd6fad46fc",
+      "size": 2297,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/bf0b820d58222b521382ad625a423bdd6fad46fc"
+    },
+    {
+      "path": "docs/contributing.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76fdf09f1d97a1d617c4fc516c02963e5debaa37",
+      "size": 11538,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/76fdf09f1d97a1d617c4fc516c02963e5debaa37"
+    },
+    {
+      "path": "docs/contributing.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "318027b3e69e073caa797d0f002bc8e6b32ac7ae",
+      "size": 22443,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/318027b3e69e073caa797d0f002bc8e6b32ac7ae"
+    },
+    {
+      "path": "docs/credits.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e697c4596ad9eafe4b75bb129ea4cc1ae39124f",
+      "size": 2564,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2e697c4596ad9eafe4b75bb129ea4cc1ae39124f"
+    },
+    {
+      "path": "docs/credits.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed2e9f8e61c764e9fd0a62c12ada0b9138bf66eb",
+      "size": 3781,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ed2e9f8e61c764e9fd0a62c12ada0b9138bf66eb"
+    },
+    {
+      "path": "docs/css",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "932e3c89a1a220376fd44a1d948c7d2d795a2dce",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/932e3c89a1a220376fd44a1d948c7d2d795a2dce"
+    },
+    {
+      "path": "docs/css/extra.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "567a6d2209febf6d8d8fa143446de224b193d405",
+      "size": 111,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/567a6d2209febf6d8d8fa143446de224b193d405"
+    },
+    {
+      "path": "docs/customization",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c5b9a32c3e280215964e4d668b64f77e37616e99",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/c5b9a32c3e280215964e4d668b64f77e37616e99"
+    },
+    {
+      "path": "docs/customization/custom_config_list.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "489d1de351fe9a9a478f2c7efe2141591c7e5047",
+      "size": 781,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/489d1de351fe9a9a478f2c7efe2141591c7e5047"
+    },
+    {
+      "path": "docs/customization/custom_config_list.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e229196ec0c9c7db50de7f6f38576ec17b49b37a",
+      "size": 906,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e229196ec0c9c7db50de7f6f38576ec17b49b37a"
+    },
+    {
+      "path": "docs/customization/custom_configs.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a292f7fe0cb57f825cd3293e1aaa7ffe23925e4f",
+      "size": 10563,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/a292f7fe0cb57f825cd3293e1aaa7ffe23925e4f"
+    },
+    {
+      "path": "docs/customization/custom_configs.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "650defe15eff2360b4fa2b6182e00b77e903bece",
+      "size": 18957,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/650defe15eff2360b4fa2b6182e00b77e903bece"
+    },
+    {
+      "path": "docs/customization/launch_options.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef4fdf6056feaa410cf586dfeb2b142d0fd13c6",
+      "size": 7230,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4ef4fdf6056feaa410cf586dfeb2b142d0fd13c6"
+    },
+    {
+      "path": "docs/customization/launch_options.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f29be8b1739cc1bf78cf01efc523d482de5af91a",
+      "size": 10953,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f29be8b1739cc1bf78cf01efc523d482de5af91a"
+    },
+    {
+      "path": "docs/customization/launch_options.tr.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3de22978bd9085b82f06f43089971bd34ef4623",
+      "size": 8159,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c3de22978bd9085b82f06f43089971bd34ef4623"
+    },
+    {
+      "path": "docs/customization/modules.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74bc1b58b89a4656f67fe55da7aea149ecc292e3",
+      "size": 34415,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/74bc1b58b89a4656f67fe55da7aea149ecc292e3"
+    },
+    {
+      "path": "docs/customization/modules.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1ca8be75823ecbce21b8c683b9a34227a1c5b97",
+      "size": 64995,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/a1ca8be75823ecbce21b8c683b9a34227a1c5b97"
+    },
+    {
+      "path": "docs/customization/see_also.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ada0e4ce59ea38c8e4a63b2c362e4dfabde95349",
+      "size": 4487,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ada0e4ce59ea38c8e4a63b2c362e4dfabde95349"
+    },
+    {
+      "path": "docs/customization/see_also.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bea88f092408a1490018c5a1f02dcadb4dea420",
+      "size": 6172,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7bea88f092408a1490018c5a1f02dcadb4dea420"
+    },
+    {
+      "path": "docs/faq.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72fc814787ace61ff9941e919e085f0896633413",
+      "size": 7164,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/72fc814787ace61ff9941e919e085f0896633413"
+    },
+    {
+      "path": "docs/faq.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93ae2b0d71a4d0ef3857a391d25d1f76b1d173fc",
+      "size": 14048,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/93ae2b0d71a4d0ef3857a391d25d1f76b1d173fc"
+    },
+    {
+      "path": "docs/features.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d4da0b9cc7df4ae21bb18205466a264045b45ce",
+      "size": 2585,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0d4da0b9cc7df4ae21bb18205466a264045b45ce"
+    },
+    {
+      "path": "docs/features.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9653a020fed2b84e06a87bafe78102041cc8a7e3",
+      "size": 5705,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9653a020fed2b84e06a87bafe78102041cc8a7e3"
+    },
+    {
+      "path": "docs/help.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5017863e49983b03014e1e8c9a2a025303232f2a",
+      "size": 1126,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5017863e49983b03014e1e8c9a2a025303232f2a"
+    },
+    {
+      "path": "docs/help.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab830778791a3f40e0d85943966b304a871b1a55",
+      "size": 1892,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ab830778791a3f40e0d85943966b304a871b1a55"
+    },
+    {
+      "path": "docs/img",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "38194bfd7ad4b9852bf548f02029d5d2f82c603f",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/38194bfd7ad4b9852bf548f02029d5d2f82c603f"
+    },
+    {
+      "path": "docs/img/logo.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f158c212d493b2b51194a4804cc641a378821235",
+      "size": 269206,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f158c212d493b2b51194a4804cc641a378821235"
+    },
+    {
+      "path": "docs/img/logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bfefa797357e44126c78ef11112caec14b05983",
+      "size": 42100,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/7bfefa797357e44126c78ef11112caec14b05983"
+    },
+    {
+      "path": "docs/img/logo.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "681ed931946315af9768477ddc2c82c75fc5cf51",
+      "size": 315,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/681ed931946315af9768477ddc2c82c75fc5cf51"
+    },
+    {
+      "path": "docs/img/presets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a1c33fea8422d133a617a11c0667bae20864f557",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/a1c33fea8422d133a617a11c0667bae20864f557"
+    },
+    {
+      "path": "docs/img/presets/destitute-hq.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "284394e8f9e486adfd730e90064972aeddb0f529",
+      "size": 838028,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/284394e8f9e486adfd730e90064972aeddb0f529"
+    },
+    {
+      "path": "docs/img/presets/high-hq.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1befcc2593e1a4137558c63a051d223bbcdc1265",
+      "size": 966428,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1befcc2593e1a4137558c63a051d223bbcdc1265"
+    },
+    {
+      "path": "docs/img/presets/low-hq.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "378a7bc6b760b470e8c30c1e60a76dd7d5af7aa7",
+      "size": 918516,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/378a7bc6b760b470e8c30c1e60a76dd7d5af7aa7"
+    },
+    {
+      "path": "docs/img/presets/medium-hq.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8674e85fdcb36468a07e6eafa61d4c10dff8ecf5",
+      "size": 943288,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8674e85fdcb36468a07e6eafa61d4c10dff8ecf5"
+    },
+    {
+      "path": "docs/img/presets/ultra-hq.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e1fc93b19fb9e4c0487239bfb3316e010a379e5",
+      "size": 985904,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4e1fc93b19fb9e4c0487239bfb3316e010a379e5"
+    },
+    {
+      "path": "docs/index.es.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "590d48fbcb50adf26cb762272f68c3644d5c11a3",
+      "size": 26,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/590d48fbcb50adf26cb762272f68c3644d5c11a3"
+    },
+    {
+      "path": "docs/index.fr.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43b68e4347ba49eb352c0a846fb71260b6f2c5a4",
+      "size": 23,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/43b68e4347ba49eb352c0a846fb71260b6f2c5a4"
+    },
+    {
+      "path": "docs/index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f9f447b0e91b7bae6b024578ff8d4bf3bdf315e",
+      "size": 2774,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2f9f447b0e91b7bae6b024578ff8d4bf3bdf315e"
+    },
+    {
+      "path": "docs/index.pt.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6b8716e20500ec79fb65cb1064260ccac6538d5",
+      "size": 27,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e6b8716e20500ec79fb65cb1064260ccac6538d5"
+    },
+    {
+      "path": "docs/index.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6970f24d9f833ce5cff0c338e59ba922ae2af34",
+      "size": 3946,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f6970f24d9f833ce5cff0c338e59ba922ae2af34"
+    },
+    {
+      "path": "docs/index.tr.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2d9c639ae12d9ca424978645f3ff946454867a3",
+      "size": 3103,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f2d9c639ae12d9ca424978645f3ff946454867a3"
+    },
+    {
+      "path": "docs/js",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5dfea30ef368f412299211dbac37f413af3bd7c2",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/5dfea30ef368f412299211dbac37f413af3bd7c2"
+    },
+    {
+      "path": "docs/js/tables.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc1f39e4d7ab692b4993ad7f56c51d797e05bdd3",
+      "size": 165,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/cc1f39e4d7ab692b4993ad7f56c51d797e05bdd3"
+    },
+    {
+      "path": "docs/js/widescreen.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64d85622b657c28e32be4695319041e34bfc9273",
+      "size": 543,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/64d85622b657c28e32be4695319041e34bfc9273"
+    },
+    {
+      "path": "docs/next_steps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "57d7c9fa64f288e32ebaf14832d6a3aa63f62c65",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/57d7c9fa64f288e32ebaf14832d6a3aa63f62c65"
+    },
+    {
+      "path": "docs/next_steps/quick_fixes.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1909eab29a733d50126b32e5d485fe153b3ec6ce",
+      "size": 11700,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1909eab29a733d50126b32e5d485fe153b3ec6ce"
+    },
+    {
+      "path": "docs/next_steps/quick_fixes.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4680d11d16723fd6d24b84d0b5303563ff897340",
+      "size": 18703,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/4680d11d16723fd6d24b84d0b5303563ff897340"
+    },
+    {
+      "path": "docs/next_steps/update.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "077c6a60bb03e6e9837d0ee6f37213dd53545412",
+      "size": 660,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/077c6a60bb03e6e9837d0ee6f37213dd53545412"
+    },
+    {
+      "path": "docs/next_steps/update.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae9b8a4cc3a65f1faabd5e972fed88d3832fc3a4",
+      "size": 1165,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ae9b8a4cc3a65f1faabd5e972fed88d3832fc3a4"
+    },
+    {
+      "path": "docs/os",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "36c56164e387b4aa68c5880d021eebf0fbdaa823",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/36c56164e387b4aa68c5880d021eebf0fbdaa823"
+    },
+    {
+      "path": "docs/os/index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f9fb26db51476e3c00478a5510f14440cf9392a",
+      "size": 315,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9f9fb26db51476e3c00478a5510f14440cf9392a"
+    },
+    {
+      "path": "docs/os/index.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65ae326d66176e31332025e9578a1d08d7ceeec8",
+      "size": 542,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/65ae326d66176e31332025e9578a1d08d7ceeec8"
+    },
+    {
+      "path": "docs/os/linux.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7c7be841b2250273cd322be2e2c29c46645e43f",
+      "size": 3304,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c7c7be841b2250273cd322be2e2c29c46645e43f"
+    },
+    {
+      "path": "docs/os/linux.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05c8ae6ce6c87f58f70f3847acf9d9aa1d7a6f47",
+      "size": 5772,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/05c8ae6ce6c87f58f70f3847acf9d9aa1d7a6f47"
+    },
+    {
+      "path": "docs/os/windows.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d3f188ad59b15a6a40006b306f35b84512820be",
+      "size": 6517,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5d3f188ad59b15a6a40006b306f35b84512820be"
+    },
+    {
+      "path": "docs/os/windows.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "481ef1157038c74efbad12239aa171e6d5eedb5c",
+      "size": 12698,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/481ef1157038c74efbad12239aa171e6d5eedb5c"
+    },
+    {
+      "path": "docs/other",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c55cfa39c4957bc4efc4fa9b2e1edb7c48b313b",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/1c55cfa39c4957bc4efc4fa9b2e1edb7c48b313b"
+    },
+    {
+      "path": "docs/other/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "087563a8b150f06294a44d442acc91a7b3d5ee84",
+      "size": 431,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/087563a8b150f06294a44d442acc91a7b3d5ee84"
+    },
+    {
+      "path": "docs/other/README.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13547b9e8230cfec9dd70ab8094ea405c7772345",
+      "size": 788,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/13547b9e8230cfec9dd70ab8094ea405c7772345"
+    },
+    {
+      "path": "docs/other/egs.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dcfe56a0d60d82aaaa1e1395c93acb07c072f26",
+      "size": 4377,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/8dcfe56a0d60d82aaaa1e1395c93acb07c072f26"
+    },
+    {
+      "path": "docs/overrides",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f65fd6b529c62a7ad1d8770219404dae9f19b874",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/f65fd6b529c62a7ad1d8770219404dae9f19b874"
+    },
+    {
+      "path": "docs/overrides/main.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8f4a779fa338d621dde9bae539a13110eb079f1",
+      "size": 501,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/b8f4a779fa338d621dde9bae539a13110eb079f1"
+    },
+    {
+      "path": "docs/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76383dd3f8efc28b8913ff69968f31c6da74c996",
+      "size": 246,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/76383dd3f8efc28b8913ff69968f31c6da74c996"
+    },
+    {
+      "path": "docs/screenshots.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9142d4baea115389dbac56f1abc08b5712d64c34",
+      "size": 1957,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9142d4baea115389dbac56f1abc08b5712d64c34"
+    },
+    {
+      "path": "docs/security.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca4143c02a81b5104a86707a5c2565cdffe19cab",
+      "size": 1154,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ca4143c02a81b5104a86707a5c2565cdffe19cab"
+    },
+    {
+      "path": "docs/security.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0a90b0445014577646579f2ec693ae8bd31a5c0",
+      "size": 2003,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/b0a90b0445014577646579f2ec693ae8bd31a5c0"
+    },
+    {
+      "path": "docs/setup",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1f1ee439b0d44393f9d819b0ffb6b7b02bd80f74",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/1f1ee439b0d44393f9d819b0ffb6b7b02bd80f74"
+    },
+    {
+      "path": "docs/setup/clean_up.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d70bc2f3508eab0f65c18701f3fd49d4c9d3b51",
+      "size": 1095,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3d70bc2f3508eab0f65c18701f3fd49d4c9d3b51"
+    },
+    {
+      "path": "docs/setup/clean_up.pt.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f54f8b58247787e0feaabad64c7c1089262c655f",
+      "size": 1360,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f54f8b58247787e0feaabad64c7c1089262c655f"
+    },
+    {
+      "path": "docs/setup/clean_up.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63affdc9c7aa26c0fdf885c9d571248809ed5eec",
+      "size": 1851,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/63affdc9c7aa26c0fdf885c9d571248809ed5eec"
+    },
+    {
+      "path": "docs/setup/clean_up.tr.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "012a139ca03a3de7cdb95cf02ae92a87ef4353e9",
+      "size": 1359,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/012a139ca03a3de7cdb95cf02ae92a87ef4353e9"
+    },
+    {
+      "path": "docs/setup/install.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b1da8a4b88a7a62457cbbff5fdb89372e654884",
+      "size": 2028,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/0b1da8a4b88a7a62457cbbff5fdb89372e654884"
+    },
+    {
+      "path": "docs/setup/install.pt.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94b4f78e4d9d64a18ab2342128615452081baaac",
+      "size": 2242,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/94b4f78e4d9d64a18ab2342128615452081baaac"
+    },
+    {
+      "path": "docs/setup/install.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88977ad51969e2a4d3e8b982dff070338c5f868b",
+      "size": 3218,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/88977ad51969e2a4d3e8b982dff070338c5f868b"
+    },
+    {
+      "path": "docs/setup/install.tr.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cd3f23c0102d838269947f846ef3cc1c974b21e",
+      "size": 2260,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/2cd3f23c0102d838269947f846ef3cc1c974b21e"
+    },
+    {
+      "path": "docs/support_me.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3934608671b46baafe2645c74eb525fdc631700",
+      "size": 180,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c3934608671b46baafe2645c74eb525fdc631700"
+    },
+    {
+      "path": "docs/support_me.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb7ddd92bd2735f884c43e2f72d23e146bc42dd9",
+      "size": 3429,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/cb7ddd92bd2735f884c43e2f72d23e146bc42dd9"
+    },
+    {
+      "path": "docs/tf2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8378cb749062b823d62a2d99a635787adcce3d82",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/8378cb749062b823d62a2d99a635787adcce3d82"
+    },
+    {
+      "path": "docs/tf2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a142c442e87bfc30323f07f23dac688861cf286",
+      "size": 1868,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/9a142c442e87bfc30323f07f23dac688861cf286"
+    },
+    {
+      "path": "docs/tf2/README.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58cc3ec97ac941718632015505485903365ea51c",
+      "size": 3130,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/58cc3ec97ac941718632015505485903365ea51c"
+    },
+    {
+      "path": "docs/tf2/cvarlist_linux.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "931a62e64aedd2973c7afac0766eda409cb7f57a",
+      "size": 397142,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/931a62e64aedd2973c7afac0766eda409cb7f57a"
+    },
+    {
+      "path": "docs/tf2/cvarlist_win.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee7684aeab8cea5272e575022f4c4504c4312a0f",
+      "size": 399896,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/ee7684aeab8cea5272e575022f4c4504c4312a0f"
+    },
+    {
+      "path": "docs/tf2/hiddencvars.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0fb1e8d1e91f321ac033df4f075a43e707fc147",
+      "size": 46662,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/e0fb1e8d1e91f321ac033df4f075a43e707fc147"
+    },
+    {
+      "path": "docs/tf2/huds",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a928546625fe2e404e63203af08e923d67c64203",
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/trees/a928546625fe2e404e63203af08e923d67c64203"
+    },
+    {
+      "path": "docs/tf2/huds/custom_intro_vid.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc6f7b4e21ed0d93ea12fa540555e52b989cfc11",
+      "size": 3539,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/dc6f7b4e21ed0d93ea12fa540555e52b989cfc11"
+    },
+    {
+      "path": "docs/tf2/huds/font_crosshairs.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aa6f693c99969e81fce0ded3068fbd3a82aa963",
+      "size": 6230,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5aa6f693c99969e81fce0ded3068fbd3a82aa963"
+    },
+    {
+      "path": "docs/tf2/huds/hud_animations.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abab0afffb793bfd7050c7a7e42220745213cf7b",
+      "size": 3534,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/abab0afffb793bfd7050c7a7e42220745213cf7b"
+    },
+    {
+      "path": "docs/tf2/huds/hud_crosshairs.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b84a4117cda23420f89ab9c87a252c3037ac18bf",
+      "size": 41944,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/b84a4117cda23420f89ab9c87a252c3037ac18bf"
+    },
+    {
+      "path": "docs/tf2/huds/index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2f6e9f93d8d019bbb6be02c1cbbafa9578ce14e",
+      "size": 4736,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/d2f6e9f93d8d019bbb6be02c1cbbafa9578ce14e"
+    },
+    {
+      "path": "docs/tf2/huds/index.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bab1222393a1ca9669961256acfdb6c3c75f3e30",
+      "size": 6404,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/bab1222393a1ca9669961256acfdb6c3c75f3e30"
+    },
+    {
+      "path": "docs/tf2/huds/particle_effects.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "253f4e68d4e614d0492b2b9524c6329461b75088",
+      "size": 1540,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/253f4e68d4e614d0492b2b9524c6329461b75088"
+    },
+    {
+      "path": "docs/tf2/launchopts_linux.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "384762921685581a1b60cb7c0ce76c98e64f2c2e",
+      "size": 4667,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/384762921685581a1b60cb7c0ce76c98e64f2c2e"
+    },
+    {
+      "path": "docs/tf2/launchopts_win.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f509d1c6ad3e212b9e224f7191e193b90c8ce3e",
+      "size": 3397,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/5f509d1c6ad3e212b9e224f7191e193b90c8ce3e"
+    },
+    {
+      "path": "docs/tf2/misconceptions.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dce1f5547ff3d5b6ace6391f5c9880d3ba41cf0c",
+      "size": 9127,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/dce1f5547ff3d5b6ace6391f5c9880d3ba41cf0c"
+    },
+    {
+      "path": "docs/tf2/misconceptions.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbb40c637d527666fa085dce7467e5c94c501bee",
+      "size": 15573,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/cbb40c637d527666fa085dce7467e5c94c501bee"
+    },
+    {
+      "path": "docs/tf2/silly_launch_options.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76f31efa78596d924d65d118f99a1d04395072a9",
+      "size": 1323,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/76f31efa78596d924d65d118f99a1d04395072a9"
+    },
+    {
+      "path": "docs/tf2/silly_launch_options.ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1a60a53d45f22b89950ddd4a50a49ac137256de",
+      "size": 2715,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/f1a60a53d45f22b89950ddd4a50a49ac137256de"
+    },
+    {
+      "path": "docs/tf2/strcmds.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c147480c37c8fe4e5a34c64f2f88407ffbe4a15a",
+      "size": 4779,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/c147480c37c8fe4e5a34c64f2f88407ffbe4a15a"
+    },
+    {
+      "path": "mkdocs.base.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cb92a85ce168c04ec438c79fb6296d2fcfa567d",
+      "size": 7993,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/1cb92a85ce168c04ec438c79fb6296d2fcfa567d"
+    },
+    {
+      "path": "mkdocs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fa4ed2a0e320f6b71fd1b366df462ece4a4b44a",
+      "size": 3185,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/3fa4ed2a0e320f6b71fd1b366df462ece4a4b44a"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72581f23abeb3cd66052a4324822525609e0338a",
+      "size": 3981,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/72581f23abeb3cd66052a4324822525609e0338a"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "133ab342e6e0d58ca7a8ca14cf6fbc0722868a1f",
+      "size": 173294,
+      "url": "https://api.github.com/repos/mastercomfig/mastercomfig/git/blobs/133ab342e6e0d58ca7a8ca14cf6fbc0722868a1f"
+    }
+  ],
+  "truncated": false
+}

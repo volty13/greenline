@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/tr_haze"
+	"$model" "1"
+	"$nocull" "1"
+	"$additive" "1"
+	"$translucent" "1"
+}

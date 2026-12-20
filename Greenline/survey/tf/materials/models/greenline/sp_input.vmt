@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/sp_input"
+	"$model" "1"
+	"$nocull" "1"
+}

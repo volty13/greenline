@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "greenline/gl_glassclear"
+	"$surfaceprop" "glass"
+	"$envmap" "greenline/gl_atrium"
+	"$envmaptint" "[0.3400 0.3750 0.3700]"
+	"$translucent" "1"
+	"$nocull" "1"
+}

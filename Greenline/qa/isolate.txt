@@ -1,0 +1,15 @@
+frame:setpos_exact 3328 527 604;setang 0 -90 0
+oblique:setpos_exact 3380 526 568;setang -14 -116 0
+one:setpos_exact 3172 530 601;setang 0 -90 0
+nosprite:r_drawstaticprops 0
+noshadow:r_shadows 0
+full:mat_fullbright 1
+lit:mat_fullbright 2
+normal:mat_fullbright 0;r_shadows 1;r_drawstaticprops 1
+ramp:setpos_exact 3952 359 712.5;setang 3.24 18.5 0
+lobby:setpos_exact 4110 1810 770;setang 3 -90 0
+mid:setpos_exact 4050 1300 770;setang 3 180 0
+post:setpos_exact 3083.26 1685.25 496.94;setang 3.55 -128.50 0
+phase:setpos_exact 3172 530 601;setang 0 -90 0;mat_specular 0
+nospec:setpos_exact 3328 527 604;setang 0 -90 0
+

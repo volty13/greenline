@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/gd_sill"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.05 1.05 1.03]"
+}

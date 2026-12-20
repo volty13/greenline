@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Greenline · Process F12</title>
+<style>
+  :root {
+    font: 16px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    color: #102f26;
+    background: #f8f9f5;
+    --pine: #0e4536;
+    --muted: #50665e;
+    --edge: #d3ddd4;
+    --pad: clamp(14px, 2.45vmin, 36px);
+    --rail: clamp(204px, 15.6vw, 274px);
+    --gap: clamp(18px, 1.65vw, 34px);
+    --head: clamp(62px, 8.6vh, 98px);
+    --foot: clamp(58px, 7.6vh, 90px);
+    --height: max(375px, 100vh - var(--pad) * 2 - var(--head) - var(--foot));
+  }
+  @supports (height: 100dvh) {
+    :root { --height: max(375px, 100dvh - var(--pad) * 2 - var(--head) - var(--foot)) }
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body, h1, figure, p { margin: 0 }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: var(--pad);
+  }
+  button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
+  button { border: 0; background: none; cursor: pointer; padding: 0 }
+  a { text-decoration: none }
+  a:hover { text-decoration: underline; text-underline-offset: .24em }
+  svg { display: block; flex-shrink: 0 }
+  :focus-visible { outline: 3px solid #197552; outline-offset: 3px }
+  main { width: min(100%, calc(var(--height) * 16 / 9 + var(--gap) + var(--rail))) }
+  header, .brand, .controls, .count, .actions, .compare, .keyhint, .open {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    min-height: var(--head);
+    justify-content: space-between;
+    padding-bottom: calc(var(--pad) * .75);
+    gap: 12px;
+  }
+  .brand { gap: clamp(10px,1vw,18px); margin-right: auto }
+  h1 { font-size: clamp(26px,2.1vw,38px); line-height: 1.1; font-weight: 690; letter-spacing: -.05em }
+  .mark { width: clamp(27px,2.2vw,40px); height: auto }
+  .place {
+    margin-left: .35em;
+    padding-left: 1.3em;
+    border-left: 1px solid #c5d0c7;
+    line-height: 1.65;
+    font-size: clamp(14px,1vw,17px);
+    font-weight: 600;
+  }
+  .place span, .count span { color: var(--muted); font-weight: 400 }
+  .place i, .count i { color: #96a79f; padding: 0 .58em; font-style: normal }
+  .controls { gap: 8px }
+  .count { margin-right: .9em; font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 650 }
+  .arrow {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--edge);
+  }
+  .arrow:hover { background: var(--pine); color: white; border-color: var(--pine) }
+  .viewer { display: grid; grid-template-columns: minmax(0,1fr) var(--rail); grid-template-rows: auto auto; column-gap: var(--gap) }
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #e6ebe2;
+    border-radius: 11px;
+    overflow: hidden;
+    isolation: isolate;
+    user-select: none;
+    --split: 45%;
+  }
+  .stage img, .cover, #position {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .stage img { object-fit: contain; pointer-events: none }
+  #refclip { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+  #shot, #reference { transform-origin: 0 0; transform: var(--zoom, none) }
+  #position {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    opacity: 0;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    z-index: 3;
+  }
+  #position::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 42px }
+  #position::-moz-range-thumb { width: 1px; height: 42px; border: 0 }
+  .divider {
+    position: absolute;
+    left: var(--split);
+    height: 100%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: #fff;
+    box-shadow: 0 0 3px #162b2190;
+    pointer-events: none;
+  }
+  .grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: white;
+    border: 2px solid white;
+    background: var(--pine);
+    box-shadow: 0 2px 10px #123c2a43;
+  }
+  #position:focus-visible ~ .divider .grip { outline: 3px solid #b5fb65; outline-offset: 2px }
+  #position:active ~ .divider .grip { background: #b6f664; color: var(--pine) }
+  [data-repair] .grip { top: 74% }
+  [data-end="start"] .grip { transform: translate(-4%,-50%) }
+  [data-end="end"] .grip { transform: translate(-96%,-50%) }
+  .badge {
+    position: absolute;
+    top: clamp(10px,1.3vw,22px);
+    padding: 6px 12px 7px;
+    color: white;
+    font-size: clamp(12px,.9vw,15px);
+    font-weight: 600;
+    letter-spacing: .01em;
+    background: #10271de0;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  #left { left: clamp(10px,1.3vw,22px) }
+  #right { right: clamp(10px,1.3vw,22px) }
+  #right::before {
+    content: "";
+    display: inline-block;
+    width: .56em;
+    height: .56em;
+    background: #b3f05a;
+    margin: 0 .58em .08em 0;
+    border-radius: 50%;
+  }
+  #notice { position: absolute; inset: 0; display: grid; place-items: center; padding: 15px; text-align: center }
+  nav { position: relative; min-width: 0 }
+  #shots {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: repeat(var(--count,9), minmax(0,1fr));
+    gap: clamp(2px,.55vh,9px);
+  }
+  .photo {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px,1vw,18px);
+    padding: 0 clamp(6px,.65vw,12px);
+    border-radius: 8px;
+    font-size: clamp(14px,1vw,17px);
+    font-weight: 560;
+    text-align: left;
+    min-height: 0;
+    white-space: nowrap;
+    color: #344c43;
+  }
+  .photo img { width: 42%; max-height: 82%; aspect-ratio: 16/9; object-fit: cover; border-radius: 5px }
+  .photo:hover { background: #e9eee6 }
+  .photo[aria-pressed=true] { color: #fff; background: var(--pine) }
+  .photo[aria-pressed=true] img { box-shadow: 0 0 0 1px #efffd45e }
+  .actions {
+    grid-column: 1;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: var(--foot);
+    padding-top: calc(var(--pad) * .7);
+    font-size: clamp(13px, .95vw, 16px);
+    color: var(--muted);
+  }
+  .compare { gap: clamp(12px,1.35vw,22px) }
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: #e8eee6;
+    padding: 3px;
+    border-radius: 9px;
+  }
+  .switch button {
+    padding: .56em 1.02em .63em;
+    color: #485e53;
+    font-weight: 560;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+  .switch button:hover { color: #103f31 }
+  .switch button[aria-pressed=true] { color: var(--pine); background: white; box-shadow: 0 1px 3px #082c1d26 }
+  .sections { font-size: clamp(13px,.95vw,16px); margin-right: clamp(4px,1.3vw,24px) }
+  .sections button[aria-pressed=true] { color: white; background: var(--pine) }
+  .keyhint { gap: 5px; font-size: .95em }
+  .keyhint span { margin-right: .2em }
+  kbd { font: 15px/1 "Segoe UI Symbol",sans-serif; border: 1px solid var(--edge); border-radius: 4px; padding: 3px 4px }
+  .open { gap: 7px; color: var(--pine); font-weight: 600; white-space: nowrap; padding-block: 9px }
+  #description { line-height: 1.5 }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  @media (max-width: 1050px), (max-height: 620px) {
+    :root { --pad: 14px; --gap: 12px; --rail: 174px; --head: 54px; --foot: 52px }
+    .photo { gap: 8px; padding-inline: 5px; font-size: 13px }
+    .photo img { width: 40% }
+    .keyhint { display: none }
+    .arrow { width: 36px; height: 36px }
+  }
+  @media (max-width: 860px), (max-height: 520px) {
+    body { align-items: start }
+    main { width: min(100%, max(580px, calc((100dvh - 214px) * 16 / 9))) }
+    .viewer { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto }
+    .actions { grid-row: 2; padding-top: 6px }
+    nav { grid-row: 3; margin-top: 10px }
+    #shots { position: static; grid-template-rows: none; grid-template-columns: repeat(var(--count,9),minmax(0,1fr)); gap: 5px }
+    .photo { flex-direction: column; font-size: 12px; padding: 4px 4px 6px; white-space: normal; text-align: center; gap: 4px }
+    .photo img { width: 100%; max-height: none }
+    .grip { width: 37px; height: 37px }
+  }
+  @media (max-width: 760px), (max-width: 860px) and (max-height: 630px), (max-height: 520px) {
+    header { flex-wrap: wrap; row-gap: 8px }
+    .sections { order: 3; width: 100%; margin: 0 }
+    .sections button { flex: 1 }
+  }
+  @media (max-width: 700px) {
+    .brand { display: grid; grid-template-columns: auto 1fr; column-gap: 9px; row-gap: 1px }
+    .mark { grid-row: 1 / 3; align-self: start; margin-top: 4px }
+    h1 { font-size: 23px }
+    .place { padding: 0; margin: 0; border: 0; font-size: 12px }
+    .place i { padding: 0 .3em }
+    .controls { gap: 5px }
+    .count { margin-right: 4px; font-size: 12px }
+    .arrow { width: 34px; height: 34px }
+    #shots { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px }
+    .photo { font-size: 13px; font-weight: 600 }
+    .actions { gap: 8px; font-size: 13px }
+    #changes { gap: 7px }
+    .switch button { padding: .62em .7em }
+    .open { gap: 4px }
+    .badge { padding: 4px 7px; font-size: 11px }
+    .stage { border-radius: 8px }
+    #shadows { gap: 6px }
+    #shadows .switch button { padding-inline: .55em }
+    #shadows .open { display: none }
+  }
+  @media (max-width: 365px) {
+    #changes .switch button { padding-inline: .42em }
+    #stage[data-detail] ~ .actions { flex-wrap: wrap }
+    #stage[data-detail] ~ .actions > .open span { font-size: 0 }
+    #stage[data-detail] ~ .actions > .open span::after { content: "Full size"; font-size: 12px }
+  }
+  @media (max-width: 430px) {
+    :root { --pad: 10px }
+    .count { display: none }
+    .actions { font-size: 12px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="mark" width="38" height="32" viewBox="0 0 38 32" aria-hidden="true">
+        <path fill="#17805b" d="M.8 31 4.1 16h7.5L8.3 31z"/>
+        <path fill="#68b549" d="M11.5 31 16.7 8h7.4l-5.2 23z"/>
+        <path fill="#a5da29" d="M22.2 31 29 1h7.5l-6.8 30z"/>
+      </svg>
+      <h1>Greenline</h1>
+      <div class="place">Process F12<i>/</i><span>Last point</span></div>
+    </div>
+    <div class="switch sections" role="group" aria-label="View collection">
+      <button id="mapViews" aria-pressed="true" aria-controls="shots">Map views</button>
+      <button id="latest" aria-pressed="false" aria-controls="shots">Latest fixes</button>
+    </div>
+    <div class="controls">
+      <div class="count"><b id="index">01</b><i>/</i><span id="total">09</span></div>
+      <button class="arrow" id="prev" aria-label="Previous view" title="Previous view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </button>
+      <button class="arrow" id="next" aria-label="Next view" title="Next view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+  <section class="viewer" aria-label="Greenline in Team Fortress 2">
+    <figure class="stage" id="stage">
+      <img id="shot" src="views/concept.png" alt="Greenline in TF2 seen from the entrance to last" fetchpriority="high">
+      <div class="cover" id="cover">
+        <div id="refclip"><img id="reference" alt="Greenline concept art" src="../Process concepts/02-Greenline-Last.png" fetchpriority="high"></div>
+        <input type="range" min="0" max="100" step="1" value="45" id="position" aria-label="Comparison divider" aria-describedby="hint">
+        <span class="divider" aria-hidden="true">
+          <span class="grip">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5m8-10 5 5-5 5"/></svg>
+          </span>
+        </span>
+        <span class="badge" id="left">Concept</span>
+        <span class="badge" id="right">In game</span>
+      </div>
+      <p id="notice" role="status" hidden></p>
+    </figure>
+    <nav aria-label="Game views"><div id="shots"></div></nav>
+    <div class="actions">
+      <div class="compare" id="compare">
+        <div class="switch" role="group" aria-label="Compare the in-game view with">
+          <button id="art" aria-pressed="true">Concept</button>
+          <button id="stock" aria-pressed="false">Original map</button>
+        </div>
+        <div class="keyhint" aria-hidden="true"><span>Drag to compare or use</span><kbd>←</kbd><kbd>→</kbd></div>
+      </div>
+      <div class="compare" id="shadows" hidden>
+        <div class="switch" role="group" aria-label="Shadow detail">
+          <button data-detail="point" aria-pressed="true">Full point</button>
+          <button data-detail="pipes" aria-pressed="false">Pipe wall</button>
+          <button data-detail="ramp" aria-pressed="false">Ramp</button>
+        </div>
+        <a class="open" href="views/right.png" target="_blank" rel="noopener">Right ramp close-up ↗</a>
+        <div class="keyhint" aria-hidden="true"><span>Drag to compare</span><kbd>←</kbd><kbd>→</kbd></div>
+      </div>
+      <div class="compare" id="changes" hidden>
+        <div class="switch" role="group" aria-label="Repair detail">
+          <button id="whole" aria-pressed="true">Full view</button>
+          <button id="closer" aria-pressed="false">Close-up</button>
+        </div>
+        <a class="open" id="before" target="_blank" rel="noopener" aria-label="Open the earlier capture at full size in a new tab">Before ↗</a>
+        <div class="keyhint" aria-hidden="true"><span>Drag to compare or use</span><kbd>←</kbd><kbd>→</kbd></div>
+      </div>
+      <p hidden id="description"></p>
+      <a class="open" id="open" href="views/concept.png" target="_blank" rel="noopener" aria-label="Open the in-game image at full size in a new tab">
+        <span id="openText">Full-size capture</span>
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
+      </a>
+    </div>
+    <span class="sr" id="hint">Use the left and right arrow keys to move the divider. Home shows the right image. End shows the left image.</span>
+    <span class="sr" aria-live="polite" id="current"></span>
+  </section>
+</main>
+<script>
+  "use strict";
+  const gallery = [
+    ["concept", "Compare", "The approach to RED last"],
+    ["play", "First person", "The starting view with LightHUD."],
+    ["front", "Capture point", "The point and the glass tower from the main ramp."],
+    ["low", "Lower ramp", "Looking up through the glass at the bamboo."],
+    ["booth", "Control room", "The workstations inside the glass tower."],
+    ["supply", "Pipework", "White pipes behind the glass and along the walls."],
+    ["under", "Bamboo beds", "The planted beds beneath the floor grating."],
+    ["corner", "Corner panels", "The panel joints on the lime column."],
+    ["mirror", "BLU last", "The same approach at the other end of the map."]
+  ];
+  const fixes = [
+    ["topwall", "Ramp panel", "The upper landing and wall panel seen from the ramp."],
+    ["framed", "Window light", "The wall finish and lighting around the window."],
+    ["turnexit", "Exit frame", "The window frame by the exit."],
+    ["lime", "Lime column", "The panel joint at the entrance."],
+    ["upperroom", "Above spawn", "The neutral tile floor in the room above spawn."],
+    ["garage", "Battlements", "The side ramp leading to Battlements."]
+  ];
+  const byId = id => document.getElementById(id);
+  const range = byId("position"), stage = byId("stage"), cover = byId("cover");
+  const shot = byId("shot"), reference = byId("reference"), left = byId("left"), right = byId("right");
+  const art = byId("art"), stock = byId("stock"), description = byId("description");
+  const panel = byId("shots"), opening = byId("open"), notice = byId("notice");
+  const mapViews = byId("mapViews"), latest = byId("latest"), before = byId("before");
+  let views = [], buttons = [], selected = 0, useOriginal = false;
+  const last = new Map([[gallery, 0], [fixes, 0]]);
+  const isFix = () => views === fixes;
+  const isPoint = () => views[selected][0] === "front";
+  const canCompare = () => isFix() || isPoint() || selected === 0;
+  const targets = {
+    topwall: [925, 401, 3.65], framed: [520, 325, 2.45], turnexit: [720, 418, 2.5],
+    lime: [800, 346, 3.3], upperroom: [800, 558, 1.55], garage: [790, 566, 1.65]
+  };
+  const whole = byId("whole"), closer = byId("closer");
+  let closeUp = false;
+  const defaultSplit = () => isFix() && !closeUp
+    ? Math.round(targets[views[selected][0]][0] / 16) : isPoint() || isFix() ? 50 : 45;
+  function showRepair(zoom) {
+    closeUp = zoom;
+    whole.setAttribute("aria-pressed", String(!zoom));
+    closer.setAttribute("aria-pressed", String(zoom));
+    const [x,y,k] = targets[views[selected][0]];
+    const dx = 50 - x * k / 16, dy = 50 - y * k / 9;
+    stage.style.setProperty("--zoom", zoom ? "translate(" + dx + "%," + dy + "%) scale(" + k + ")" : "none");
+    stage.dataset.repair = zoom ? "detail" : "full";
+    range.value = defaultSplit();
+    slide();
+  }
+  const currentKey = () => views[selected][0] + (isFix() && closeUp ? "-zoom" : "");
+  whole.onclick = () => { showRepair(false); remember(currentKey()) };
+  closer.onclick = () => { showRepair(true); remember(currentKey()) };
+  function remember(key) {
+    // Keep copied local links on the current angle without filling browser history.
+    try { window.history.replaceState(null, "", "#" + key) } catch {}
+  }
+  const details = Array.from(byId("shadows").querySelectorAll("button"));
+  function detail(name) {
+    const zoom = {
+      point: "none",
+      pipes: "translate(-196%, -37%) scale(3)",
+      ramp: "translate(-205%, -210%) scale(3.2)"
+    };
+    stage.style.setProperty("--zoom", zoom[name]);
+    if (isPoint()) stage.dataset.detail = name;
+    else delete stage.dataset.detail;
+    details.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.detail === name)));
+  }
+  details.forEach(button => { button.onclick = () => {
+    detail(button.dataset.detail);
+    remember(button.dataset.detail === "point" ? "front" : button.dataset.detail);
+    range.value = defaultSplit();
+    slide();
+  }});
+
+  function slide() {
+    const n = Number(range.value), x = stage.clientWidth * n / 100;
+    stage.style.setProperty("--split", n + "%");
+    stage.dataset.end = n === 0 ? "start" : n === 100 ? "end" : "";
+    left.style.visibility = x < left.offsetWidth + 26 ? "hidden" : "visible";
+    right.style.visibility = stage.clientWidth - x < right.offsetWidth + 26 ? "hidden" : "visible";
+    range.setAttribute("aria-valuetext", n + "% " + left.textContent + ", " + (100-n) + "% " + right.textContent);
+  }
+  function checkImages() {
+    const missing = shot.complete && !shot.naturalWidth;
+    const noReference = reference.complete && !reference.naturalWidth;
+    cover.hidden = !canCompare() || missing || noReference;
+    before.hidden = noReference;
+    opening.hidden = missing;
+    notice.hidden = !missing;
+    notice.textContent = missing ? "This frame is missing from the views folder." : "";
+    if (canCompare() && noReference) byId("current").textContent = "Reference unavailable. Showing the in-game view.";
+    slide();
+  }
+  function compare(useStock) {
+    useOriginal = useStock;
+    art.setAttribute("aria-pressed", String(!useStock));
+    stock.setAttribute("aria-pressed", String(useStock));
+    const [image, name] = views[selected];
+    let url;
+    if (isFix()) {
+      left.textContent = "Before";
+      right.textContent = "Updated";
+      reference.alt = name + " before the update";
+      url = "views/" + image + "_before.png";
+      before.href = url;
+    } else if (isPoint()) {
+      left.textContent = "Earlier shadows";
+      right.textContent = "Updated shadows";
+      reference.alt = "Greenline before the shadow refinements";
+      url = "views/previous.png";
+    } else {
+      left.textContent = useStock ? "Original map" : "Concept";
+      right.textContent = "In game";
+      reference.alt = useStock ? "Original Process F12 in TF2" : "Greenline concept art";
+      url = "../Process concepts/" + (useStock ? "Original-Last.png" : "02-Greenline-Last.png");
+    }
+    if (reference.getAttribute("src") !== url) reference.src = url;
+    range.value = defaultSplit();
+    checkImages();
+  }
+  function select(index, focus = false, writeHash = true) {
+    selected = (index + views.length) % views.length;
+    const [image, name, text] = views[selected];
+    last.set(views, selected);
+    if (writeHash) remember(currentKey());
+    if (shot.getAttribute("src") !== "views/" + image + ".png") shot.src = "views/" + image + ".png";
+    shot.alt = text;
+    opening.href = shot.src;
+    byId("openText").textContent = isFix() ? "Updated" : "Full-size capture";
+    opening.setAttribute("aria-label", isFix() ? "Open the updated capture at full size in a new tab" : "Open the in-game image at full size in a new tab");
+    byId("index").textContent = String(selected + 1).padStart(2, "0");
+    byId("current").textContent = name + ". " + text;
+    byId("compare").hidden = isFix() || selected !== 0;
+    byId("changes").hidden = !isFix();
+    byId("shadows").hidden = !isPoint();
+    detail("point");
+    if (isFix()) showRepair(closeUp);
+    else delete stage.dataset.repair;
+    description.hidden = canCompare();
+    description.textContent = text;
+    buttons.forEach((b, i) => {
+      b.setAttribute("aria-pressed", String(i === selected));
+      b.tabIndex = i === selected ? 0 : -1;
+    });
+    if (focus) buttons[selected].focus();
+    if (canCompare()) compare(useOriginal);
+    else checkImages();
+  }
+  function thumbnail([image, name], i) {
+    const b = document.createElement("button"), t = document.createElement("img");
+    b.className = "photo";
+    t.alt = "";
+    t.decoding = "sync";
+    t.src = "views/" + image + ".png";
+    t.onerror = () => { t.hidden = true };
+    b.append(t, document.createTextNode(name));
+    b.onclick = () => select(i);
+    return b;
+  }
+  function collection(items, index = last.get(items), writeHash = true) {
+    if (items !== views) {
+      views = items;
+      buttons = views.map(thumbnail);
+      panel.replaceChildren(...buttons);
+      panel.style.setProperty("--count", views.length);
+      byId("total").textContent = String(views.length).padStart(2, "0");
+      mapViews.setAttribute("aria-pressed", String(!isFix()));
+      latest.setAttribute("aria-pressed", String(isFix()));
+    }
+    select(index, false, writeHash);
+  }
+  mapViews.onclick = () => collection(gallery);
+  latest.onclick = () => collection(fixes);
+  panel.addEventListener("keydown", event => {
+    const n = {ArrowLeft: selected-1, ArrowUp: selected-1, ArrowRight: selected+1,
+      ArrowDown: selected+1, Home: 0, End: views.length-1}[event.key];
+    if (typeof n === "number") {
+      event.preventDefault();
+      select(n, true);
+    }
+  });
+  byId("prev").onclick = () => select(selected-1);
+  byId("next").onclick = () => select(selected+1);
+  art.onclick = () => compare(false);
+  stock.onclick = () => compare(true);
+  range.oninput = slide;
+  stage.ondblclick = () => { range.value = defaultSplit(); slide() };
+  shot.onload = shot.onerror = reference.onload = reference.onerror = checkImages;
+  window.addEventListener("resize", slide);
+  const fromLink = () => {
+    const id = window.location.hash.slice(1);
+    const zoom = id === "pipes" || id === "ramp";
+    const fix = id === "fixes" ? 0 : fixes.findIndex(v => v[0] === id.replace(/-zoom$/, ""));
+    if (fix >= 0) {
+      closeUp = id.endsWith("-zoom");
+      return collection(fixes, fix, false);
+    }
+    collection(gallery, Math.max(0, gallery.findIndex(v => v[0] === (zoom ? "front" : id))), false);
+    if (zoom) detail(id);
+  };
+  window.addEventListener("hashchange", fromLink);
+  fromLink();
+</script>
+</body>
+</html>

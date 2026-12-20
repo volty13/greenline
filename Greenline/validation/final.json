@@ -1,0 +1,227 @@
+{
+  "sha256": "1e1554543d089f65664860598f60db224c028451d38b8bf621cb9ca4bed1e633",
+  "glass": {
+    "sheets": 24,
+    "verified_pairs": 12,
+    "residual_units": {
+      "tr_orchard": [
+        0.0
+      ],
+      "tr_orchard_b": [
+        0.0
+      ],
+      "tr_west_a": [
+        0.0
+      ],
+      "tr_west_b": [
+        0.0
+      ],
+      "tr_canopy": [
+        0.0,
+        0.0
+      ],
+      "tr_transom": [
+        0.0001,
+        0.0001
+      ],
+      "tr_prom": [
+        0.0,
+        0.0
+      ]
+    },
+    "mullions": {
+      "1405": {
+        "material": "tr_orchard",
+        "lines": 2,
+        "peak": 0.088,
+        "review": false
+      },
+      "1407": {
+        "material": "tr_orchard_b",
+        "lines": 2,
+        "peak": 0.233,
+        "review": false
+      },
+      "1409": {
+        "material": "tr_west_a",
+        "lines": 3,
+        "peak": 0.405,
+        "review": false
+      },
+      "1411": {
+        "material": "tr_west_b",
+        "lines": 3,
+        "peak": 0.315,
+        "review": false
+      },
+      "1413": {
+        "material": "tr_canopy",
+        "lines": 8,
+        "peak": 0.386,
+        "review": false
+      },
+      "1415": {
+        "material": "tr_canopy",
+        "lines": 8,
+        "peak": 0.386,
+        "review": false
+      },
+      "1417": {
+        "material": "tr_transom",
+        "lines": 5,
+        "peak": 0.213,
+        "review": false
+      },
+      "1419": {
+        "material": "tr_transom",
+        "lines": 5,
+        "peak": 0.213,
+        "review": false
+      },
+      "1421": {
+        "material": "tr_prom",
+        "lines": 11,
+        "peak": 0.46,
+        "review": false
+      },
+      "1423": {
+        "material": "tr_prom",
+        "lines": 10,
+        "peak": 0.447,
+        "review": false
+      }
+    },
+    "upper_door_clearance": null,
+    "issues": []
+  },
+  "boundary": {
+    "exterior_roof": [],
+    "mismatched_windows": []
+  },
+  "reflections": {
+    "red": 37,
+    "blu": 36,
+    "size": 512,
+    "faces": 7,
+    "mips": 10,
+    "rotation_error": 0,
+    "border_peak": 10.5,
+    "border_p99": 10.5,
+    "captures": {
+      "concept": {
+        "samples": 452,
+        "p95": 1.93,
+        "longest_run_over_7": 1
+      },
+      "mirror": {
+        "samples": 452,
+        "p95": 1.93,
+        "longest_run_over_7": 1
+      },
+      "front": {
+        "samples": 28,
+        "p95": 0.97,
+        "longest_run_over_7": 0
+      },
+      "reverse": {
+        "samples": 219,
+        "p95": 2.14,
+        "longest_run_over_7": 2
+      },
+      "low": {
+        "samples": 12,
+        "p95": 1.41,
+        "longest_run_over_7": 0
+      },
+      "gallery": {
+        "samples": 41,
+        "p95": 0.72,
+        "longest_run_over_7": 0
+      },
+      "under": {
+        "samples": 205,
+        "p95": 0.79,
+        "longest_run_over_7": 0
+      },
+      "center": {
+        "samples": 1019,
+        "p95": 1.0,
+        "longest_run_over_7": 0
+      },
+      "supply": {
+        "samples": 476,
+        "p95": 1.95,
+        "longest_run_over_7": 0
+      },
+      "frontblue": {
+        "samples": 28,
+        "p95": 0.97,
+        "longest_run_over_7": 0
+      },
+      "turn": {
+        "samples": 76,
+        "p95": 0.95,
+        "longest_run_over_7": 1
+      },
+      "early": {
+        "samples": 315,
+        "p95": 3.14,
+        "longest_run_over_7": 3
+      },
+      "seam": {
+        "samples": 470,
+        "p95": 1.72,
+        "longest_run_over_7": 0
+      },
+      "right": {
+        "samples": 372,
+        "p95": 1.0,
+        "longest_run_over_7": 1
+      },
+      "left": {
+        "samples": 371,
+        "p95": 1.0,
+        "longest_run_over_7": 1
+      }
+    }
+  },
+  "visible_candidates_before_prop_masking": {},
+  "RED": {
+    "faces": 1919,
+    "shared_spans": 4771,
+    "coplanar_same": 1494,
+    "grid_checked": 365,
+    "coplanar_uv_errors": 0,
+    "grid_offsets": 0,
+    "mirror_equal_material": 1867,
+    "mirror_uv_errors": 0,
+    "mirror_other_material": [],
+    "collapsed_uv": 0,
+    "post": {
+      "contacts": 90,
+      "active": 58,
+      "lines": 127,
+      "peak": 0.142,
+      "misaligned": 0
+    }
+  },
+  "BLU": {
+    "faces": 1871,
+    "shared_spans": 4600,
+    "coplanar_same": 1453,
+    "grid_checked": 376,
+    "coplanar_uv_errors": 0,
+    "grid_offsets": 0,
+    "mirror_equal_material": 1835,
+    "mirror_uv_errors": 0,
+    "mirror_other_material": [],
+    "collapsed_uv": 0,
+    "post": {
+      "contacts": 91,
+      "active": 58,
+      "lines": 127,
+      "peak": 0.142,
+      "misaligned": 0
+    }
+  }
+}

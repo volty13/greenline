@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "greenline/gl_frost"
+	"$model" "1"
+	"$nocull" "1"
+	"$translucent" "1"
+	"$noshadow" "1"
+}

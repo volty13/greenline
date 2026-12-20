@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/us_rail"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.130 1.120 1.000]"
+}

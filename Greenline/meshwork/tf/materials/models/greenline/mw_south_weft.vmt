@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mw_south_weft"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.345 1.302 1.379]"
+}

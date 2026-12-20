@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/sp_battlements"
+	"$model" "1"
+	"$nocull" "1"
+}

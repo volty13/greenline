@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "greenline/gl_trim"
+	"$surfaceprop" "metal"
+	"$envmap" "greenline/gl_atrium"
+	"$envmaptint" "[0.1260 0.1350 0.1250]"
+}

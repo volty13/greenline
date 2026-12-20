@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/sp_contact_desk"
+	"$model" "1"
+	"$nocull" "1"
+	"$translucent" "1"
+	"$noshadow" "1"
+}

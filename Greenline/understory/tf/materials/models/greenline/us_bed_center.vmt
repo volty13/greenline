@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/us_bed_center"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.080 1.085 1.000]"
+}

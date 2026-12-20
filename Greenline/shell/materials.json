@@ -1,0 +1,87 @@
+{
+  "wall": [
+    "greenline/gl_wall",
+    256,
+    256
+  ],
+  "lime": [
+    "greenline/gl_lime",
+    256,
+    256
+  ],
+  "band": [
+    "greenline/gl_band",
+    256,
+    512
+  ],
+  "floor": [
+    "greenline/gl_floor",
+    256,
+    256
+  ],
+  "ramp": [
+    "greenline/gl_ramp",
+    128,
+    128
+  ],
+  "ceiling": [
+    "greenline/gl_ceiling",
+    256,
+    256
+  ],
+  "porcelain": [
+    "greenline/gl_porcelain",
+    128,
+    128
+  ],
+  "trim": [
+    "greenline/gl_trim",
+    64,
+    64
+  ],
+  "white": [
+    "greenline/gl_white",
+    64,
+    64
+  ],
+  "rail": [
+    "greenline/gl_rail",
+    64,
+    64
+  ],
+  "shadow": [
+    "greenline/gl_shadow",
+    64,
+    64
+  ],
+  "shutter": [
+    "greenline/gl_shutter",
+    128,
+    128
+  ],
+  "glass": [
+    "greenline/gl_glass",
+    128,
+    128
+  ],
+  "glassclear": [
+    "greenline/gl_glassclear",
+    128,
+    128
+  ],
+  "boothglass": [
+    "greenline/gl_boothglass",
+    128,
+    128
+  ],
+  "grate": [
+    "greenline/gl_grate",
+    64,
+    64
+  ],
+  "truss": [
+    "greenline/gl_truss",
+    192,
+    48
+  ]
+}

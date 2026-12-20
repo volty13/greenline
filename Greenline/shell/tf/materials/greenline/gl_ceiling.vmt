@@ -1,0 +1,5 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "greenline/gl_ceiling"
+	"$surfaceprop" "metal"
+}

@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/sp_blank"
+	"$model" "1"
+	"$no_draw" "1"
+	"$noshadow" "1"
+	"$alphatest" "1"
+	"$alphatestreference" "0.5"
+}

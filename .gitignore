@@ -1,0 +1,63 @@
+# Game installations, demos and personal settings stay on the workstation.
+/outputs/Greenline/*
+!/outputs/Greenline/Compare.html
+!/outputs/Greenline/Quick start.md
+!/outputs/Greenline/views/
+/outputs/Greenline/views/*
+!/outputs/Greenline/views/*.png
+/outputs/Greenline */
+*.bsp
+*.bsp.*
+*.dem
+*.vdm
+*.tga
+*.log
+*.cache
+*.partial
+*.pending
+*.exe
+*.pdb
+*.dll
+*.dll.exp
+*.dll.lib
+*.pyc
+__pycache__/
+.venv/
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Environment and reproducible intermediate outputs.
+/Greenline/build/
+/Greenline/kit/python-portable/
+/Greenline/kit/atelier/
+/Greenline/occlusion/ao_cache.bin
+/Greenline/launcher/target/
+/Greenline/*/stems/
+/Greenline/config/upstream/base/
+/Greenline/config/upstream/light/
+/Greenline/config/upstream/lighthud.zip
+/Greenline/config/upstream/light.json
+/Greenline/config/upstream/gameinfo-reference.txt
+/Greenline/config/tf/custom/lighthud/
+/Greenline/qa/*_demo/full.png
+
+# New test sessions may contain private player names and IDs.
+/Greenline/qa/*/
+!/Greenline/qa/details/
+!/Greenline/qa/former/
+!/Greenline/qa/polished/
+!/Greenline/qa/prior/
+!/Greenline/qa/plinth1/
+!/Greenline/qa/r04/
+!/Greenline/qa/r07/
+!/Greenline/qa/r09/
+!/Greenline/qa/r11/
+!/Greenline/qa/r12/
+!/Greenline/qa/r16/
+!/Greenline/qa/release/
+!/Greenline/qa/verified_launcher/
+!/Greenline/qa/verified_demo/
+!/Greenline/qa/polished_demo/

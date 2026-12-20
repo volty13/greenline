@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "greenline/gl_band"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[.93 .985 .92]"
+}

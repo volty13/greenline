@@ -1,0 +1,2623 @@
+{
+  "sha": "a4a35acc8afac804f0719850ff2d4114ffb6ff49",
+  "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/a4a35acc8afac804f0719850ff2d4114ffb6ff49",
+  "tree": [
+    {
+      "path": "#styles",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a7ae4783df50e95e32069381e834929acb8fae86",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/a7ae4783df50e95e32069381e834929acb8fae86"
+    },
+    {
+      "path": "#styles/default",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "03c662ca85d16a847103ebeb254d33e5a6a2731b",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/03c662ca85d16a847103ebeb254d33e5a6a2731b"
+    },
+    {
+      "path": "#styles/default/resource",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c9063215b749afb3048764c269f8216e6944dbf3",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/c9063215b749afb3048764c269f8216e6944dbf3"
+    },
+    {
+      "path": "#styles/default/resource/clientscheme.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "909f0f52e8d10f5902c78e1e6c53c9b423c4d366",
+      "size": 79351,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/909f0f52e8d10f5902c78e1e6c53c9b423c4d366"
+    },
+    {
+      "path": "#styles/default/resource/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0de1348e9a83549055f5e514d25b75232cc9cde7",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/0de1348e9a83549055f5e514d25b75232cc9cde7"
+    },
+    {
+      "path": "#styles/default/resource/ui/disguisestatuspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22648a6631814c366d644a723d5c1c4b29de43b2",
+      "size": 3197,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/22648a6631814c366d644a723d5c1c4b29de43b2"
+    },
+    {
+      "path": "#styles/default/resource/ui/hudaccountpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "626dafd2fc153d0f6fea975f6661a634536bceb4",
+      "size": 1010,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/626dafd2fc153d0f6fea975f6661a634536bceb4"
+    },
+    {
+      "path": "#styles/default/resource/ui/hudammoweapons.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96d2f0347c160cd78e26ad2a0e4ba0c015951b03",
+      "size": 3676,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/96d2f0347c160cd78e26ad2a0e4ba0c015951b03"
+    },
+    {
+      "path": "#styles/default/resource/ui/hudcurrencyaccount.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "774a9a0df2cb0adbaa17233a51d81e15087aec78",
+      "size": 930,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/774a9a0df2cb0adbaa17233a51d81e15087aec78"
+    },
+    {
+      "path": "#styles/default/resource/ui/huddemomancharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecd27c49c655d8dac94159814234f5045df152ea",
+      "size": 309,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ecd27c49c655d8dac94159814234f5045df152ea"
+    },
+    {
+      "path": "#styles/default/resource/ui/huddemomanpipes.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26d1a309d05a95cebccb35d0ce2c7b889d51bc69",
+      "size": 1947,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/26d1a309d05a95cebccb35d0ce2c7b889d51bc69"
+    },
+    {
+      "path": "#styles/default/resource/ui/huditemeffectmeter.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e202284067ecfc86a04c87164b857d487ac73755",
+      "size": 1055,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e202284067ecfc86a04c87164b857d487ac73755"
+    },
+    {
+      "path": "#styles/default/resource/ui/huditemeffectmeter_demoman.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa249c103703f7832b2ff1dd29552b310db2ee30",
+      "size": 2802,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/aa249c103703f7832b2ff1dd29552b310db2ee30"
+    },
+    {
+      "path": "#styles/default/resource/ui/huditemeffectmeter_scout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "feeb80223b3baf43de8530f875d4b89f1c0f73d8",
+      "size": 133,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/feeb80223b3baf43de8530f875d4b89f1c0f73d8"
+    },
+    {
+      "path": "#styles/default/resource/ui/huditemeffectmeter_sodapopper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94527e5fd913d7945aa58bebee4c62383f72e901",
+      "size": 138,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/94527e5fd913d7945aa58bebee4c62383f72e901"
+    },
+    {
+      "path": "#styles/default/resource/ui/hudmediccharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b3240cba1a4ab44e62b322a8f52f23e9c4d4eb3",
+      "size": 3204,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3b3240cba1a4ab44e62b322a8f52f23e9c4d4eb3"
+    },
+    {
+      "path": "#styles/default/resource/ui/hudplayerhealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e819df8343bb9698f5cfa62583811c2e532e5a2c",
+      "size": 18666,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e819df8343bb9698f5cfa62583811c2e532e5a2c"
+    },
+    {
+      "path": "#styles/default/resource/ui/hudspellselection.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e5360e51c2fa9ffcfc7bef83fa62f036aae7252",
+      "size": 1710,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7e5360e51c2fa9ffcfc7bef83fa62f036aae7252"
+    },
+    {
+      "path": "#styles/default/resource/ui/mvminworldcurrency.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d711471b94c2e434d588ec1139ef990d05ce8a2a",
+      "size": 1371,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d711471b94c2e434d588ec1139ef990d05ce8a2a"
+    },
+    {
+      "path": "#styles/default/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3c487b21a1af615cdb7828dd6018fb3153ce803c",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/3c487b21a1af615cdb7828dd6018fb3153ce803c"
+    },
+    {
+      "path": "#styles/default/scripts/hudanimations_light.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dffcf2b5c3768f475a87015acfdf4b96b4665595",
+      "size": 8414,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/dffcf2b5c3768f475a87015acfdf4b96b4665595"
+    },
+    {
+      "path": "#styles/default/scripts/hudlayout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "062a324900f913f216ed9ab0cc18d4061d8659fc",
+      "size": 27153,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/062a324900f913f216ed9ab0cc18d4061d8659fc"
+    },
+    {
+      "path": "#styles/friends_list",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab53ecb89bc481a9b2d10d82c2b7b324c2cd7fff",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/ab53ecb89bc481a9b2d10d82c2b7b324c2cd7fff"
+    },
+    {
+      "path": "#styles/friends_list/resource",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0536421c5cfe88b023e85ab61f6360daa2b96d2e",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/0536421c5cfe88b023e85ab61f6360daa2b96d2e"
+    },
+    {
+      "path": "#styles/friends_list/resource/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c7b4ea448dc7d79dfe2750f984f4773385b0e09",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/1c7b4ea448dc7d79dfe2750f984f4773385b0e09"
+    },
+    {
+      "path": "#styles/friends_list/resource/ui/mainmenuoverride.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecee37c157fdcd0b58bc59dc14bb2d130aadaec0",
+      "size": 7419,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ecee37c157fdcd0b58bc59dc14bb2d130aadaec0"
+    },
+    {
+      "path": "#styles/instructions.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "820080db4d2bb99a100abf25f4314082badb9439",
+      "size": 969,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/820080db4d2bb99a100abf25f4314082badb9439"
+    },
+    {
+      "path": "#styles/m0re",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4c9cbaedfcbb0af6b90dda55df61fdbe082f652a",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/4c9cbaedfcbb0af6b90dda55df61fdbe082f652a"
+    },
+    {
+      "path": "#styles/m0re/resource",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c7e46334cac3e351681bf89204a84cfe81c7ac42",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/c7e46334cac3e351681bf89204a84cfe81c7ac42"
+    },
+    {
+      "path": "#styles/m0re/resource/clientscheme.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8551821a59ca03f13e28e6bc14af04b5a88e84e",
+      "size": 79564,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e8551821a59ca03f13e28e6bc14af04b5a88e84e"
+    },
+    {
+      "path": "#styles/m0re/resource/fonts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7754cb552bb8aff1f1d1385cb53561727a4cf260",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/7754cb552bb8aff1f1d1385cb53561727a4cf260"
+    },
+    {
+      "path": "#styles/m0re/resource/fonts/surface.otf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f04b57d8d265314b937ee39b5d5882b1c4b10ecc",
+      "size": 26864,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f04b57d8d265314b937ee39b5d5882b1c4b10ecc"
+    },
+    {
+      "path": "#styles/m0re/resource/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a1b4b112b20f8d725bdf247cb68deed0c09d6102",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/a1b4b112b20f8d725bdf247cb68deed0c09d6102"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/disguisestatuspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f04ebf6c6ca258776dc3522bb03d0d642d9e262a",
+      "size": 3196,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f04ebf6c6ca258776dc3522bb03d0d642d9e262a"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/hudaccountpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0047a48612e26aee5f69262373dc0650d27242e8",
+      "size": 995,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0047a48612e26aee5f69262373dc0650d27242e8"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/hudammoweapons.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fad635aa88efefa8b06718a0864a538d9a60bbd5",
+      "size": 3607,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fad635aa88efefa8b06718a0864a538d9a60bbd5"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/hudcurrencyaccount.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dca05bc9492c22477ebffeec9b0b81275b31121b",
+      "size": 930,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/dca05bc9492c22477ebffeec9b0b81275b31121b"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/huddemomancharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3f8549a7e23ed12654b301ed92183c4c8830e84",
+      "size": 308,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c3f8549a7e23ed12654b301ed92183c4c8830e84"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/huddemomanpipes.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04ea18ffb4b951c05e12017f65cfc8828921eb71",
+      "size": 1874,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/04ea18ffb4b951c05e12017f65cfc8828921eb71"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/huditemeffectmeter.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7389f257e53dc8d1faf36dc2c5a677776e7047b4",
+      "size": 1054,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7389f257e53dc8d1faf36dc2c5a677776e7047b4"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/huditemeffectmeter_demoman.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a89afbe5fbd97bb38cc8f338a25dd69d6d12bfa",
+      "size": 2802,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9a89afbe5fbd97bb38cc8f338a25dd69d6d12bfa"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/huditemeffectmeter_scout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5243af092dec1dd0180c973a93c435797fb832f",
+      "size": 132,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a5243af092dec1dd0180c973a93c435797fb832f"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/huditemeffectmeter_sodapopper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e58689d4265a34b85b6f92b9de382d6b921d84",
+      "size": 137,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/27e58689d4265a34b85b6f92b9de382d6b921d84"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/hudmediccharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "829e5c2d6b6c034637c8f89f5128aaaade60a0f2",
+      "size": 3166,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/829e5c2d6b6c034637c8f89f5128aaaade60a0f2"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/hudplayerhealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "815eb1b8fa95e436c99cd016ff9e5a8ffd9e7e89",
+      "size": 19286,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/815eb1b8fa95e436c99cd016ff9e5a8ffd9e7e89"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/hudspellselection.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95d0588d775ee73e790b392feae081c5887273c9",
+      "size": 1707,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/95d0588d775ee73e790b392feae081c5887273c9"
+    },
+    {
+      "path": "#styles/m0re/resource/ui/mvminworldcurrency.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2427ee556a793d958ab627c05805c47ba083f4e9",
+      "size": 1371,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/2427ee556a793d958ab627c05805c47ba083f4e9"
+    },
+    {
+      "path": "#styles/m0re/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8718ceb3d70e846a2e04d8f59941ab319f56ef04",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/8718ceb3d70e846a2e04d8f59941ab319f56ef04"
+    },
+    {
+      "path": "#styles/m0re/scripts/hudanimations_light.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0e64aa21ab34f2b9bf19d38f9ee0b16888fd802",
+      "size": 9240,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d0e64aa21ab34f2b9bf19d38f9ee0b16888fd802"
+    },
+    {
+      "path": "#styles/m0re/scripts/hudlayout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f75cd03aae2392e8f66f592136f49bdd07a31b7d",
+      "size": 27154,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f75cd03aae2392e8f66f592136f49bdd07a31b7d"
+    },
+    {
+      "path": "#styles/tf2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2b4d6ba2245f01a07484f27c6c53e9fa410ee3a5",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/2b4d6ba2245f01a07484f27c6c53e9fa410ee3a5"
+    },
+    {
+      "path": "#styles/tf2/resource",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "618bf426427d59e59de8edc94815b9d77dc6193e",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/618bf426427d59e59de8edc94815b9d77dc6193e"
+    },
+    {
+      "path": "#styles/tf2/resource/clientscheme.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0efeed6afd725f5250897ef3614bd965ed887b38",
+      "size": 79534,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0efeed6afd725f5250897ef3614bd965ed887b38"
+    },
+    {
+      "path": "#styles/tf2/resource/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab860b7c5036f8162ebca423dc65c9cf575f4f22",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/ab860b7c5036f8162ebca423dc65c9cf575f4f22"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/disguisestatuspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3cf2e8f067cfe098c43fd891c66178a4020e301",
+      "size": 3199,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d3cf2e8f067cfe098c43fd891c66178a4020e301"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/hudaccountpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0047a48612e26aee5f69262373dc0650d27242e8",
+      "size": 995,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0047a48612e26aee5f69262373dc0650d27242e8"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/hudammoweapons.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "640353fcab7c50267c1d6899e6bb32be942ab9d7",
+      "size": 3643,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/640353fcab7c50267c1d6899e6bb32be942ab9d7"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/hudcurrencyaccount.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c6d7a744c046f94823676d0d3c7ba6dfe29821a",
+      "size": 930,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9c6d7a744c046f94823676d0d3c7ba6dfe29821a"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/huddemomancharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3f8549a7e23ed12654b301ed92183c4c8830e84",
+      "size": 308,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c3f8549a7e23ed12654b301ed92183c4c8830e84"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/huddemomanpipes.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04ea18ffb4b951c05e12017f65cfc8828921eb71",
+      "size": 1874,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/04ea18ffb4b951c05e12017f65cfc8828921eb71"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/huditemeffectmeter.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7389f257e53dc8d1faf36dc2c5a677776e7047b4",
+      "size": 1054,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7389f257e53dc8d1faf36dc2c5a677776e7047b4"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/huditemeffectmeter_demoman.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e201fc640ee0ddd144e75f79c8ae156017349791",
+      "size": 2802,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e201fc640ee0ddd144e75f79c8ae156017349791"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/huditemeffectmeter_scout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5243af092dec1dd0180c973a93c435797fb832f",
+      "size": 132,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a5243af092dec1dd0180c973a93c435797fb832f"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/huditemeffectmeter_sodapopper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e58689d4265a34b85b6f92b9de382d6b921d84",
+      "size": 137,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/27e58689d4265a34b85b6f92b9de382d6b921d84"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/hudmediccharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "110145ade88cd4df1114decf4bf4c2fe31caf573",
+      "size": 3169,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/110145ade88cd4df1114decf4bf4c2fe31caf573"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/hudplayerhealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f50c6320394d326fc322ae6d57a585207a4d32bc",
+      "size": 20585,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f50c6320394d326fc322ae6d57a585207a4d32bc"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/hudspellselection.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46a35bb74c03a72ee353471fc203f468c9540786",
+      "size": 1707,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/46a35bb74c03a72ee353471fc203f468c9540786"
+    },
+    {
+      "path": "#styles/tf2/resource/ui/mvminworldcurrency.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b3f5bcd1304b9b19a6c80668ce745942920e493",
+      "size": 1371,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4b3f5bcd1304b9b19a6c80668ce745942920e493"
+    },
+    {
+      "path": "#styles/tf2/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2e2032fc999f34ae2c99a87885d757e879bf1ee2",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/2e2032fc999f34ae2c99a87885d757e879bf1ee2"
+    },
+    {
+      "path": "#styles/tf2/scripts/hudanimations_light.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5be349ff9e9fd7c44ace3018a6d9bf8ac93ed65c",
+      "size": 8714,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5be349ff9e9fd7c44ace3018a6d9bf8ac93ed65c"
+    },
+    {
+      "path": "#styles/tf2/scripts/hudlayout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f75cd03aae2392e8f66f592136f49bdd07a31b7d",
+      "size": 27154,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f75cd03aae2392e8f66f592136f49bdd07a31b7d"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d6048e30e9a134118f6e4c206e199eadc34d53a",
+      "size": 311,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7d6048e30e9a134118f6e4c206e199eadc34d53a"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "770163670a26a697a0613d96f8ab62b81f3cf1d6",
+      "size": 663,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/770163670a26a697a0613d96f8ab62b81f3cf1d6"
+    },
+    {
+      "path": "info.vdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d0be04d1132ffb5a6056bac56278b298bc5d50",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d6d0be04d1132ffb5a6056bac56278b298bc5d50"
+    },
+    {
+      "path": "materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "07e66c672c07f48cec7fc07e118ad951415ee13f",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/07e66c672c07f48cec7fc07e118ad951415ee13f"
+    },
+    {
+      "path": "materials/console",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c44ab122b686e7489ee632eb27a96f6eb48b908",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/1c44ab122b686e7489ee632eb27a96f6eb48b908"
+    },
+    {
+      "path": "materials/console/background_upward.vtf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1627b39ceecbb99a5529a021241fbac23735fd3d",
+      "size": 352,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1627b39ceecbb99a5529a021241fbac23735fd3d"
+    },
+    {
+      "path": "materials/console/background_upward_widescreen.vtf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1627b39ceecbb99a5529a021241fbac23735fd3d",
+      "size": 352,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1627b39ceecbb99a5529a021241fbac23735fd3d"
+    },
+    {
+      "path": "materials/sprites",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4dff24dc31532a8ddb8ac93a7af09e87b97625f2",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/4dff24dc31532a8ddb8ac93a7af09e87b97625f2"
+    },
+    {
+      "path": "materials/sprites/obj_icons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b22eb492fae6fdded1ec55e37650ebd0436df03c",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/b22eb492fae6fdded1ec55e37650ebd0436df03c"
+    },
+    {
+      "path": "materials/sprites/obj_icons/capture_highlight.vmt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75361ac95c126e183d529edbb7c4a84802608fef",
+      "size": 162,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/75361ac95c126e183d529edbb7c4a84802608fef"
+    },
+    {
+      "path": "materials/sprites/obj_icons/warning_highlight.vmt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4871a68c45292b8e41fc4bedfbbefc2d83e44a7d",
+      "size": 137,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4871a68c45292b8e41fc4bedfbbefc2d83e44a7d"
+    },
+    {
+      "path": "materials/vgui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1176456e55499b444ddf6de9aaa6b2cf21200379",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/1176456e55499b444ddf6de9aaa6b2cf21200379"
+    },
+    {
+      "path": "materials/vgui/maps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4a2f4a9858cae206a4695453c0ff0a9e03976d31",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/4a2f4a9858cae206a4695453c0ff0a9e03976d31"
+    },
+    {
+      "path": "materials/vgui/maps/menu_thumb_missing.vmt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f329c7cd962c772d701d126c0030c71bc59a612",
+      "size": 17,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5f329c7cd962c772d701d126c0030c71bc59a612"
+    },
+    {
+      "path": "materials/vgui/replay",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "50bf0273050f5ca81c198d0366d371cd08ca7def",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/50bf0273050f5ca81c198d0366d371cd08ca7def"
+    },
+    {
+      "path": "materials/vgui/replay/thumbnails",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d8c98621ae03dc918c1e4a0a7be5cd0a5db97291",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/d8c98621ae03dc918c1e4a0a7be5cd0a5db97291"
+    },
+    {
+      "path": "materials/vgui/replay/thumbnails/boss",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "183151f34be740d64e92144377671b1eeac0ef85",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/183151f34be740d64e92144377671b1eeac0ef85"
+    },
+    {
+      "path": "materials/vgui/replay/thumbnails/boss/boss_bar.vmt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d947169d1ce891bbcde7bcc7d94ac86b58e364bd",
+      "size": 151,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d947169d1ce891bbcde7bcc7d94ac86b58e364bd"
+    },
+    {
+      "path": "materials/vgui/replay/thumbnails/boss/boss_bar.vtf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c929d8eaaea3611e7c4063bc8f6263a73a39e18d",
+      "size": 352,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c929d8eaaea3611e7c4063bc8f6263a73a39e18d"
+    },
+    {
+      "path": "materials/vgui/replay/thumbnails/boss/vsh_bar.vmt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7d6e71451b4aa951b45405a9c03f2921ed91faf",
+      "size": 150,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f7d6e71451b4aa951b45405a9c03f2921ed91faf"
+    },
+    {
+      "path": "resource",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ece831cff87ec7cd8b967fd83ed1a882d16d273a",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/ece831cff87ec7cd8b967fd83ed1a882d16d273a"
+    },
+    {
+      "path": "resource/chat_english.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fe5dacac9f6a852ddbd2f6456fcc682a47a01fd",
+      "size": 9276,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/2fe5dacac9f6a852ddbd2f6456fcc682a47a01fd"
+    },
+    {
+      "path": "resource/chatscheme.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9f96b8146f4e395d185c9fde0f4ca6c4659eeb",
+      "size": 15665,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5f9f96b8146f4e395d185c9fde0f4ca6c4659eeb"
+    },
+    {
+      "path": "resource/clientscheme.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "909f0f52e8d10f5902c78e1e6c53c9b423c4d366",
+      "size": 79351,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/909f0f52e8d10f5902c78e1e6c53c9b423c4d366"
+    },
+    {
+      "path": "resource/fonts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e292e9514f5ee5c857a437c00b4784308e5371ad",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/e292e9514f5ee5c857a437c00b4784308e5371ad"
+    },
+    {
+      "path": "resource/fonts/heebo.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9b8b21b836d4ac5d19402537d5716a7cdb66394",
+      "size": 24856,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d9b8b21b836d4ac5d19402537d5716a7cdb66394"
+    },
+    {
+      "path": "resource/fonts/heeboicons.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b260371e309c04a1ef49396d1386a62125db25e",
+      "size": 8236,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3b260371e309c04a1ef49396d1386a62125db25e"
+    },
+    {
+      "path": "resource/gamemenu.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc64936cbbd64a5903d15c1a21500f182fc7a303",
+      "size": 1106,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fc64936cbbd64a5903d15c1a21500f182fc7a303"
+    },
+    {
+      "path": "resource/grave.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef3cc37fb9a8ea802837f3a913580ca8a43b2238",
+      "size": 3690,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ef3cc37fb9a8ea802837f3a913580ca8a43b2238"
+    },
+    {
+      "path": "resource/sourcescheme.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb6dfb98d684cc62eabb4ab56488cb0f897036da",
+      "size": 7378,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/eb6dfb98d684cc62eabb4ab56488cb0f897036da"
+    },
+    {
+      "path": "resource/tug_of_war",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "95029766158ed34274621c81a0bca95d59bf260a",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/95029766158ed34274621c81a0bca95d59bf260a"
+    },
+    {
+      "path": "resource/tug_of_war/tug_of_war_hud.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b3290ef0b2ccdab3ffd3e99a4b7d8e2a5799a07",
+      "size": 5624,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5b3290ef0b2ccdab3ffd3e99a4b7d8e2a5799a07"
+    },
+    {
+      "path": "resource/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c613fe18d5e091beed3dba4993d44818593ebd94",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/c613fe18d5e091beed3dba4993d44818593ebd94"
+    },
+    {
+      "path": "resource/ui/basechat.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc80cc8ed2ac314cd17804cd9cfbe6727fd7fb9d",
+      "size": 1877,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/bc80cc8ed2ac314cd17804cd9cfbe6727fd7fb9d"
+    },
+    {
+      "path": "resource/ui/build_menu",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8f9486cc28727d6f550f9935a29e26b013aef6aa",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/8f9486cc28727d6f550f9935a29e26b013aef6aa"
+    },
+    {
+      "path": "resource/ui/build_menu/base_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3192e09e9cc820fb15cd5bb1ccdc1fb80d1f677d",
+      "size": 2118,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3192e09e9cc820fb15cd5bb1ccdc1fb80d1f677d"
+    },
+    {
+      "path": "resource/ui/build_menu/base_active_teleport_target.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44bca8e50e1894c5b7b52e0f86ab20b54306ea01",
+      "size": 1772,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/44bca8e50e1894c5b7b52e0f86ab20b54306ea01"
+    },
+    {
+      "path": "resource/ui/build_menu/base_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "716fbac4b1a458cea2015da5e4ce53c0b7e88461",
+      "size": 137,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/716fbac4b1a458cea2015da5e4ce53c0b7e88461"
+    },
+    {
+      "path": "resource/ui/build_menu/base_unavailable_teleport_target.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d163819c79dbae5346eb0c9bb01ace34bd68e8f1",
+      "size": 153,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d163819c79dbae5346eb0c9bb01ace34bd68e8f1"
+    },
+    {
+      "path": "resource/ui/build_menu/dispenser_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c08bd180c2db9c4a156ecdb7842f25b09a684504",
+      "size": 121,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c08bd180c2db9c4a156ecdb7842f25b09a684504"
+    },
+    {
+      "path": "resource/ui/build_menu/dispenser_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b4f5cb1ba305eaa4269e86ede6e5d68add5e945",
+      "size": 131,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1b4f5cb1ba305eaa4269e86ede6e5d68add5e945"
+    },
+    {
+      "path": "resource/ui/build_menu/hudmenuengybuild.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4d892ec62667dce39fd0b71443a1898842e5b80",
+      "size": 3975,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e4d892ec62667dce39fd0b71443a1898842e5b80"
+    },
+    {
+      "path": "resource/ui/build_menu/hudmenueurekaeffect.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1f776db8e35b6282e9a4c33923be4ea3b8f349f",
+      "size": 1647,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d1f776db8e35b6282e9a4c33923be4ea3b8f349f"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b1aad6de346d97009075742dec10a072935869e8",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/b1aad6de346d97009075742dec10a072935869e8"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/base_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2f52f9b41ecac76585a650e816a85b76ba53506",
+      "size": 26,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f2f52f9b41ecac76585a650e816a85b76ba53506"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/base_active_teleport_target.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f3552cd7a8abcdcbfd408e966c68281589dd9aa",
+      "size": 42,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9f3552cd7a8abcdcbfd408e966c68281589dd9aa"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/base_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9104f13acc543897707ab7832f41d27925186203",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9104f13acc543897707ab7832f41d27925186203"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/base_unavailable_teleport_target.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be6e83ffef58fa33c8e43c3fb21c1fef7d45827c",
+      "size": 47,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/be6e83ffef58fa33c8e43c3fb21c1fef7d45827c"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/dispenser_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb0fa3aa75a3354bd26831f085f9abf79248427b",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/bb0fa3aa75a3354bd26831f085f9abf79248427b"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/dispenser_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "342c87de6798137db3e9d396c707896b52474f7d",
+      "size": 36,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/342c87de6798137db3e9d396c707896b52474f7d"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/hudmenuengybuild.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5666246466347ea84bd34d60ef36774b68cb3b6b",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5666246466347ea84bd34d60ef36774b68cb3b6b"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/hudmenueurekaeffect.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc331852991a9453c2b73936e349a608e91a1212",
+      "size": 34,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/cc331852991a9453c2b73936e349a608e91a1212"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/sentry_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f00b81d0dca662300779edc667a1abdfaf03de63",
+      "size": 28,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f00b81d0dca662300779edc667a1abdfaf03de63"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/sentry_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5cec2870c4d45bec7a15151580a9fd0eb50c5c7",
+      "size": 33,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e5cec2870c4d45bec7a15151580a9fd0eb50c5c7"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/tele_entrance_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a60b477abef7b5ddfd432385d2c3af38ebadc5d1",
+      "size": 35,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a60b477abef7b5ddfd432385d2c3af38ebadc5d1"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/tele_entrance_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06060b011c5142e1e520be89ae07eeb4aef30761",
+      "size": 40,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/06060b011c5142e1e520be89ae07eeb4aef30761"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/tele_exit_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1c70e1a7b475644aeba5cead4da6efe1e8e4dd7",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d1c70e1a7b475644aeba5cead4da6efe1e8e4dd7"
+    },
+    {
+      "path": "resource/ui/build_menu/pipboy/tele_exit_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef1be3e33e139b854b31465532c5d7f08c45c7d3",
+      "size": 36,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ef1be3e33e139b854b31465532c5d7f08c45c7d3"
+    },
+    {
+      "path": "resource/ui/build_menu/sentry_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69d22cd28eceea92cf8e6ebd7f273c889c65c78",
+      "size": 118,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e69d22cd28eceea92cf8e6ebd7f273c889c65c78"
+    },
+    {
+      "path": "resource/ui/build_menu/sentry_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f10d538acd341f73a7a96d0e93269878cd62c798",
+      "size": 128,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f10d538acd341f73a7a96d0e93269878cd62c798"
+    },
+    {
+      "path": "resource/ui/build_menu/tele_entrance_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f1e1482f994c939ffb9c1a9d7e15a7c4556ab4b",
+      "size": 283,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5f1e1482f994c939ffb9c1a9d7e15a7c4556ab4b"
+    },
+    {
+      "path": "resource/ui/build_menu/tele_entrance_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c345383da15caeab273604042ccc0e237df2787f",
+      "size": 135,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c345383da15caeab273604042ccc0e237df2787f"
+    },
+    {
+      "path": "resource/ui/build_menu/tele_exit_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ec630bf1acdbd6b55014e95b318852095a20ec0",
+      "size": 275,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4ec630bf1acdbd6b55014e95b318852095a20ec0"
+    },
+    {
+      "path": "resource/ui/build_menu/tele_exit_cant_afford.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33a96e440810484271c937d5872545bee0bfc758",
+      "size": 131,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/33a96e440810484271c937d5872545bee0bfc758"
+    },
+    {
+      "path": "resource/ui/carrier_boss_bar.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b0fdfcbccbd1ad5474792e21d1b2821fdf5d13a",
+      "size": 28,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7b0fdfcbccbd1ad5474792e21d1b2821fdf5d13a"
+    },
+    {
+      "path": "resource/ui/charinfoarmorysubpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe83f7c50f34bf6d31aa5ff551e16b5831934235",
+      "size": 10319,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fe83f7c50f34bf6d31aa5ff551e16b5831934235"
+    },
+    {
+      "path": "resource/ui/charinfoloadoutsubpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2465be40c3d30409fdc136e023beaf025caf0869",
+      "size": 31024,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/2465be40c3d30409fdc136e023beaf025caf0869"
+    },
+    {
+      "path": "resource/ui/charinfopanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04ca00c6ea736a50a7c43789251220830b2109c6",
+      "size": 2706,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/04ca00c6ea736a50a7c43789251220830b2109c6"
+    },
+    {
+      "path": "resource/ui/chatfilters.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3bf27f91c890ddee9835a2090d74f542afa71ee",
+      "size": 3103,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a3bf27f91c890ddee9835a2090d74f542afa71ee"
+    },
+    {
+      "path": "resource/ui/classloadoutpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b172f32e4814a90309f222c5ae197c0434a7f49c",
+      "size": 5135,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b172f32e4814a90309f222c5ae197c0434a7f49c"
+    },
+    {
+      "path": "resource/ui/classselection.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9bff6754f0e4192df0b042c3d0efab11ce37690",
+      "size": 22785,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f9bff6754f0e4192df0b042c3d0efab11ce37690"
+    },
+    {
+      "path": "resource/ui/compstats.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "936894a6ca166a99f884fa77b613fbbb12679163",
+      "size": 8044,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/936894a6ca166a99f884fa77b613fbbb12679163"
+    },
+    {
+      "path": "resource/ui/controlpointcountdown.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "158cb7ecbab7ab5deb0ba57a33799406246857cf",
+      "size": 445,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/158cb7ecbab7ab5deb0ba57a33799406246857cf"
+    },
+    {
+      "path": "resource/ui/controlpointicon.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0bdc149e160b4642d97d6a09bd575a4df39a29b",
+      "size": 1985,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a0bdc149e160b4642d97d6a09bd575a4df39a29b"
+    },
+    {
+      "path": "resource/ui/controlpointprogressbar.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf27d2e8b1bdfbb7c36a6bec026f9a3132879e66",
+      "size": 1327,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/cf27d2e8b1bdfbb7c36a6bec026f9a3132879e66"
+    },
+    {
+      "path": "resource/ui/craftingpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42f281c40342e726eb1be299f4d8c0b5b2145fff",
+      "size": 11925,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/42f281c40342e726eb1be299f4d8c0b5b2145fff"
+    },
+    {
+      "path": "resource/ui/dashboardpartymember.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "644cf77e00dc4b18dfdf706a59de8afe59f2932d",
+      "size": 3645,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/644cf77e00dc4b18dfdf706a59de8afe59f2932d"
+    },
+    {
+      "path": "resource/ui/destroy_menu",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "43278164abe3be3c758c7eb403aade7b1cefcf63",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/43278164abe3be3c758c7eb403aade7b1cefcf63"
+    },
+    {
+      "path": "resource/ui/destroy_menu/base_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fe588fd59cf64747b9560aae0b9f32eaa0969ce",
+      "size": 2123,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9fe588fd59cf64747b9560aae0b9f32eaa0969ce"
+    },
+    {
+      "path": "resource/ui/destroy_menu/dispenser_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e3fe2e840eb9db75ff21da996e22e37eec96f95",
+      "size": 179,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3e3fe2e840eb9db75ff21da996e22e37eec96f95"
+    },
+    {
+      "path": "resource/ui/destroy_menu/hudmenuengydestroy.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5621bf6378bfe0b9feaf1cbf45c2761f401c5cb4",
+      "size": 3008,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5621bf6378bfe0b9feaf1cbf45c2761f401c5cb4"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "05fa196db67363d729b4da08d8b68df9621decdc",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/05fa196db67363d729b4da08d8b68df9621decdc"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy/base_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2f52f9b41ecac76585a650e816a85b76ba53506",
+      "size": 26,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f2f52f9b41ecac76585a650e816a85b76ba53506"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy/dispenser_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb0fa3aa75a3354bd26831f085f9abf79248427b",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/bb0fa3aa75a3354bd26831f085f9abf79248427b"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy/hudmenuengydestroy.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1306bb6c3f60b4e1d2b0e9fa93df7f8a06d262c",
+      "size": 33,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c1306bb6c3f60b4e1d2b0e9fa93df7f8a06d262c"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy/sentry_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f00b81d0dca662300779edc667a1abdfaf03de63",
+      "size": 28,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f00b81d0dca662300779edc667a1abdfaf03de63"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy/tele_entrance_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a60b477abef7b5ddfd432385d2c3af38ebadc5d1",
+      "size": 35,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a60b477abef7b5ddfd432385d2c3af38ebadc5d1"
+    },
+    {
+      "path": "resource/ui/destroy_menu/pipboy/tele_exit_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1c70e1a7b475644aeba5cead4da6efe1e8e4dd7",
+      "size": 31,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d1c70e1a7b475644aeba5cead4da6efe1e8e4dd7"
+    },
+    {
+      "path": "resource/ui/destroy_menu/sentry_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f652a350ce310a56ac0991fb18350cd1a132ecfd",
+      "size": 176,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f652a350ce310a56ac0991fb18350cd1a132ecfd"
+    },
+    {
+      "path": "resource/ui/destroy_menu/tele_entrance_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9dc2513bf7579da36258659651d823bfe63f3754",
+      "size": 185,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9dc2513bf7579da36258659651d823bfe63f3754"
+    },
+    {
+      "path": "resource/ui/destroy_menu/tele_exit_active.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd4bc8e881cf0d3f0791aa747a0650656b1f6470",
+      "size": 179,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fd4bc8e881cf0d3f0791aa747a0650656b1f6470"
+    },
+    {
+      "path": "resource/ui/disguise_menu",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3b4584b231004541cb591709caee680ab3d5bd47",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/3b4584b231004541cb591709caee680ab3d5bd47"
+    },
+    {
+      "path": "resource/ui/disguise_menu/demoman_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91d7894c0c7f380793093143d1c1adb176554e4b",
+      "size": 23,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/91d7894c0c7f380793093143d1c1adb176554e4b"
+    },
+    {
+      "path": "resource/ui/disguise_menu/demoman_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9a15af3dfce05cef66d88ee0f454e0c3d582300",
+      "size": 389,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b9a15af3dfce05cef66d88ee0f454e0c3d582300"
+    },
+    {
+      "path": "resource/ui/disguise_menu/engineer_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd9b234f622028bfd2be267ae4fd766f586549b2",
+      "size": 24,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fd9b234f622028bfd2be267ae4fd766f586549b2"
+    },
+    {
+      "path": "resource/ui/disguise_menu/engineer_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "384a573b1e19eac7d6db05e29f6719388123b2cb",
+      "size": 391,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/384a573b1e19eac7d6db05e29f6719388123b2cb"
+    },
+    {
+      "path": "resource/ui/disguise_menu/heavy_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eb8958dd64f7cbe864abdd522d0516604b0cec4",
+      "size": 21,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4eb8958dd64f7cbe864abdd522d0516604b0cec4"
+    },
+    {
+      "path": "resource/ui/disguise_menu/heavy_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "572cae8c1991fc44386cb1ccc9a79f2a44450b7d",
+      "size": 385,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/572cae8c1991fc44386cb1ccc9a79f2a44450b7d"
+    },
+    {
+      "path": "resource/ui/disguise_menu/hudmenuspydisguise.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cc0d2c9e221ef46fa30dcade954cb22881d7936",
+      "size": 8395,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1cc0d2c9e221ef46fa30dcade954cb22881d7936"
+    },
+    {
+      "path": "resource/ui/disguise_menu/medic_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "839e0095714a906765bfcd2b0b86fcb573f1b88e",
+      "size": 21,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/839e0095714a906765bfcd2b0b86fcb573f1b88e"
+    },
+    {
+      "path": "resource/ui/disguise_menu/medic_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60601a2d3a3419859b2eeb07ba081c4b760e0858",
+      "size": 385,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/60601a2d3a3419859b2eeb07ba081c4b760e0858"
+    },
+    {
+      "path": "resource/ui/disguise_menu/pyro_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbfbb7da0b18e4126305885b75f5352b225768e8",
+      "size": 20,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/dbfbb7da0b18e4126305885b75f5352b225768e8"
+    },
+    {
+      "path": "resource/ui/disguise_menu/pyro_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a6586b053f33260e4e2eb190a02f316b7fbaf40",
+      "size": 383,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/2a6586b053f33260e4e2eb190a02f316b7fbaf40"
+    },
+    {
+      "path": "resource/ui/disguise_menu/scout_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68998eda5b05f2bff1d88a89b8afb7951422f680",
+      "size": 132,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/68998eda5b05f2bff1d88a89b8afb7951422f680"
+    },
+    {
+      "path": "resource/ui/disguise_menu/scout_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e689796800a26a93b49ee24f18a8f5e8504ffa6b",
+      "size": 2621,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e689796800a26a93b49ee24f18a8f5e8504ffa6b"
+    },
+    {
+      "path": "resource/ui/disguise_menu/sniper_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be1c0cc27ec9182ed1567235846814d2b95fb6de",
+      "size": 22,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/be1c0cc27ec9182ed1567235846814d2b95fb6de"
+    },
+    {
+      "path": "resource/ui/disguise_menu/sniper_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a59fd2521a024270a77c9674fd0c99a1f5267916",
+      "size": 387,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a59fd2521a024270a77c9674fd0c99a1f5267916"
+    },
+    {
+      "path": "resource/ui/disguise_menu/soldier_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4096241caf507db69dc7ab6f6fe359f45f0a4a3",
+      "size": 23,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a4096241caf507db69dc7ab6f6fe359f45f0a4a3"
+    },
+    {
+      "path": "resource/ui/disguise_menu/soldier_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c973ef380ec52986d8a60be935c131fd9f89f37",
+      "size": 389,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3c973ef380ec52986d8a60be935c131fd9f89f37"
+    },
+    {
+      "path": "resource/ui/disguise_menu/spy_blue.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b1a1d922ab7b8164708d0abaa17d0f80e3bbe62",
+      "size": 19,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9b1a1d922ab7b8164708d0abaa17d0f80e3bbe62"
+    },
+    {
+      "path": "resource/ui/disguise_menu/spy_red.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c761ed1d5aedd9c7dd762b3df63c1e047c4ff202",
+      "size": 381,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c761ed1d5aedd9c7dd762b3df63c1e047c4ff202"
+    },
+    {
+      "path": "resource/ui/disguisestatuspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22648a6631814c366d644a723d5c1c4b29de43b2",
+      "size": 3197,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/22648a6631814c366d644a723d5c1c4b29de43b2"
+    },
+    {
+      "path": "resource/ui/econ",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "27e9ee650363d6f30132d2623e1125fc1bf2901f",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/27e9ee650363d6f30132d2623e1125fc1bf2901f"
+    },
+    {
+      "path": "resource/ui/econ/backpackpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c88c4de53cb9a047980f5d5a152a006d50e22a55",
+      "size": 12671,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c88c4de53cb9a047980f5d5a152a006d50e22a55"
+    },
+    {
+      "path": "resource/ui/econ/inspectionpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a66b5b19ce5a1416982b1685c538481d1cee2b2a",
+      "size": 13052,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a66b5b19ce5a1416982b1685c538481d1cee2b2a"
+    },
+    {
+      "path": "resource/ui/econ/notificationtoastcontainer.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abef00186199dcce8c63218e3055836ddc0a7f55",
+      "size": 936,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/abef00186199dcce8c63218e3055836ddc0a7f55"
+    },
+    {
+      "path": "resource/ui/econ/questnotificationpanel_base.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b45675e31f03695a4d139d8126d9e2c00b9380a4",
+      "size": 226,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b45675e31f03695a4d139d8126d9e2c00b9380a4"
+    },
+    {
+      "path": "resource/ui/enemycountpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebb2fd305b166d9de93120ea9917c8aaf517ab67",
+      "size": 2142,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ebb2fd305b166d9de93120ea9917c8aaf517ab67"
+    },
+    {
+      "path": "resource/ui/flagstatus.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c45c6d749592545ccf7e94dab3229e0c5e362610",
+      "size": 1292,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c45c6d749592545ccf7e94dab3229e0c5e362610"
+    },
+    {
+      "path": "resource/ui/freezepanel_basic.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "976ede6d2bb8bfd03a982b2f53955ead72d7c5d0",
+      "size": 2849,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/976ede6d2bb8bfd03a982b2f53955ead72d7c5d0"
+    },
+    {
+      "path": "resource/ui/freezepanelkillerhealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faed3065c6821b24a7f8fc3de469eafc224c3198",
+      "size": 1670,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/faed3065c6821b24a7f8fc3de469eafc224c3198"
+    },
+    {
+      "path": "resource/ui/globalchat.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11c1b79879e0da7a44a34b24a81d60294927f50e",
+      "size": 2658,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/11c1b79879e0da7a44a34b24a81d60294927f50e"
+    },
+    {
+      "path": "resource/ui/hud_obj_dispenser.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33717484dea9841c7dd4440759298040d9addde2",
+      "size": 7632,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/33717484dea9841c7dd4440759298040d9addde2"
+    },
+    {
+      "path": "resource/ui/hud_obj_sapper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37f1b4a00f16d8edc43bed2765f1d8c8e39e861c",
+      "size": 4215,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/37f1b4a00f16d8edc43bed2765f1d8c8e39e861c"
+    },
+    {
+      "path": "resource/ui/hud_obj_sentrygun.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad2b64b1a427bc41ac2cf2a1d71012fe31153463",
+      "size": 10047,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ad2b64b1a427bc41ac2cf2a1d71012fe31153463"
+    },
+    {
+      "path": "resource/ui/hud_obj_sentrygun_disp.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43997f0a6d3f64343fde997d16f8d33b9fe7a81b",
+      "size": 7670,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/43997f0a6d3f64343fde997d16f8d33b9fe7a81b"
+    },
+    {
+      "path": "resource/ui/hud_obj_tele_entrance.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d52a79e9184aa40f540c81d00cefa6075a9cbc36",
+      "size": 9012,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d52a79e9184aa40f540c81d00cefa6075a9cbc36"
+    },
+    {
+      "path": "resource/ui/hud_obj_tele_exit.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d79efb3b1b0a4faf8e41672c9d30d6f4cc9c715",
+      "size": 6860,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/8d79efb3b1b0a4faf8e41672c9d30d6f4cc9c715"
+    },
+    {
+      "path": "resource/ui/hudaccountpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "626dafd2fc153d0f6fea975f6661a634536bceb4",
+      "size": 1010,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/626dafd2fc153d0f6fea975f6661a634536bceb4"
+    },
+    {
+      "path": "resource/ui/hudachievementtrackeritem.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f71e5be84abd8675d08533c5980114bcbf458cd",
+      "size": 2720,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1f71e5be84abd8675d08533c5980114bcbf458cd"
+    },
+    {
+      "path": "resource/ui/hudammoweapons.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96d2f0347c160cd78e26ad2a0e4ba0c015951b03",
+      "size": 3676,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/96d2f0347c160cd78e26ad2a0e4ba0c015951b03"
+    },
+    {
+      "path": "resource/ui/hudarenacappointcountdown.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31bfbb3a4d2a0251d1134f8877c68b955cb8b274",
+      "size": 478,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/31bfbb3a4d2a0251d1134f8877c68b955cb8b274"
+    },
+    {
+      "path": "resource/ui/hudarenaclasslayout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce0a68015168b07cb3cd2a76c0295db66b6c1952",
+      "size": 5630,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ce0a68015168b07cb3cd2a76c0295db66b6c1952"
+    },
+    {
+      "path": "resource/ui/hudarenaplayercount.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "548f7b7d282441f8adc027d11d4f30a4be0d67d0",
+      "size": 2306,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/548f7b7d282441f8adc027d11d4f30a4be0d67d0"
+    },
+    {
+      "path": "resource/ui/hudarenateammenu.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e930e366f69d83b35aad6ad73fe130606d34b569",
+      "size": 3281,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e930e366f69d83b35aad6ad73fe130606d34b569"
+    },
+    {
+      "path": "resource/ui/hudarenavscript.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e7c06df7327a5e9b705ec744d07a00c4dd7fbc1",
+      "size": 5362,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/6e7c06df7327a5e9b705ec744d07a00c4dd7fbc1"
+    },
+    {
+      "path": "resource/ui/hudarenawinpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7efa18d3929f9c08322a013e537957d70d268bb3",
+      "size": 4647,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7efa18d3929f9c08322a013e537957d70d268bb3"
+    },
+    {
+      "path": "resource/ui/hudbosshealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47f2092f42cdb99e623b6368866fabe4b5bcf04c",
+      "size": 1347,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/47f2092f42cdb99e623b6368866fabe4b5bcf04c"
+    },
+    {
+      "path": "resource/ui/hudcurrencyaccount.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "774a9a0df2cb0adbaa17233a51d81e15087aec78",
+      "size": 930,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/774a9a0df2cb0adbaa17233a51d81e15087aec78"
+    },
+    {
+      "path": "resource/ui/huddamageaccount.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89256b8c3eaf3ae5c50ce7a186e68d9d71f8d3aa",
+      "size": 1216,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/89256b8c3eaf3ae5c50ce7a186e68d9d71f8d3aa"
+    },
+    {
+      "path": "resource/ui/huddemomancharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecd27c49c655d8dac94159814234f5045df152ea",
+      "size": 309,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ecd27c49c655d8dac94159814234f5045df152ea"
+    },
+    {
+      "path": "resource/ui/huddemomanpipes.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26d1a309d05a95cebccb35d0ce2c7b889d51bc69",
+      "size": 1947,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/26d1a309d05a95cebccb35d0ce2c7b889d51bc69"
+    },
+    {
+      "path": "resource/ui/hudinspectpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "263c1448ae735e3e0a876d8a40c80d9d6d70ebb9",
+      "size": 1666,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/263c1448ae735e3e0a876d8a40c80d9d6d70ebb9"
+    },
+    {
+      "path": "resource/ui/huditemattributetracker.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6a67b78a1b9202b7ae0326e8370e9e767ce180f",
+      "size": 1326,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c6a67b78a1b9202b7ae0326e8370e9e767ce180f"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e202284067ecfc86a04c87164b857d487ac73755",
+      "size": 1055,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e202284067ecfc86a04c87164b857d487ac73755"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_action.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "795f219c549675cebbb03ffae82f95097ab2c9d9",
+      "size": 301,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/795f219c549675cebbb03ffae82f95097ab2c9d9"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_cleaver.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16f82280c6b956b49aecf8232dbb30eb6887769b",
+      "size": 36,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/16f82280c6b956b49aecf8232dbb30eb6887769b"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_demoman.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa249c103703f7832b2ff1dd29552b310db2ee30",
+      "size": 2802,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/aa249c103703f7832b2ff1dd29552b310db2ee30"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_engineer.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9da4144d26237c8ab246e1733e077ef6a1cec23",
+      "size": 38,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d9da4144d26237c8ab246e1733e077ef6a1cec23"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_heavy.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc",
+      "size": 41,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_kartcharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b26b61790a72004f69ccd31a355da6706fd453f",
+      "size": 660,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5b26b61790a72004f69ccd31a355da6706fd453f"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_killstreak.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a21050a30fa10094f0e5abc0a02004c577376653",
+      "size": 273,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a21050a30fa10094f0e5abc0a02004c577376653"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_organs.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9da4144d26237c8ab246e1733e077ef6a1cec23",
+      "size": 38,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d9da4144d26237c8ab246e1733e077ef6a1cec23"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_particlecannon.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc",
+      "size": 41,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_pomson.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5efa8c2e2943fbd62f31bf0905bb38ef4f5f42d1",
+      "size": 30,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5efa8c2e2943fbd62f31bf0905bb38ef4f5f42d1"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_powerupbottle.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae91ca9bbb048146f5987736d2aa38689d2539b6",
+      "size": 2326,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ae91ca9bbb048146f5987736d2aa38689d2539b6"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_pyro.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc",
+      "size": 41,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_raygun.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5efa8c2e2943fbd62f31bf0905bb38ef4f5f42d1",
+      "size": 30,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5efa8c2e2943fbd62f31bf0905bb38ef4f5f42d1"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_sapper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16f82280c6b956b49aecf8232dbb30eb6887769b",
+      "size": 36,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/16f82280c6b956b49aecf8232dbb30eb6887769b"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_scout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "feeb80223b3baf43de8530f875d4b89f1c0f73d8",
+      "size": 133,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/feeb80223b3baf43de8530f875d4b89f1c0f73d8"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_sniper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9da4144d26237c8ab246e1733e077ef6a1cec23",
+      "size": 38,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d9da4144d26237c8ab246e1733e077ef6a1cec23"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_sniperfocus.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc",
+      "size": 41,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_sodapopper.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94527e5fd913d7945aa58bebee4c62383f72e901",
+      "size": 138,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/94527e5fd913d7945aa58bebee4c62383f72e901"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_spy.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9da4144d26237c8ab246e1733e077ef6a1cec23",
+      "size": 38,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d9da4144d26237c8ab246e1733e077ef6a1cec23"
+    },
+    {
+      "path": "resource/ui/huditemeffectmeter_spyknife.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc",
+      "size": 41,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/9d54ba7ff9ab5396207e85cd5038e8eb370e5cdc"
+    },
+    {
+      "path": "resource/ui/hudkillstreaknotice.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ea676ecfb2cc8a90c503615793851a8b9f01a2d",
+      "size": 334,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0ea676ecfb2cc8a90c503615793851a8b9f01a2d"
+    },
+    {
+      "path": "resource/ui/hudmannvsmachinestatus.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f10af01096fe54290c157546d7466ff2781023ed",
+      "size": 4874,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f10af01096fe54290c157546d7466ff2781023ed"
+    },
+    {
+      "path": "resource/ui/hudmatchstatus.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a79930dd4a022f09247796a3a174e88529559df",
+      "size": 6845,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3a79930dd4a022f09247796a3a174e88529559df"
+    },
+    {
+      "path": "resource/ui/hudmatchsummary.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c999c308ff6579c428482edcf5641c8653f454bd",
+      "size": 23919,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c999c308ff6579c428482edcf5641c8653f454bd"
+    },
+    {
+      "path": "resource/ui/hudmediccharge.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b3240cba1a4ab44e62b322a8f52f23e9c4d4eb3",
+      "size": 3204,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3b3240cba1a4ab44e62b322a8f52f23e9c4d4eb3"
+    },
+    {
+      "path": "resource/ui/hudmenutauntselection.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c225631d8a66d3a6c85c7b5a71ea4e5c81ca03b",
+      "size": 16025,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4c225631d8a66d3a6c85c7b5a71ea4e5c81ca03b"
+    },
+    {
+      "path": "resource/ui/hudminigame_base.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2336f7925831a8bb1586daa1474d6ea3e768983",
+      "size": 2249,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b2336f7925831a8bb1586daa1474d6ea3e768983"
+    },
+    {
+      "path": "resource/ui/hudobjectivearenahybrid.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deef0491f627315ade1538bdfdb4390c7645b2f3",
+      "size": 13014,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/deef0491f627315ade1538bdfdb4390c7645b2f3"
+    },
+    {
+      "path": "resource/ui/hudobjectiveflagpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "257685e198f91b44687b1a24723fcff08d681498",
+      "size": 5784,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/257685e198f91b44687b1a24723fcff08d681498"
+    },
+    {
+      "path": "resource/ui/hudobjectivekothtimepanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3097efec93da550f3ceef8754f3be832521d485",
+      "size": 2622,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c3097efec93da550f3ceef8754f3be832521d485"
+    },
+    {
+      "path": "resource/ui/hudobjectiveplayerdestruction.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9426d2687f713b7f8cae137decc84e47b5db40d",
+      "size": 15056,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c9426d2687f713b7f8cae137decc84e47b5db40d"
+    },
+    {
+      "path": "resource/ui/hudobjectivetimepanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7b6106058ff2d81282c2ca09f283bcb404c97be",
+      "size": 1035,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b7b6106058ff2d81282c2ca09f283bcb404c97be"
+    },
+    {
+      "path": "resource/ui/hudpasstimeballstatus.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efeb4e8eb28ba991f248d2d53f514ceac2fc2b88",
+      "size": 12564,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/efeb4e8eb28ba991f248d2d53f514ceac2fc2b88"
+    },
+    {
+      "path": "resource/ui/hudpasstimepassnotify.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61a5c151e34713bbc0f7fd3cdb963b9b6132c792",
+      "size": 3329,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/61a5c151e34713bbc0f7fd3cdb963b9b6132c792"
+    },
+    {
+      "path": "resource/ui/hudpasstimeteamscore.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "291be9651f6d722d3b2c3086e449a9b87d0d7f81",
+      "size": 2668,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/291be9651f6d722d3b2c3086e449a9b87d0d7f81"
+    },
+    {
+      "path": "resource/ui/hudplayerclass.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8084b92df6a0a61e798bb44babc2feecf42594e6",
+      "size": 190,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/8084b92df6a0a61e798bb44babc2feecf42594e6"
+    },
+    {
+      "path": "resource/ui/hudplayerhealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e819df8343bb9698f5cfa62583811c2e532e5a2c",
+      "size": 18666,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e819df8343bb9698f5cfa62583811c2e532e5a2c"
+    },
+    {
+      "path": "resource/ui/hudpowerupeffectmeter.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc7d5cfaa14f78c059e166897da0939bac233c28",
+      "size": 131,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/cc7d5cfaa14f78c059e166897da0939bac233c28"
+    },
+    {
+      "path": "resource/ui/hudpvewinpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87797e67efbf8fd4b9e2a9dc249561e43af3be90",
+      "size": 4792,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/87797e67efbf8fd4b9e2a9dc249561e43af3be90"
+    },
+    {
+      "path": "resource/ui/hudrocketpack.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24e8ee75b109a503a70bbfcfeff4dc2a469fb80d",
+      "size": 495,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/24e8ee75b109a503a70bbfcfeff4dc2a469fb80d"
+    },
+    {
+      "path": "resource/ui/hudspellselection.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e5360e51c2fa9ffcfc7bef83fa62f036aae7252",
+      "size": 1710,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7e5360e51c2fa9ffcfc7bef83fa62f036aae7252"
+    },
+    {
+      "path": "resource/ui/hudstopwatch.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f7a0bd2b341fba47a8c9a4a59f9ebfcc1cfe101",
+      "size": 2601,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5f7a0bd2b341fba47a8c9a4a59f9ebfcc1cfe101"
+    },
+    {
+      "path": "resource/ui/hudtournament.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "661d112548cf73bca53bbc3545b744884dfc8c9c",
+      "size": 7755,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/661d112548cf73bca53bbc3545b744884dfc8c9c"
+    },
+    {
+      "path": "resource/ui/hudtournamentsetup.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "625fa160e449ceb28317b0600bcb24abe19c0a06",
+      "size": 3056,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/625fa160e449ceb28317b0600bcb24abe19c0a06"
+    },
+    {
+      "path": "resource/ui/hudupgradepanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b79354db8f6a86f99fdb7754ca3b962432ef020d",
+      "size": 14436,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b79354db8f6a86f99fdb7754ca3b962432ef020d"
+    },
+    {
+      "path": "resource/ui/intromenu.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29ad6b18bcd29dd46f99d0ebff508b9ae4bb1966",
+      "size": 2702,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/29ad6b18bcd29dd46f99d0ebff508b9ae4bb1966"
+    },
+    {
+      "path": "resource/ui/itemquickswitch.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10421d0fde0408986f225bf1e4fb7b5af83271a2",
+      "size": 4459,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/10421d0fde0408986f225bf1e4fb7b5af83271a2"
+    },
+    {
+      "path": "resource/ui/itemselectionpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c85a6a39ad0e633105458d1488f88280ff9197f3",
+      "size": 8946,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c85a6a39ad0e633105458d1488f88280ff9197f3"
+    },
+    {
+      "path": "resource/ui/krampus_boss_bar.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "160a4aa7957ee6c6c8310bc3b501ca80334a331f",
+      "size": 2568,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/160a4aa7957ee6c6c8310bc3b501ca80334a331f"
+    },
+    {
+      "path": "resource/ui/mainmenuoverride.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da0190eac8539ffb6399d51d1c021f2768c33629",
+      "size": 5633,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/da0190eac8539ffb6399d51d1c021f2768c33629"
+    },
+    {
+      "path": "resource/ui/mainmenuplaylistentry.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d86de3ec275e79a8476cec989072f734bf82734b",
+      "size": 1658,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d86de3ec275e79a8476cec989072f734bf82734b"
+    },
+    {
+      "path": "resource/ui/mapinfomenu.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea2f0882b1e34df48b8a31f52bc74062e9ae40d0",
+      "size": 2755,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/ea2f0882b1e34df48b8a31f52bc74062e9ae40d0"
+    },
+    {
+      "path": "resource/ui/matchhistoryentrypanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86d083870b33c2bdd7bbe700d0be3d5aee8105c7",
+      "size": 11244,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/86d083870b33c2bdd7bbe700d0be3d5aee8105c7"
+    },
+    {
+      "path": "resource/ui/matchmakingcasualcriteria.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "439e3a5721c52feb8f66a2a9521ca05a32968002",
+      "size": 4436,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/439e3a5721c52feb8f66a2a9521ca05a32968002"
+    },
+    {
+      "path": "resource/ui/matchmakingcategorymappanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "911aeef8793bf02215913f16af56d7d1eb1f4c59",
+      "size": 1572,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/911aeef8793bf02215913f16af56d7d1eb1f4c59"
+    },
+    {
+      "path": "resource/ui/matchmakingcategorypanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a49330887edda15fd1b319dfcf804649d7fffdaa",
+      "size": 3128,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a49330887edda15fd1b319dfcf804649d7fffdaa"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboard.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f79833bcb58c9180840aaed6b61050146316e2ac",
+      "size": 12471,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f79833bcb58c9180840aaed6b61050146316e2ac"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboardcasualcriteria.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc961a110c17c33c1746718b3d77852416546129",
+      "size": 1938,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fc961a110c17c33c1746718b3d77852416546129"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboardcomp.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a301c7ceee098cee2d478fff47dc4827aae0502a",
+      "size": 1454,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/a301c7ceee098cee2d478fff47dc4827aae0502a"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboardmvmcriteria.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efa7741283d57c9ddb67a30f8f360d8059f3fd3f",
+      "size": 4568,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/efa7741283d57c9ddb67a30f8f360d8059f3fd3f"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboardmvmmodeselect.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d100fb27fd243c0afa8ab51793505003f838b167",
+      "size": 4042,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d100fb27fd243c0afa8ab51793505003f838b167"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboardplaylist.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20dd23bbfae2c1446e0dc35f8dd5bf402fdebc9c",
+      "size": 928,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/20dd23bbfae2c1446e0dc35f8dd5bf402fdebc9c"
+    },
+    {
+      "path": "resource/ui/matchmakingdashboardsidepanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1385c51e29e5a85fef57710528724511f63cbe17",
+      "size": 1042,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1385c51e29e5a85fef57710528724511f63cbe17"
+    },
+    {
+      "path": "resource/ui/matchmakinggrouppanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "537db7fc3c44747c71313e928faa2880f9ea96b2",
+      "size": 1010,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/537db7fc3c44747c71313e928faa2880f9ea96b2"
+    },
+    {
+      "path": "resource/ui/matchmakingpingpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f90ff7acb254d2d6fc71d99f834139cd7eed351c",
+      "size": 9486,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/f90ff7acb254d2d6fc71d99f834139cd7eed351c"
+    },
+    {
+      "path": "resource/ui/matchmakingplaylist.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c25550b4c53b3ba29e108d8f94994b2a5fcb1e3a",
+      "size": 2852,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c25550b4c53b3ba29e108d8f94994b2a5fcb1e3a"
+    },
+    {
+      "path": "resource/ui/mvmcreditspendpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fa7427350e1cc12410f37bf7b74027e0a6f1a69",
+      "size": 3232,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4fa7427350e1cc12410f37bf7b74027e0a6f1a69"
+    },
+    {
+      "path": "resource/ui/mvmcreditsubpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123a334efa86aeb2e78daad9467a86057c7ecac4",
+      "size": 3859,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/123a334efa86aeb2e78daad9467a86057c7ecac4"
+    },
+    {
+      "path": "resource/ui/mvmcriteria.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1eed64b30ceb4c0260d10a6d16247040cf965d6",
+      "size": 14445,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c1eed64b30ceb4c0260d10a6d16247040cf965d6"
+    },
+    {
+      "path": "resource/ui/mvminworldcurrency.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d711471b94c2e434d588ec1139ef990d05ce8a2a",
+      "size": 1371,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d711471b94c2e434d588ec1139ef990d05ce8a2a"
+    },
+    {
+      "path": "resource/ui/mvmscoreboard.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "702c1182b2f3b56b4633fa7c1f793003562a0db6",
+      "size": 7738,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/702c1182b2f3b56b4633fa7c1f793003562a0db6"
+    },
+    {
+      "path": "resource/ui/mvmvictorycontainer.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa5776446b1fa8d274e5f1ae1166c2f89907c6fb",
+      "size": 850,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/fa5776446b1fa8d274e5f1ae1166c2f89907c6fb"
+    },
+    {
+      "path": "resource/ui/mvmvictorymannupentry.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6accca5009985a71719d649011c89e3fb7eac1f1",
+      "size": 15357,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/6accca5009985a71719d649011c89e3fb7eac1f1"
+    },
+    {
+      "path": "resource/ui/mvmvictorymannuploot.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "461bb3d44c8d1c2dfcf8215c687528751dfd6b98",
+      "size": 963,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/461bb3d44c8d1c2dfcf8215c687528751dfd6b98"
+    },
+    {
+      "path": "resource/ui/mvmvictorymannuppanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22cf414f43eed145af4fe8bfaf69dd61c861559c",
+      "size": 6842,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/22cf414f43eed145af4fe8bfaf69dd61c861559c"
+    },
+    {
+      "path": "resource/ui/mvmvictorymannuptab.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7866d668e6950035778acb7dfe5644715844e9e8",
+      "size": 2752,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7866d668e6950035778acb7dfe5644715844e9e8"
+    },
+    {
+      "path": "resource/ui/mvmvictorypanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1c2192bec7d7da1be348d50eec53a18ded0f4fc",
+      "size": 4150,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e1c2192bec7d7da1be348d50eec53a18ded0f4fc"
+    },
+    {
+      "path": "resource/ui/mvmvictorysplash.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c1f96a77257b060af2b91f669d9e2e454b03285",
+      "size": 1150,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/2c1f96a77257b060af2b91f669d9e2e454b03285"
+    },
+    {
+      "path": "resource/ui/mvmwavelosspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e26ac9ee7460e85eaa0b21e72abd3d252ac1107",
+      "size": 8962,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0e26ac9ee7460e85eaa0b21e72abd3d252ac1107"
+    },
+    {
+      "path": "resource/ui/notifications",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c78f48d320fb313a7fe62c1807aade1fd31beafb",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/c78f48d320fb313a7fe62c1807aade1fd31beafb"
+    },
+    {
+      "path": "resource/ui/notifications/base_notification.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e00a22978cb266954eae1da56d2317827a502da",
+      "size": 1101,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0e00a22978cb266954eae1da56d2317827a502da"
+    },
+    {
+      "path": "resource/ui/notifications/notify_how_to_control_ghost.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e2982b267e21f8ea3cbebca3871187c45d68384",
+      "size": 553,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/3e2982b267e21f8ea3cbebca3871187c45d68384"
+    },
+    {
+      "path": "resource/ui/notifications/notify_how_to_control_kart.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d768da4e7b974032addfcdd70c1672e966f4c3c8",
+      "size": 552,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/d768da4e7b974032addfcdd70c1672e966f4c3c8"
+    },
+    {
+      "path": "resource/ui/notifications/notify_passtime_howto.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "901739345f3610411f16eb4d20afbd83cdb64715",
+      "size": 547,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/901739345f3610411f16eb4d20afbd83cdb64715"
+    },
+    {
+      "path": "resource/ui/objectivestatusescort.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "decf0c4a60c9a8bb2b7347365cc1e6e01d51747b",
+      "size": 7003,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/decf0c4a60c9a8bb2b7347365cc1e6e01d51747b"
+    },
+    {
+      "path": "resource/ui/objectivestatusmultipleescort.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5dd8b4a69293bbbd63f48de5f51d9aebcebf218",
+      "size": 1092,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/e5dd8b4a69293bbbd63f48de5f51d9aebcebf218"
+    },
+    {
+      "path": "resource/ui/scoreboard.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5a53f0e8b05d1dbaf340473b824b50aa65a7885",
+      "size": 17814,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b5a53f0e8b05d1dbaf340473b824b50aa65a7885"
+    },
+    {
+      "path": "resource/ui/spectator.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e34ecdcee824303b4b2c22f7833b62d45528494",
+      "size": 2905,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/1e34ecdcee824303b4b2c22f7833b62d45528494"
+    },
+    {
+      "path": "resource/ui/spectatorguihealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dcef17b78f7be5a150d61de3731e8d6ea8b421c",
+      "size": 1422,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5dcef17b78f7be5a150d61de3731e8d6ea8b421c"
+    },
+    {
+      "path": "resource/ui/spectatortournament.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13b1f289a98832236a94fe36573713285cf673e0",
+      "size": 5474,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/13b1f289a98832236a94fe36573713285cf673e0"
+    },
+    {
+      "path": "resource/ui/spectatortournamentguihealth.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5723cd075cd4c67f150a339743f02c58d3d3603b",
+      "size": 1430,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/5723cd075cd4c67f150a339743f02c58d3d3603b"
+    },
+    {
+      "path": "resource/ui/statsummary.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "069707d9c662b0ee709e9b33abe685eb936c02d7",
+      "size": 1913,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/069707d9c662b0ee709e9b33abe685eb936c02d7"
+    },
+    {
+      "path": "resource/ui/tankprogressbar.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64daaffd081340325b3a7b18c46dc3b93b34fbf4",
+      "size": 1309,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/64daaffd081340325b3a7b18c46dc3b93b34fbf4"
+    },
+    {
+      "path": "resource/ui/tankstatuspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14c74ac626212b75f9f1c745ffb01e4f2c1e87d1",
+      "size": 190,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/14c74ac626212b75f9f1c745ffb01e4f2c1e87d1"
+    },
+    {
+      "path": "resource/ui/targetid.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dc11eda2aa10807f1cd892a4418e4c3ea8919b1",
+      "size": 1872,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/8dc11eda2aa10807f1cd892a4418e4c3ea8919b1"
+    },
+    {
+      "path": "resource/ui/teammenu.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aff2c10d37c6ca8cbc19197bec22033ad0a623c",
+      "size": 7437,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/6aff2c10d37c6ca8cbc19197bec22033ad0a623c"
+    },
+    {
+      "path": "resource/ui/textwindow.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "166f8ae97100a048f777b4232f4b5f59e2ad5ad5",
+      "size": 2767,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/166f8ae97100a048f777b4232f4b5f59e2ad5ad5"
+    },
+    {
+      "path": "resource/ui/textwindowcustomserver.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d6206bd71b0e31b5e4036655f48addfa0269620",
+      "size": 22,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/7d6206bd71b0e31b5e4036655f48addfa0269620"
+    },
+    {
+      "path": "resource/ui/tfadvancedoptionsdialog.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db1f4dff992a9e8558bdc8e580525181b449ff97",
+      "size": 4160,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/db1f4dff992a9e8558bdc8e580525181b449ff97"
+    },
+    {
+      "path": "resource/ui/upgradebuypanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c271cae8d82bb48153112e16cd3038e27f25f0da",
+      "size": 4660,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/c271cae8d82bb48153112e16cd3038e27f25f0da"
+    },
+    {
+      "path": "resource/ui/votehud.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38893b61ea96c6c95cbad19866a7399eba3b5bc1",
+      "size": 16827,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/38893b61ea96c6c95cbad19866a7399eba3b5bc1"
+    },
+    {
+      "path": "resource/ui/vsh_hud.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de8a38fca06d05eb9d9b4918a39b209b27dff9c8",
+      "size": 5746,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/de8a38fca06d05eb9d9b4918a39b209b27dff9c8"
+    },
+    {
+      "path": "resource/ui/vsh_hud_hell.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "646f0104964662ff8a57ffdd94603da8d01ce736",
+      "size": 1388,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/646f0104964662ff8a57ffdd94603da8d01ce736"
+    },
+    {
+      "path": "resource/ui/vsh_hud_maul.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b109aa72eee8437760b40997d1a0c6a6955542a",
+      "size": 19,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4b109aa72eee8437760b40997d1a0c6a6955542a"
+    },
+    {
+      "path": "resource/ui/wavecompletesummarypanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2900edf48c89260483fa3c4b8136b3302de93fd9",
+      "size": 6978,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/2900edf48c89260483fa3c4b8136b3302de93fd9"
+    },
+    {
+      "path": "resource/ui/wavestatuspanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60fbb6016d7c8694c79b4ac623227eff39ab8bca",
+      "size": 3297,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/60fbb6016d7c8694c79b4ac623227eff39ab8bca"
+    },
+    {
+      "path": "resource/ui/winpanel.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b125bd681d96f12a82ec916607fa10a9461d79e",
+      "size": 5539,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/4b125bd681d96f12a82ec916607fa10a9461d79e"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "37983feb0263dfe55b0ccaec7262a30c9ae83945",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/37983feb0263dfe55b0ccaec7262a30c9ae83945"
+    },
+    {
+      "path": "scripts/chapterbackgrounds.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0adc0428ba0e4282a4419736115090ff6703ceb1",
+      "size": 235,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/0adc0428ba0e4282a4419736115090ff6703ceb1"
+    },
+    {
+      "path": "scripts/hudanimations_light.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dffcf2b5c3768f475a87015acfdf4b96b4665595",
+      "size": 8414,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/dffcf2b5c3768f475a87015acfdf4b96b4665595"
+    },
+    {
+      "path": "scripts/hudanimations_manifest.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "819223f2c95157c341f8324cc6025568266c294b",
+      "size": 145,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/819223f2c95157c341f8324cc6025568266c294b"
+    },
+    {
+      "path": "scripts/hudlayout.res",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1a5b52bb1e2b6b19e9aabaec7a579da2733373a",
+      "size": 27154,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/b1a5b52bb1e2b6b19e9aabaec7a579da2733373a"
+    },
+    {
+      "path": "sound",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a414694130d736775315ef1437079bc6e1bd7092",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/a414694130d736775315ef1437079bc6e1bd7092"
+    },
+    {
+      "path": "sound/vo",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c821e7bfdce84754f449d91a9f7b1847edbc3816",
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/trees/c821e7bfdce84754f449d91a9f7b1847edbc3816"
+    },
+    {
+      "path": "sound/vo/null.mp3",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "092f0f06e94ebafe777d19ff15f3f3c6abe9d316",
+      "size": 2525,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/092f0f06e94ebafe777d19ff15f3f3c6abe9d316"
+    },
+    {
+      "path": "sound/vo/null.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12cc3c6e74333d57e9ada09209af81cd4c6b056b",
+      "size": 21044,
+      "url": "https://api.github.com/repos/Hypnootize/lighthud/git/blobs/12cc3c6e74333d57e9ada09209af81cd4c6b056b"
+    }
+  ],
+  "truncated": false
+}

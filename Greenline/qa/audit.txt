@@ -1,0 +1,25 @@
+upwall:setpos_exact 3960 344 728;setang -3 5 0
+upcorner:setpos_exact 4094 583 768;setang 16 -45 0
+upfloor:setpos_exact 4172 581 768;setang 25 100 0
+upback:setpos_exact 4090 934 768;setang 19 -97 0
+upperroom:setpos_exact 4144 1259 768;setang 26 -171 0
+above:setpos_exact 4133 1144 770;setang 17 120 0
+window:setpos_exact 2922 522 576;setang -11 -85 0
+exitwall:setpos_exact 2928 435 576;setang -5 -136 0
+lowerglass:setpos_exact 3020 438 576;setang -8 -34 0
+around:setpos_exact 3142 503 576;setang -3 -12 0
+runup:setpos_exact 3538 344 576;setang -9 0 0
+upfoot:setpos_exact 3732 455 606;setang 24 -150 0
+uphigher:setpos_exact 4177 2144 768;setang 14 150 0
+midfield:setpos_exact 2835 1280 576;setang 4 120 0
+backpost:setpos_exact 3135 1228 541;setang 0 -151 0
+postangle:setpos_exact 3157 1099 496;setang -2 -172 0
+postreverse:setpos_exact 3128 1379 516;setang 0 151 0
+ground:setpos_exact 3088 1280 480;setang 6 178 0
+inramp:setpos_exact 3094 1280 488;setang 16 0 0
+climb:setpos_exact 3452 1259 576;setang 24 171 0
+rightlower:setpos_exact 3656 935 480;setang 1 -76 0
+rightupper:setpos_exact 3656 561 576;setang 21 70 0
+platformedge:setpos_exact 3160 608 576;setang 14 10 0
+supplyfloor:setpos_exact 4056 768 576;setang 26 160 0
+

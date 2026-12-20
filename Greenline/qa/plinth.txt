@@ -1,0 +1,12 @@
+cornerbase:setpos_exact 3651 1528 582;setang 12 -23 0
+noshadow:r_shadows 0
+nobrush:r_drawbrushmodels 0
+noprops:r_drawstaticprops 0
+flat:mat_fullbright 1
+lit:mat_fullbright 2
+normal:mat_fullbright 0;r_drawbrushmodels 1;r_drawstaticprops 1;r_shadows 1
+closer:setpos_exact 3774 1481 554;setang 16 -23 0
+other:setpos_exact 3774 1079 554;setang 16 23 0
+outer:setpos_exact 2824 1927 590;setang -16 122 0
+blupipe:setpos_exact -2824 -1927 590;setang -16 -58 0
+

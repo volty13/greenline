@@ -1,0 +1,15 @@
+approach:setpos_exact 2889 777 573.03;setang 0.88 36 0
+early:setpos_exact 2912.64 799.33 573.03;setang 0.88 36 0
+seam:setpos_exact 2918.64 829.33 573.03;setang 0.88 36 0
+cue:setpos_exact 2920 847.29 572.91;setang 0.86 36.016 0
+later:setpos_exact 2927.75 872.01 573;setang 1.52 36 0
+enter:setpos_exact 2944 904 573;setang 1.5 36 0
+across:setpos_exact 2992 933 580;setang 1.5 50 0
+turn:setpos_exact 3079 960 531;setang 0.5 115 0
+corner:setpos_exact 3091 941 550;setang -4 136 0
+front:setpos_exact 3094 1280 582;setang -9 0 0
+reverse:setpos_exact 3848 1760 646;setang 4 -135 0
+room:setpos_exact 2920 848 576.03;setang .96 36 0;mat_force_tonemap_scale
+half:mat_force_tonemap_scale .5;mat_force_tonemap_scale
+lift:mat_force_tonemap_scale .6
+none:mat_force_tonemap_scale 0;mat_force_tonemap_scale

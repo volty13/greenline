@@ -1,0 +1,34 @@
+"GameInfo"
+{
+    game "Team Fortress 2"
+    type multiplayer_only
+    nomodels 1
+    nohimodel 1
+    nocrosshair 0
+    nodegraph 0
+    GameData "tf.fgd"
+    FileSystem
+    {
+        SteamAppId 440
+        SearchPaths
+        {
+            game+mod+game_write+mod_write+default_write_path "|gameinfo_path|."
+            game+mod+custom_mod "|gameinfo_path|custom/*"
+            game_lv "tf/tf2_lv.vpk"
+            game+mod "tf/tf2_textures.vpk"
+            game+mod "tf/tf2_sound_vo_english.vpk"
+            game+mod "tf/tf2_sound_misc.vpk"
+            game+mod+vgui "tf/tf2_misc.vpk"
+            game "|all_source_engine_paths|hl2/hl2_textures.vpk"
+            game "|all_source_engine_paths|hl2/hl2_sound_vo_english.vpk"
+            game "|all_source_engine_paths|hl2/hl2_sound_misc.vpk"
+            game+vgui "|all_source_engine_paths|hl2/hl2_misc.vpk"
+            platform+vgui "|all_source_engine_paths|platform/platform_misc.vpk"
+            game "tf"
+            gamebin "tf/bin"
+            game "|all_source_engine_paths|hl2"
+            platform "|all_source_engine_paths|platform"
+            game+download "tf/download"
+        }
+    }
+}

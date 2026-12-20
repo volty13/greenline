@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/fx_satin"
+	"$model" "1"
+	"$nocull" "1"
+	"$noshadow" "1"
+	"$color2" "[1.13 1.15 1.14]"
+}

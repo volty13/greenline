@@ -1,0 +1,12 @@
+southedge:setpos_exact 3424 950 647;setang 0 -81 0
+northedge:setpos_exact 3448 1623 646;setang -3 90 0
+northpipe:setpos_exact 3024 1840 650;setang -6 135 0
+southpipe:setpos_exact 3000 730 650;setang -6 -135 0
+sidehall:setpos_exact 3094 2058 610;setang -7 179 0
+returnhall:setpos_exact 3116 415 609;setang -7 180 0
+facing:setpos_exact 3520 1256 578;setang -8 12 0
+west:setpos_exact 3588 1400 640;setang -6 175 0
+cornerbase:setpos_exact 3651 1528 582;setang 12 -23 0
+reverse:setpos_exact 3848 1760 646;setang 4 -135 0
+slopes:setpos_exact 3904 700 576;setang 12 149 0
+

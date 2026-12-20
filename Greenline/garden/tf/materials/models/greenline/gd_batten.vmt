@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/gd_batten"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.06 1.06 1.03]"
+}

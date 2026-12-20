@@ -1,0 +1,22 @@
+topwall:setpos_exact 3952 359 712.5;setang 3.24 18.5 0
+high:setpos_exact 4140 432 766;setang 29 173 0
+framed:setpos_exact 3328 527 604;setang 0 -90 0
+turnexit:setpos_exact 2900 401 576;setang -8 -139 0
+lime:setpos_exact 3083.26 1685.25 496.94;setang 3.55 -128.50 0
+upperroom:setpos_exact 4144 1259 768;setang 26 -171 0
+blueglass:setpos_exact -3328 -527 604;setang 0 90 0
+farabove:setpos_exact 4166 1272 768;setang -14 180 0
+nearabove:setpos_exact 3994 1400 768;setang -15 -137 0
+foldwalk4:setpos_exact 2994 901 553;setang 4 58 0
+one:setpos_exact 3172 530 601;setang 0 -90 0
+garage:setpos_exact 3165 2210 577;setang -9 180 0
+inramp:setpos_exact 3094 1280 488;setang 16 0 0
+blueexit:setpos_exact -2900 -401 576;setang -8 41 0
+bluecorner:setpos_exact -3083.26 -1685.25 496.94;setang 3.55 51.5 0
+blueroom:setpos_exact -4144 -1259 768;setang 26 9 0
+bluetop:setpos_exact -3952 -359 712.5;setang 3.24 -161.5 0
+bluegarage:setpos_exact -3165 -2210 577;setang -9 0 0
+bluewing:setpos_exact -3665 -1616 480;setang 0 -104 0
+bluewalk:setpos_exact -2887 -1786 576;setang 31 172 0
+blueentry:setpos_exact -3094 -1280 488;setang 16 -180 0
+

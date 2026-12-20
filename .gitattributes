@@ -1,0 +1,16 @@
+# The build and profile validators compare exact input bytes.
+* -text
+*.png binary
+*.vtf binary
+*.vpk binary
+*.mdl binary
+*.vtx binary
+*.vvd binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.mp3 binary
+*.zip binary
+Greenline/config/upstream/* linguist-vendored
+Greenline/config/tf/custom/** linguist-vendored
+outputs/** linguist-generated

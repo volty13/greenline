@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/gd_falloff"
+	"$model" "1"
+	"$nocull" "1"
+	"$translucent" "1"
+}
