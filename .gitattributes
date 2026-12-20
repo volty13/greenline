@@ -1,6 +1,8 @@
 # The build and profile validators compare exact input bytes.
 * -text
 *.png binary
+*.webp binary
+*.npy binary
 *.vtf binary
 *.vpk binary
 *.mdl binary
@@ -14,3 +16,6 @@
 Greenline/config/upstream/* linguist-vendored
 Greenline/config/tf/custom/** linguist-vendored
 outputs/** linguist-generated
+site/photos.js linguist-generated
+site/shots/** linguist-generated
+site/thumbs/** linguist-generated

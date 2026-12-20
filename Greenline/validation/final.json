@@ -108,7 +108,7 @@
     "border_peak": 10.5,
     "border_p99": 10.5,
     "captures": {
-      "concept": {
+      "wideview": {
         "samples": 452,
         "p95": 1.93,
         "longest_run_over_7": 1

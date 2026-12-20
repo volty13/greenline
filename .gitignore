@@ -36,6 +36,10 @@ desktop.ini
 /Greenline/occlusion/ao_cache.bin
 /Greenline/launcher/target/
 /Greenline/*/stems/
+/Greenline/*/.stage/
+/Greenline/*/build/
+/archive/
+/outputs/Process*
 /Greenline/config/upstream/base/
 /Greenline/config/upstream/light/
 /Greenline/config/upstream/lighthud.zip

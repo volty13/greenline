@@ -439,7 +439,7 @@ fn footer(p: &Canvas, ui: &Ui) {
     let keys = if ui.demo {
         ["Controls", "Pause", "HUD", "Weapon"]
     } else {
-        ["Fly", "Concept view", "Other last", "Reset"]
+        ["Fly", "Photo mode", "Other last", "Reset"]
     };
     let xs = if ui.demo {
         [LEFT, 178, 294, 398]

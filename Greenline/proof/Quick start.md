@@ -27,7 +27,7 @@ The December 19 recording at 00-01-37 opens near the last point at tick **54,230
 
 Open [Latest fixes](Compare.html#fixes) and drag the divider to compare the same camera position before and after the update. Choose **Close-up** to zoom straight to the repaired area. **Above spawn** shows the upstairs floor and **Battlements** shows the side ramp.
 
-Choose **Map views** to compare the in-game entrance with the concept or original map. Select **Capture point** to compare the earlier and updated shadows. **Pipe wall** and **Ramp** zoom in on the right side. Keep the Greenline folder beside the **Process concepts** folder for those comparisons. Keep the private **tf** folder next to Greenline.exe.
+Choose **Map views** to compare the entrance with the original map. Select **In game** for the full frame. **Capture point** compares the earlier and updated shadows. **Pipe wall** and **Ramp** zoom in on the right side. Keep the private **tf** folder next to Greenline.exe.
 
 LightHUD uses its default theme in game. Three welcome and map information panels use TF2's own resources so the launcher can take you straight into play. Source information is in **tf/NOTICE**.
 

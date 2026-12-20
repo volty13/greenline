@@ -15,10 +15,10 @@ For an offline raster proof through the assembled blades, add --render to check.
 & ..\kit\python-portable\python.exe -B .\check.py --packed ..\build\cp_process_f12.bsp
 ~~~
 
-The optional measure.py command compares a clean 16:9 screenshot at the saved camera angle with the original Greenline concept. It projects both sets of pixels into the same horizontal world coordinates and measures the spacing of the strongest lattice lines. Both the concept and the first in-engine test measured 4.214 units.
+The optional measure.py command compares a clean 16:9 screenshot at the saved camera angle with the published Last screenshot. It projects both sets of pixels into the same horizontal world coordinates and measures the spacing of the strongest lattice lines. Use a 16∶9 capture from the same camera for each build.
 
 ~~~powershell
-& ..\kit\python-portable\python.exe -B .\measure.py ..\qa\r05\concept.png
+& ..\kit\python-portable\python.exe -B .\measure.py ..\qa\polished\wideview.png
 ~~~
 
 Install only the materials and models from tf, then use props.json for RED and the automatic 180° mirror for BLU. Set the horizontal metalgrate013a2 surfaces at 468 and 480 to greenline/gl_void. Leave the unrelated vertical lattice material unchanged.

@@ -238,7 +238,7 @@ def survey(audit,side,same_light=False):
 
 def poses(folder,route):
     """Use logged poses when available, otherwise infer eyes from setpos_exact routes."""
-    cameras = {'concept':np.array([2920.,848.,644.03,.956,35.997,0.]),
+    cameras = {'wideview':np.array([2920.,848.,644.03,.956,35.997,0.]),
                'mirror':np.array([-2920.,-848.,644.03,.956,-143.998,0.])}
     records = []
     for line in route.read_text().splitlines():
@@ -254,7 +254,7 @@ def poses(folder,route):
     log = folder/'console.log'
     if log.exists():
         shots = re.findall(r'setpos ([\d.\- ]+);setang ([\d.\- ]+)',log.read_text(encoding='latin1'))
-        for label,(pos,ang) in zip(['play','concept','mirror']+records,shots):
+        for label,(pos,ang) in zip(['play','wideview','mirror']+records,shots):
             if label!='play':
                 cameras[label] = np.fromstring(pos+' '+ang,sep=' ')
     return cameras
@@ -425,4 +425,3 @@ def main():
 
 if __name__=='__main__':
     main()
-

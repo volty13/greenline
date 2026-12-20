@@ -57,7 +57,7 @@ With the optional profile dependencies ready, Steam running and TF2 closed, run 
 & $python -B .\check_session.py preview_walk --packed --width 1600 --route traverse
 & $python -B .\validation\transitions.py .\packsize\cp_process_f12.bsp --native qa/preview_walk --route qa/traverse.txt --same-light
 & $python -B .\check_demo.py preview_demo --packed --width 2560
-Copy-Item -LiteralPath .\qa\preview\concept.png -Destination .\launcher\assets\cover.png
+Copy-Item -LiteralPath .\qa\preview\wideview.png -Destination .\launcher\assets\cover.png
 Push-Location .\launcher
 cargo fmt --all -- --check
 cargo clippy --locked --offline --all-targets -- -D warnings
@@ -76,4 +76,3 @@ Use `ship.py preview --repairs preview_details --folder "Greenline 3"` with a fr
 ## Verification
 
 The stored final edge report covers both rooms, 2,947 matching coplanar joins, 741 panel grid comparisons and 15 rendered reflection views. The build passed the collision and geometry checks, the grate and bamboo placement checks, 39 Python tests and 13 Rust tests. The packed map was tested in TF2 with 35 full-resolution views and 24 detailed views. The December 19 Process recording played through tick 54,230 with scenery, players and the HUD checked separately. The reference captures are in ../outputs/Greenline/views and qa/polished_demo.
-

@@ -1,6 +1,6 @@
-"""Reproduce the target color, luma and floor-shadow measurements.
+"""Measure in-game color and luma at the entrance to Last.
 
-Run with no arguments to compare the original frame and artwork, or pass
+Run with no arguments to compare stock Process and Greenline, or pass
 one or more uncropped 16:9 screenshots taken from the calibrated eye.
 Only image pixel data is read. No game files or captures are modified.
 """
@@ -9,10 +9,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).parent))
-from camera import rgb, invert
+from camera import rgb
 
-ORIGINAL = [2920.11, 847.29, 640.91, .864, 36.016]
-CONCEPT = [2917.78, 842.71, 648.43, 1.046, 36.260]
 LUMA = np.array([.2126,.7152,.0722],dtype='float32')
 PATCHES = {
     'near lime': (28,118,127,269),
@@ -57,37 +55,10 @@ def report(image,title):
             continue
         print('%-14s %3d %3d %3d   %3d %3d %3d' % (zone,*np.median(p,axis=0).round(),*np.percentile(p@LUMA,[10,50,90]).round()))
 
-def shadow_points():
-    print('\nConcept floor at z480, line fit x = offset + slope * (y-1000)')
-    for name,pixels in {
-        'outer':[(695,739),(825,781),(935,819),(1015,845),(1211,914)],
-        'bar1':[(718,716),(825,744),(880,761),(935,776),(980,789),(1015,798)],
-        'bar2':[(840,682),(880,691),(935,702),(980,712)],
-    }.items():
-        points=invert(CONCEPT,pixels)
-        slope,offset=np.polyfit(points[:,1]-1000,points[:,0],1)
-        print(f'{name} {offset:.2f} {slope:+.4f}',points[:,:2].round().astype(int).tolist())
-    print('Ramp z = 480 + (x-3200)/2, line fit y = offset + slope * (x-3200)')
-    for name,pixels in {
-        'edge': [(754,535),(738,550),(723,564),(705,580),(666,609),(650,621),(633,635),(621,650),(611,661)],
-        'bar1': [(818,550),(799,564),(773,580),(699,635),(681,650),(664,661)],
-        'crossbar': [(698,595),(727,602),(757,608)],
-    }.items():
-        rays=invert(CONCEPT,pixels)-CONCEPT[:3]
-        drop=(.5*(CONCEPT[0]-3200)+480-CONCEPT[2])/(rays[:,2]-.5*rays[:,0])
-        points=np.array(CONCEPT[:3])+drop[:,None]*rays
-        slope,offset=np.polyfit(points[:,0]-3200,points[:,1],1)
-        if name=='crossbar':print('crossbar x =',points[:,0].round().astype(int))
-        else:print(f'{name} {offset:.2f} {slope:+.4f}',points[:,:2].round().astype(int).tolist())
-    ray=np.array([.146,-.40,-1])
-    ray/=np.linalg.norm(ray)
-    print('Approximate travel direction',ray.round(4),'yaw',np.rad2deg(np.arctan2(ray[1],ray[0])).round(1),'elevation',np.rad2deg(-np.arcsin(ray[2])).round(1))
-
 if __name__=='__main__':
-    report(rgb(True),'Greenline reference')
+    report(rgb(True),'Greenline in TF2')
     if len(sys.argv)>1:
         for path in sys.argv[1:]:
             with Image.open(path) as image:report(np.array(image.convert('RGB')).astype('float32'),path)
     else:
         report(rgb(),'Original Process')
-        shadow_points()

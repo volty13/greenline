@@ -308,16 +308,16 @@
   </header>
   <section class="viewer" aria-label="Greenline in Team Fortress 2">
     <figure class="stage" id="stage">
-      <img id="shot" src="views/concept.png" alt="Greenline in TF2 seen from the entrance to last" fetchpriority="high">
+      <img id="shot" src="views/wideview.png" alt="Greenline in TF2 seen from the entrance to last" fetchpriority="high">
       <div class="cover" id="cover">
-        <div id="refclip"><img id="reference" alt="Greenline concept art" src="../Process concepts/02-Greenline-Last.png" fetchpriority="high"></div>
+        <div id="refclip"><img id="reference" alt="Original Process F12 in TF2" src="views/stock.png" fetchpriority="high"></div>
         <input type="range" min="0" max="100" step="1" value="45" id="position" aria-label="Comparison divider" aria-describedby="hint">
         <span class="divider" aria-hidden="true">
           <span class="grip">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5m8-10 5 5-5 5"/></svg>
           </span>
         </span>
-        <span class="badge" id="left">Concept</span>
+        <span class="badge" id="left">Original map</span>
         <span class="badge" id="right">In game</span>
       </div>
       <p id="notice" role="status" hidden></p>
@@ -326,8 +326,8 @@
     <div class="actions">
       <div class="compare" id="compare">
         <div class="switch" role="group" aria-label="Compare the in-game view with">
-          <button id="art" aria-pressed="true">Concept</button>
-          <button id="stock" aria-pressed="false">Original map</button>
+          <button id="stock" aria-pressed="true">Original map</button>
+          <button id="solo" aria-pressed="false">In game</button>
         </div>
         <div class="keyhint" aria-hidden="true"><span>Drag to compare or use</span><kbd>←</kbd><kbd>→</kbd></div>
       </div>
@@ -349,7 +349,7 @@
         <div class="keyhint" aria-hidden="true"><span>Drag to compare or use</span><kbd>←</kbd><kbd>→</kbd></div>
       </div>
       <p hidden id="description"></p>
-      <a class="open" id="open" href="views/concept.png" target="_blank" rel="noopener" aria-label="Open the in-game image at full size in a new tab">
+      <a class="open" id="open" href="views/wideview.png" target="_blank" rel="noopener" aria-label="Open the in-game image at full size in a new tab">
         <span id="openText">Full-size capture</span>
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
       </a>
@@ -361,7 +361,7 @@
 <script>
   "use strict";
   const gallery = [
-    ["concept", "Compare", "The approach to RED last"],
+    ["wideview", "Compare", "The approach to RED last"],
     ["play", "First person", "The starting view with LightHUD."],
     ["front", "Capture point", "The point and the glass tower from the main ramp."],
     ["low", "Lower ramp", "Looking up through the glass at the bamboo."],
@@ -382,10 +382,10 @@
   const byId = id => document.getElementById(id);
   const range = byId("position"), stage = byId("stage"), cover = byId("cover");
   const shot = byId("shot"), reference = byId("reference"), left = byId("left"), right = byId("right");
-  const art = byId("art"), stock = byId("stock"), description = byId("description");
+  const solo = byId("solo"), stock = byId("stock"), description = byId("description");
   const panel = byId("shots"), opening = byId("open"), notice = byId("notice");
   const mapViews = byId("mapViews"), latest = byId("latest"), before = byId("before");
-  let views = [], buttons = [], selected = 0, useOriginal = false;
+  let views = [], buttons = [], selected = 0, soloView = false;
   const last = new Map([[gallery, 0], [fixes, 0]]);
   const isFix = () => views === fixes;
   const isPoint = () => views[selected][0] === "front";
@@ -446,7 +446,7 @@
   function checkImages() {
     const missing = shot.complete && !shot.naturalWidth;
     const noReference = reference.complete && !reference.naturalWidth;
-    cover.hidden = !canCompare() || missing || noReference;
+    cover.hidden = !canCompare() || missing || noReference || (!isFix() && selected === 0 && soloView);
     before.hidden = noReference;
     opening.hidden = missing;
     notice.hidden = !missing;
@@ -454,10 +454,9 @@
     if (canCompare() && noReference) byId("current").textContent = "Reference unavailable. Showing the in-game view.";
     slide();
   }
-  function compare(useStock) {
-    useOriginal = useStock;
-    art.setAttribute("aria-pressed", String(!useStock));
-    stock.setAttribute("aria-pressed", String(useStock));
+  function compare() {
+    solo.setAttribute("aria-pressed", String(soloView));
+    stock.setAttribute("aria-pressed", String(!soloView));
     const [image, name] = views[selected];
     let url;
     if (isFix()) {
@@ -472,10 +471,10 @@
       reference.alt = "Greenline before the shadow refinements";
       url = "views/previous.png";
     } else {
-      left.textContent = useStock ? "Original map" : "Concept";
+      left.textContent = "Original map";
       right.textContent = "In game";
-      reference.alt = useStock ? "Original Process F12 in TF2" : "Greenline concept art";
-      url = "../Process concepts/" + (useStock ? "Original-Last.png" : "02-Greenline-Last.png");
+      reference.alt = "Original Process F12 in TF2";
+      url = "views/stock.png";
     }
     if (reference.getAttribute("src") !== url) reference.src = url;
     range.value = defaultSplit();
@@ -506,7 +505,7 @@
       b.tabIndex = i === selected ? 0 : -1;
     });
     if (focus) buttons[selected].focus();
-    if (canCompare()) compare(useOriginal);
+    if (canCompare()) compare();
     else checkImages();
   }
   function thumbnail([image, name], i) {
@@ -544,8 +543,8 @@
   });
   byId("prev").onclick = () => select(selected-1);
   byId("next").onclick = () => select(selected+1);
-  art.onclick = () => compare(false);
-  stock.onclick = () => compare(true);
+  solo.onclick = () => { soloView = true; compare() };
+  stock.onclick = () => { soloView = false; compare() };
   range.oninput = slide;
   stage.ondblclick = () => { range.value = defaultSplit(); slide() };
   shot.onload = shot.onerror = reference.onload = reference.onerror = checkImages;

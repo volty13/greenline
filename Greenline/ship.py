@@ -10,7 +10,7 @@ from packsize.pack import compare,OUTPUT,SOURCE,VMap
 from PIL import Image
 
 OUT=HERE.parent/'outputs'
-VIEWS=('concept','play','corner','supply','under','front','booth','low','mirror','right')
+VIEWS=('wideview','play','corner','supply','under','front','booth','low','mirror','right')
 REPAIRS=('topwall','framed','turnexit','lime','upperroom','garage')
 VPK='cdabc8251864a1ab2ef7f7ffed1b44f52810956e476d62183b8d7e3e960d8650'
 GAME='cebe58a8014d26498b4a7eee49f6ed33372aa115131488d96b2ca8364d2a64f9'
@@ -26,7 +26,8 @@ def reviewed_files(test,repairs):
         assert re.fullmatch('[a-z0-9_]+',run)
     frames=HERE/'qa'/test
     fixes=HERE/'qa'/repairs
-    assert sha(frames/'concept.png')==sha(HERE/'launcher/assets/cover.png')
+    assert sha(frames/'wideview.png')==sha(HERE/'launcher/assets/cover.png')
+    yield OUT/'Greenline/views/stock.png',Path('views/stock.png')
     for key in VIEWS:
         yield frames/(key+'.png'),Path('views')/(key+'.png')
     for key in REPAIRS:
@@ -42,7 +43,7 @@ def reviewed_files(test,repairs):
         yield HERE/'proof'/f,Path(f)
     yield OUTPUT,Path('tf/maps/cp_process_f12.bsp')
     yield HERE/'launcher/target/release/Greenline.exe',Path('Greenline.exe')
-def clean_check(root):
+def clean_check(root,*,views=(*VIEWS,'previous','stock')):
     d=root/'tf'
     assert sha(d/'maps/cp_process_f12.bsp')==sha(OUTPUT)
     assert sha(root/'Greenline.exe')==sha(HERE/'launcher/target/release/Greenline.exe')
@@ -56,12 +57,10 @@ def clean_check(root):
     files=[f for f in hud.rglob('*') if f.is_file()]
     assert len(files)==233,len(files)
     for f in files:assert sha(f)==sha(HERE/'config/upstream/light'/f.relative_to(hud))
-    for k in (*VIEWS,'previous'):
+    for k in views:
         with Image.open(root/'views'/(k+'.png')) as image:
             assert image.width>=1920 and image.height*16==image.width*9
             image.verify()
-    for f in ['Original-Last.png','02-Greenline-Last.png']:
-        assert (OUT/'Process concepts'/f).is_file()
     assert sha(ORIG)==GAME
     print('Verified',len(files),'HUD resources, Ultra, executable, private starting profile, map and all views')
 def ship(test,folder,repairs):

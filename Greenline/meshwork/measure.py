@@ -31,7 +31,6 @@ def measure(filename,eye,angles):
           'pitch',round(1./f[peak],3),'HU','peak SNR',round(float(spec[peak]/np.median(spec[permitted])),2))
 
 if __name__=='__main__':
-    measure('../../outputs/Process concepts/02-Greenline-Last.png',[2917.78,842.71,648.43],[1.046,36.26])
+    measure(Path(__file__).resolve().parents[2]/'outputs/Greenline/views/wideview.png',[2920.,848.,644.03],[.956,35.997])
     for filename in sys.argv[1:]:
         measure(filename,[2920.,848.,644.03],[.956,35.997])
-

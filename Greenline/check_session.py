@@ -58,7 +58,7 @@ def test(args):
         act(.42+j*.05,c)
     frame(1.95,'play')
     act(2.42,'gl_photo')
-    frame(3.18,'concept')
+    frame(3.18,'wideview')
     act(3.59,'gl_away')
     act(3.66,'gl_cleanview')
     frame(4.62,'mirror')

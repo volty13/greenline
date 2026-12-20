@@ -14,7 +14,7 @@ A shortcut with **--play** starts local practice at RED last directly with the d
 | Key | Local play | Demo |
 | --- | --- | --- |
 | F6 | Toggle flight | Playback controls |
-| F7 | Concept camera position | Pause or resume |
+| F7 | Photo mode at Last | Pause or resume |
 | F8 | Opposite last | Toggle HUD |
 | F9 | Return to your starting view | Toggle weapon |
 | F10 | Console | Console |

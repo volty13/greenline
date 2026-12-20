@@ -6,9 +6,9 @@ from scipy.ndimage import map_coordinates
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).parent.parent/'kit'))
 from source_map import VMap
-ref=Path(__file__).parent.parent.parent/'outputs/Process concepts'
-def rgb(concept=False):
-    p=ref/('02-Greenline-Last.png' if concept else 'Original-Last.png')
+ref=Path(__file__).parent.parent.parent/'outputs/Greenline/views'
+def rgb(greenline=False):
+    p=ref/('wideview.png' if greenline else 'stock.png')
     return np.array(Image.open(p).convert('RGB')).astype('float32')
 
 def frame(cam):
@@ -45,13 +45,6 @@ original=[
     [3916,1032,928,1740,403],[3856,1092,800,1656,535],[3672,1034,486,1668,912],
     [2944,1048,576,250,1155]
 ]
-concept_pixels=[
-    (522,651),(695,708),(697,521),(852,534),(852,647),(928,534),(928,646),
-    (341,829),(396,793),(1002,728),(1088,651),(1221,647),(1132,856),
-    (867,134),(665,121),(1068,63),(1138,262),(1084,353),(1089,598),(184,787)
-]
-concept=[[a,b,c,u,v] for (a,b,c,*_), (u,v) in zip(original,concept_pixels)]
-
 def edge_pairs():
     def path(*points):
         return list(zip(points,points[1:]))
@@ -104,5 +97,5 @@ if __name__=='__main__':
     cam=fit(original)
     cam=edges_fit(rgb(),cam,verbose=True)
     edges_fit(rgb(),[*cam,1],verbose=True)
-    target=fit(concept,wh=(1672,941),cam=cam,s=3)
-    print('concept camera from matching edges',edges_fit(rgb(True),target,max_offsets=[8,6,6,5]))
+    eye=np.array([2920.,848.,644.03,.956,35.997])
+    print('Greenline in-game camera',edges_fit(rgb(True),eye,max_offsets=[5,4,3,2]))

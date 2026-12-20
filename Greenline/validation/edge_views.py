@@ -74,7 +74,7 @@ def reflection_lines(pose, floor, luma):
 
 def inspect(audit, report, root, route):
     route_names = [s.split(':')[0] for s in route.read_text().splitlines() if s and not s.startswith('#')]
-    labels = ['play','concept','mirror'] + route_names
+    labels = ['play','wideview','mirror'] + route_names
     log = (root/'console.log').read_text(encoding='latin1')
     lines = re.findall(r'setpos ([\d.\- ]+);setang ([\d.\- ]+)', log)
     data = brush_geometry(audit.v)
@@ -147,4 +147,3 @@ def inspect(audit, report, root, route):
                                 delta=round(float(np.median(abs(score[k]))),1), at=uv[peak].round().astype(int).tolist(),
                                 world=path[mask][peak].round(1).tolist()))
     return sorted(entries,key=lambda r: -r['span']*r['delta'])
-
