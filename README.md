@@ -4,7 +4,11 @@
 
 Greenline reworks both last points of Team Fortress 2’s **cp_process_f12** for local play and demo filming. Sunlight falls through the atrium onto white ramps, lime glass and bamboo beds beneath the grates. Mid, second and the connecting routes retain the original map art.
 
-![Greenline in TF2, looking through the entrance toward RED last](outputs/Greenline/views/concept.png)
+| Original AI concept | In-game capture · TF2 |
+| :---: | :---: |
+| [<img src="outputs/Process%20concepts/02-Greenline-Last.png" width="800" alt="AI concept of Process last with a skylit atrium, lime glass and bamboo">](outputs/Process%20concepts/02-Greenline-Last.png) | [<img src="outputs/Greenline/views/concept.png" width="800" alt="The same approach to RED last in the playable Greenline map">](outputs/Greenline/views/concept.png) |
+
+Greenline began with an [AI study of mid](outputs/Process%20concepts/02-Greenline-Mid.png). The last-point concept above guided the glass tower, white pipework and the angle of the skylight shadows.
 
 ## Play the map
 
