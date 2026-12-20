@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Greenline — Process F12 for Team Fortress 2</title>
+  <meta name="description" content="See Greenline in Team Fortress 2. Compare the courtyard, corridors, spawns and Last with the original Process F12, then download the playable map.">
+  <meta name="theme-color" content="#101311">
+  <meta property="og:title" content="Greenline · Process F12">
+  <meta property="og:description" content="A playable Process F12 reskin. Explore matched views from Team Fortress 2.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://volty13.github.io/greenline/">
+  <meta property="og:image" content="https://volty13.github.io/greenline/shots/mid.webp">
+  <meta property="og:image:alt" content="The courtyard at Greenline mid in Team Fortress 2">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="shots/mid.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="photos.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10m-4-2 3-3a4.25 4.25 0 1 1 6 6l-3 3m-2 2-3 3a4.25 4.25 0 1 1-6-6l3-3"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM3 15V3h12"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  </svg>
+  <a class="skip" href="#gallery">Skip to gallery</a>
+  <header id="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="31" height="31">Greenline</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#install">Install</a>
+      <a class="releases" href="https://github.com/volty13/greenline/releases">Releases</a>
+      <a class="source" href="https://github.com/volty13/greenline">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <img class="scene" id="scene" src="shots/mid.webp" width="2560" height="1440" alt="The observatory, grass banks and freight containers of mid in TF2" fetchpriority="high">
+      <div class="wrap heroInner">
+        <div class="intro">
+          <div class="eyebrow"><span class="line"></span>Team Fortress 2 <span class="slash">/</span> cp_process_f12</div>
+          <h1 id="name">Greenline</h1>
+          <p>A Process F12 reskin for local play and demo filming.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/volty13/greenline/releases/download/v1.2.0/cp_process_f12.bsp">
+              <svg aria-hidden="true"><use href="#down"/></svg>Download BSP
+            </a>
+            <button type="button" class="button ghost scripted" id="compareHero" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#split"/></svg>Compare
+            </button>
+          </div>
+          <a class="version" href="https://github.com/volty13/greenline/releases/tag/v1.2.0">v1.2.0 <span>·</span> 166.5 MB <span>·</span> Release notes <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="slides scripted" role="group" aria-label="Featured views">
+          <div class="slideMeta" aria-live="polite" aria-atomic="true">
+            <div class="mono" id="slideCount"></div>
+            <button id="slideTitle" type="button" aria-haspopup="dialog">Mid courtyard</button>
+          </div>
+          <div class="pair">
+            <button id="backSlide" class="iconBtn" type="button" aria-label="Previous featured view"><svg aria-hidden="true"><use href="#left"/></svg></button>
+            <button id="nextSlide" class="iconBtn" type="button" aria-label="Next featured view"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap gallery" id="gallery" aria-labelledby="galleryTitle">
+      <div class="sectionHead">
+        <h2 id="galleryTitle">In-game gallery</h2>
+        <div class="summary mono" aria-live="polite" id="summary"></div>
+      </div>
+      <p class="lead">Pick a view to compare Greenline with the original map from the same camera.</p>
+      <div class="filters scripted" role="group" aria-label="Filter by area" id="filters"></div>
+      <div class="grid" id="grid"></div>
+      <button class="more button scripted" type="button" id="more" hidden>Show more views</button>
+      <noscript>
+        <p>Enable JavaScript for the comparison slider. You can also open the full-size screenshots below.</p>
+        <div class="grid"><a href="shots/mid.webp"><img src="thumbs/mid.webp" alt="Mid courtyard"></a>
+        <a href="shots/stairgarden.webp"><img src="thumbs/stairgarden.webp" alt="Stair garden"></a>
+        <a href="shots/lastcheck.webp"><img src="thumbs/lastcheck.webp" alt="Last atrium"></a></div>
+      </noscript>
+    </section>
+    <section class="install" id="install" aria-labelledby="installTitle">
+      <div class="wrap installInner">
+        <div class="installLead">
+          <div class="eyebrow"><span class="line"></span>Process F12 <span class="slash">/</span> v1.2.0</div>
+          <h2 id="installTitle">Play Greenline</h2>
+          <p>Mid, Last, the connecting corridors and both teams’ spawns are in this build. The outdoor yards at second and the exterior catwalks still have their original finishes.</p>
+          <a class="button primary" href="https://github.com/volty13/greenline/releases/download/v1.2.0/cp_process_f12.bsp"><svg aria-hidden="true"><use href="#down"/></svg>Download BSP <span>166.5 MB</span></a>
+        </div>
+        <ol>
+          <li><div><h3>Get the map</h3><p>Install Team Fortress 2 and download <code>cp_process_f12.bsp</code>. The custom models, materials and lighting are packed into the file.</p></div></li>
+          <li><div><h3>Use a separate local profile</h3><p>Put the BSP in its <code>tf/maps/</code> folder. Keep the original map in your normal installation for online matches. The <a href="https://github.com/volty13/greenline/blob/main/Greenline/README.md#optional-windows-launcher">Windows launcher</a> is optional.</p></div></li>
+          <li><div><h3>Load Process F12</h3><p>Start the local profile and run this console command, or load a Process F12 recording. Keep the BSP filename unchanged for demo playback.</p>
+          <div class="cmd"><code>map cp_process_f12</code><button id="copyMap" type="button" class="scripted" aria-label="Copy map command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <span id="copyResult" role="status"></span></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><strong>Greenline</strong><p>A community reskin of Process F12. Team Fortress 2 is by Valve.</p></div>
+    <a href="https://github.com/volty13/greenline/releases">All releases <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewTitle">
+    <div class="viewerInner">
+      <div class="viewerHead">
+        <div class="caption"><div class="mono" id="viewIndex"></div><h2 id="viewTitle"></h2></div>
+        <div class="pair">
+          <button id="backView" type="button" class="iconBtn" aria-label="Previous photo"><svg aria-hidden="true"><use href="#left"/></svg></button>
+          <button id="nextView" type="button" class="iconBtn" aria-label="Next photo"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <button id="exitView" type="button" class="iconBtn" aria-label="Close viewer" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <img id="after" width="2560" height="1440" alt="">
+        <div class="comparison" id="comparison" hidden>
+          <img id="before" width="2560" height="1440" alt="">
+          <div class="labels" aria-hidden="true"><span id="labelBefore"></span><span id="labelAfter">Greenline</span></div>
+          <div class="divider" aria-hidden="true"><span><svg><use href="#drag"/></svg></span></div>
+          <input type="range" min="0" max="100" step="1" value="50" id="range" aria-label="Comparison divider">
+        </div>
+        <p class="failure" id="failure" role="alert" hidden>Unable to load this view. Try opening the full image.</p>
+      </div>
+      <div class="toolbar">
+        <div class="modes" role="group" aria-label="Comparison mode">
+          <button type="button" data-mode="green">Greenline</button>
+          <button type="button" data-mode="stock">Stock TF2</button>
+          <button type="button" data-mode="previous" id="previousMode">Previous</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="copyCamera" aria-label="Copy camera" title="Copy position and angle for the TF2 console"><svg aria-hidden="true"><use href="#camera"/></svg><span>Copy camera</span></button>
+          <button type="button" id="copyLink" aria-label="Copy link to this view" title="Copy link"><svg aria-hidden="true"><use href="#link"/></svg></button>
+          <a id="openPhoto" target="_blank" rel="noopener" aria-label="Open full-size Greenline photo" title="Open full image"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        </div>
+      </div>
+      <p id="feedback" role="status"></p>
+      <input id="manualCopy" readonly aria-label="Select and copy this text" hidden>
+    </div>
+  </dialog>
+</body>
+</html>
