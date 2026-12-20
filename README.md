@@ -1,6 +1,6 @@
 # Greenline · Process F12
 
-[**Download cp_process_f12.bsp**](https://github.com/volty13/greenline/releases/latest/download/cp_process_f12.bsp) · [Release notes](https://github.com/volty13/greenline/releases/latest) · [Build guide](Greenline/README.md)
+[**Download cp_process_f12.bsp**](https://github.com/volty13/greenline/releases/latest/download/cp_process_f12.bsp) · [View all 10 concepts](https://volty13.github.io/greenline/) · [Release notes](https://github.com/volty13/greenline/releases/latest) · [Build guide](Greenline/README.md)
 
 Greenline reworks both last points of Team Fortress 2’s **cp_process_f12** for local play and demo filming. Sunlight falls through the atrium onto white ramps, lime glass and bamboo beds beneath the grates. Mid, second and the connecting routes retain the original map art.
 
@@ -26,7 +26,7 @@ The map includes its custom materials, lighting and models. The launcher, LightH
 | **Bamboo beneath the grates** | **Side ramp and pipework** |
 | ![Bamboo beds](outputs/Greenline/views/under.png) | ![Side ramp](outputs/Greenline/views/right.png) |
 
-After cloning or extracting the source, open [Compare.html](outputs/Greenline/Compare.html) locally. Drag the divider to compare the entrance with the original map or the concept art. **Latest fixes** has six matched before-and-after views. The [concept gallery](outputs/Process%20F12.html) contains the original ten visual studies.
+After cloning or extracting the source, open [Compare.html](outputs/Greenline/Compare.html) locally. Drag the divider to compare the entrance with the original map or the concept art. **Latest fixes** has six matched before-and-after views. The [concept gallery](https://volty13.github.io/greenline/) also works offline via [Process F12.html](outputs/Process%20F12.html).
 
 ## Source
 
