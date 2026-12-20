@@ -43,3 +43,15 @@ The build uses a local copy of the original **Process F12 revision 106**. See th
 ## Credits
 
 Greenline is a visual modification of the original Process F12 map. Credit for the map and original assets remains with their creators. Team Fortress 2 is by Valve. See [profile credits](Greenline/config/tf/NOTICE/Greenline.md) for mastercomfig and LightHUD.
+
+## Nightbloom archive
+
+Before Greenline, we built **Nightbloom**, a nighttime reskin of Process F12. Giant glowing mushrooms grew around mid, and a lantern-lit tea shop overlooked last.
+
+[![Nightbloom mid with cyan and violet mushrooms beneath a purple planet](archive/nightbloom/mid.png)](archive/nightbloom/mid.png)
+
+| Last | The tea shop |
+| :---: | :---: |
+| [![Glowing vines above the final capture point and the tea shop balcony](archive/nightbloom/last.png)](archive/nightbloom/last.png) | [![Blue curtains, a red lantern and a hanging sign on the tea shop balcony](archive/nightbloom/tea-shop.png)](archive/nightbloom/tea-shop.png) |
+| **Scout’s view of last** | **Nightbloom in development** |
+| [![A BLU Scout approaching RED last with the TF2 HUD visible](archive/nightbloom/gameplay.png)](archive/nightbloom/gameplay.png) | [![Nine views showing the original map and successive Nightbloom experiments](archive/nightbloom/montage.jpg)](archive/nightbloom/montage.jpg) |
