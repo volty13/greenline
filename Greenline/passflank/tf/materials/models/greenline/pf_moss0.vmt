@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pf_moss0"
+	"$model" "1"
+	"$nocull" "1"
+}

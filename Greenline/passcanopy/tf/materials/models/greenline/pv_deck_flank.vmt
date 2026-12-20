@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pv_deck_flank"
+	"$model" "1"
+	"$nocull" "1"
+}

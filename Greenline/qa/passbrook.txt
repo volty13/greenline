@@ -1,0 +1,11 @@
+# Soldier at 16 by 9. Paired views of the lower IT garden from the approach and the aisle.
+bankred:r_shadows 0;setpos_exact 1492 1292 480.03;setang -2 48 0
+bankblu:setpos_exact -1492 -1292 480.03;setang -2 -132 0
+brookred:setpos_exact 1530 1368 480.03;setang -2 20 0
+brookblu:setpos_exact -1530 -1368 480.03;setang -2 -160 0
+# Look in from second. The first angle favors the garden, the other shows the opposite wall.
+yardred:setpos_exact 1474 1657 480.03;setang -3 -59 0
+yardblu:setpos_exact -1596 -1652 480.03;setang -3 76 0
+# Both walls beneath the bridge, then a close view from crouching eye height in noclip.
+brookarch:setpos_exact 1539 1194 480.03;setang -9 83 0
+brooklow:setpos_exact -1531 -1456 457.03;setang -11 175 0

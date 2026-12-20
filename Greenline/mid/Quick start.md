@@ -4,6 +4,8 @@ With Steam running and TF2 closed, open **Greenline.exe**. Pick a team, class an
 
 This local profile uses the installed TF2 engine, mastercomfig Ultra and LightHUD. It includes the middle courtyard and both last points. The skyline is shared across Process. The planted glass bays retain their solid backs, so the original walls still stop players and shots.
 
+The [corridor build](https://volty13.github.io/greenline/#view/glasshouse) covers IT, choke and sewer from mid to second, plus lobby, upper and flank from second to last on both sides. Look for the bamboo behind the glass on the IT ramp, the sunlit stair garden and the planted lobby. Both teams have a new briefing room in main spawn and two updated forward spawns. The skylights use fixed sky images. The outdoor yards at second and the exterior catwalks still have their original finishes.
+
 ## Local controls
 
 | Key | Action |
@@ -17,12 +19,50 @@ This local profile uses the installed TF2 engine, mastercomfig Ultra and LightHU
 
 The overview camera is calibrated for Soldier at 16∶9. Press F9 to return after a respawn. Use the comma key to change class.
 
+To walk up to the IT consoles in local practice, press F10, enter the following command and close the console. Press F9 to go back to mid.
+
+```text
+setpos_exact 1410 362 544.03; setang -3 -170 0
+```
+
+For the [view across both IT gardens](https://volty13.github.io/greenline/#view/glasshouse), press F6 to enter flight from walking mode. Open the console with F10 and enter the following command. Press F9 to return to mid.
+
+```text
+setpos_exact 1342 1056 696; setang -3 -48 0
+```
+
+To start in the [briefing room](https://volty13.github.io/greenline/#view/briefblu), press F9 to return to walking mode, then F10. Use the command for your team. The map between the exits shows the route through Process.
+
+**RED**
+
+```text
+setpos_exact 4700 1280 576.03; setang -6 180 0
+```
+
+**BLU**
+
+```text
+setpos_exact -4700 -1280 576.03; setang -6 0 0
+```
+
 ## Demo playback
 
 In **Demos**, choose a Process F12 recording. **Frag movie** hides the HUD and lets you choose whether to show the weapon. **Full HUD** uses LightHUD. **Scenery only** hides players, their shadows and the weapon. Recorded effects such as explosions may still be visible.
 
 The December 19 demo at 00-01-37 opens near mid at tick **12,233**. The October 4 demo at 21-21-39 opens at **12,797**. Choose **From start** for tick zero. To jump to the last points in those recordings, enter **54,230** or **24,150** without the comma.
 
+For the IT pass, jump to **95862** in the December recording. For a fight in the opposite lobby, use **19691** in the October recording.
+
 During playback, F6 opens the demo controls, F7 pauses or resumes, F8 toggles the HUD and F9 toggles the weapon.
+
+## Compare shots
+
+Open the [in-game showcase](https://volty13.github.io/greenline/) and choose a view. Select **Stock TF2** and drag the divider to compare the original map with Greenline. Select **Previous** where available to see the earlier build.
+
+To visit the same spot in local practice, select **Copy camera**. As Soldier, press F7, give the camera a moment to settle, then open F10 and paste the command. Press Enter and close the console. F9 returns you to walking mode at mid.
+
+- See the [pine court](https://volty13.github.io/greenline/#view/brookblu) under the IT bridge and the [stair garden](https://volty13.github.io/greenline/#view/stairgarden) in sewer.
+- Visit the [pool garden](https://volty13.github.io/greenline/#view/spawnwinred), [route map](https://volty13.github.io/greenline/#view/briefblu) and [spawn at second](https://volty13.github.io/greenline/#view/secondred).
+- Compare the [courtyard](https://volty13.github.io/greenline/#view/mid), [freight containers](https://volty13.github.io/greenline/#view/freight) and [Last atrium](https://volty13.github.io/greenline/#view/lastcheck).
 
 Keep Greenline.exe beside its own **tf** directory. All added map textures, models, sky and lighting are packed into **tf/maps/cp_process_f12.bsp**. Keep the original filename for demo playback. Close Greenline and start TF2 normally through Steam for online matches.

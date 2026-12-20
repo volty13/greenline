@@ -1,0 +1,35 @@
+# Soldier at 16 by 9. The first shot matches the reported MID wall patch.
+patch:r_shadows 0;setpos_exact 839.49 1304.82 624.03;setang -2.071 176.991 0
+patchblu:setpos_exact -839.49 -1304.82 624.03;setang -2.071 -3.009 0
+patchin:setpos_exact 798 1534 572;setang -15 -137 0
+patchout:setpos_exact 795 1102 577;setang -14 134 0
+# IT clerestory, ramp garden and the sunlight falling across the lower floor.
+glasshouse:setpos_exact 1342 1056 696;setang -3 -48 0
+itcanopy:setpos_exact 1344 745 634;setang -21 19 0
+plantwall:setpos_exact -1408 -987 654;setang -2 157 0
+itpanes:setpos_exact -1563 -1028 673;setang -11 91 0
+ramplight:setpos_exact 1444 1061 554;setang -7 -58 0
+# Upper crossing, framed from both ends.
+skydeck:setpos_exact -1492 -1473 729;setang -4 176 0
+bridgeglass:setpos_exact 1964 1499 704.03;setang -6 179 0
+# Sewer staircase and medkit landing, including both ceiling apertures.
+stairgarden:setpos_exact 54 1152 585;setang -11 48 0
+stairlit:setpos_exact -158 -1140 547;setang -9 -104 0
+medbay:setpos_exact 135 2166 656;setang -7 -119 0
+medroof:setpos_exact -241 -1706 654;setang -5 -20 0
+# Lobby sun shaft and floor from either end.
+lobbyteam:setpos_exact 2430 436 584;setang 2 96 0
+lobbybeam:setpos_exact -2396 -933 647;setang -7 87 0
+lobbywide:setpos_exact 2288 1082 611;setang 5 -72 0
+# The planted end of the long flank and its turn toward last.
+flankgarden:setpos_exact 3040 2405 619;setang -1 7 0
+flankbay:setpos_exact -3228 -2502 590;setang -2 163 0
+# Full skyline window, including the left mullion, from both sides of IT.
+skywindow:setpos_exact 1292 86 556;setang 1 23 0
+cityframe:setpos_exact -1341 -340 564;setang 2 143 0
+# Upper connector light well, with the floor and the exit to last.
+upperwell:setpos_exact 2456 2176 713;setang -10 15 0
+upperwash:setpos_exact -2788 -2185 716;setang -3 4 0
+# Check light on the stair treads from the foot and the upper landing.
+stepup:setpos_exact 244 1176 541;setang -5 83 0
+stepdown:setpos_exact -243 -1550 693;setang 36 96 0

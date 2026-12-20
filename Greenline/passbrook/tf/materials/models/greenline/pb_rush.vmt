@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pb_rush"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.13 1.16 1.07]"
+}

@@ -1,0 +1,17 @@
+# Offline test on BLUE as Soldier. Check both supply cabinets and home rollouts.
+supply:setpos_exact -4640 -1280 576.03;setang 0 90 0;gl_hud;hurtme 45
+precheck:echo GL_BEFORE_A;script printl(GetListenServerHost().GetHealth())
+closet:+forward
+restock:-forward;echo GL_AFTER_A;script printl(GetListenServerHost().GetHealth())
+firststart:setpos_exact -4432 -828 576.03;setang 0 0 0
+firstgate:+forward
+firstout:-forward
+briefing:setpos_exact -4700 -1280 576.03;setang -6 0 0
+secondcloset:setpos_exact -4640 -1280 576.03;setang 0 -90 0;hurtme 45
+precheckb:echo GL_BEFORE_B;script printl(GetListenServerHost().GetHealth())
+closetb:+forward
+restockb:-forward;echo GL_AFTER_B;script printl(GetListenServerHost().GetHealth())
+secondstart:setpos_exact -4432 -1732 576.03;setang 0 0 0
+secondgate:+forward
+secondout:-forward
+cleared:gl_home

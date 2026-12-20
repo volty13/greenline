@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/psd_route"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.46 1.48 1.43]"
+}

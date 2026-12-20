@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pw_diffuser"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.08 1.08 1.04]"
+}

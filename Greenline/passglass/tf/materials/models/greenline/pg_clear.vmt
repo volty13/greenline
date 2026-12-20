@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pg_clear"
+	"$model" "1"
+	"$nocull" "1"
+	"$translucent" "1"
+	"$envmap" "greenline/gl_atrium"
+	"$envmaptint" "[.083 .097 .072]"
+}

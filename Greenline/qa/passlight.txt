@@ -1,0 +1,26 @@
+# Compare the two elevations and the controls under the new ceiling lights.
+relay:r_shadows 0;setpos_exact 2674 1260 576.03;setang -10 1 0
+relayblu:setpos_exact -2674 -1260 576.03;setang -10 -179 0
+sidepanel:setpos_exact 1524 1015 480.03;setang 0 42 0
+basin:setpos_exact 1465 1160 480.03;setang 6 28 0
+walkred:setpos_exact 741 1210 624.03;setang 21 91 0
+walkblu:setpos_exact -741 -1210 624.03;setang 21 -89 0
+castred:setpos_exact 802 1522 704;setang 43 -114 0
+castblu:setpos_exact -802 -1522 704;setang 43 66 0
+chokeblu:setpos_exact -719 -1488 591;setang -8 89 0
+chokeguide:setpos_exact 828 1600 544.03;setang -19 -155 0
+upperturn:setpos_exact 2122 1492 704.03;setang 1 38 0
+itcross:setpos_exact 1478 1498 704.03;setang 0 -3 0
+itfloor:setpos_exact 1402 612 544.03;setang 4 77 0
+itwalk:setpos_exact -1342 -877 480.03;setang -5 144 0
+cables:setpos_exact 1514 688 544.03;setang -20 137 0
+split:setpos_exact 2245 943 576.03;setang 5 74 0
+glassred:setpos_exact 2400 985 576.03;setang 0 -102 0
+exittop:setpos_exact 2490 1374 704.03;setang 6 151 0
+deskblu:setpos_exact -1432 -316 559;setang -3 0 0
+console:setpos_exact 1432 316 559;setang -3 180 0
+interior:setpos_exact 2335 1128 576.03;setang -2 -102 0
+lowturn:setpos_exact 2143 1344 472.03;setang 8 95 0
+slip:setpos_exact 1470 1252 480.03;setang 0 80 0
+itslot:setpos_exact 1740 1044 669.2;setang -9 -119 0
+playshot:r_drawothermodels 1;r_drawviewmodel 1;cl_drawhud 1;r_shadows 1;setpos_exact 1279 412 544.03;setang 5 -153 0

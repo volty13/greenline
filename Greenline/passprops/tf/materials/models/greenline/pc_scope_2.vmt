@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pc_scope_2"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.46 1.48 1.43]"
+}

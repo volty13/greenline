@@ -1,0 +1,36 @@
+# Run in walk mode, from each marked start to the other side of the door.
+# The hidden test session closes itself after returning to mid.
+redstart:setpos_exact 88 2075 624.03;setang 0 90 0;gl_hud
+redgate:+forward
+redout:-forward
+blustart:setpos_exact -88 -2075 624.03;setang 0 -90 0
+blugate:+forward
+bluout:-forward
+sidestart:setpos_exact 212 1856 624.03;setang 0 0 0
+sidegate:+forward
+sideout:-forward
+revstart:setpos_exact -212 -1856 624.03;setang 0 180 0
+revgate:+forward
+revout:-forward
+flankstart:setpos_exact 2842 2432 576.03;setang 0 180 0
+flankgate:+forward
+flankout:-forward
+oppstart:setpos_exact -2842 -2432 576.03;setang 0 0 0
+oppgate:+forward
+oppout:-forward
+# Walk beside the new glass on both teams, eight units clear of the jamb.
+pinestart:setpos_exact 1624 1204 480.03;setang 0 90 0
+pinegate:+forward
+pinepass:echo GL_LOWER_RED
+pineout:-forward
+bluepinestart:setpos_exact -1624 -1204 480.03;setang 0 -90 0
+bluepinegate:+forward
+bluepinepass:echo GL_LOWER_BLU
+bluepineout:-forward
+desk:setpos_exact 1410 362 544.03;setang -3 -170 0
+# F7, three gallery commands, then F9.
+overview:gl_photo
+pinephoto:setpos_exact -1530 -1368 480.03;setang -2 -160 0
+glassphoto:setpos_exact 1342 1056 696;setang -3 -48 0
+wallphoto:setpos_exact 839.49 1304.82 624.03;setang -2.071 176.991 0
+cleared:gl_home

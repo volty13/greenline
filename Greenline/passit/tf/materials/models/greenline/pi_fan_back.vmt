@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pi_fan_back"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.19 1.25 .95]"
+}

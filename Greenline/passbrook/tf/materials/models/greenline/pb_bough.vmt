@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pb_bough"
+	"$model" "1"
+	"$nocull" "1"
+	"$alphatest" "1"
+	"$alphatestreference" "0.32"
+}

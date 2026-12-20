@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pv_cirrus"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.12 1.12 1.12]"
+}

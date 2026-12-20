@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pv_sky"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.28 1.28 1.28]"
+}

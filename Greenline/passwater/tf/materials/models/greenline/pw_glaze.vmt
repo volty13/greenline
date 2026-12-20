@@ -1,0 +1,10 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pw_glaze"
+	"$model" "1"
+	"$nocull" "1"
+	"$translucent" "1"
+	"$envmap" "greenline/gl_atrium"
+	"$envmaptint" "[.081 .101 .053]"
+	"$surfaceprop" "glass"
+}

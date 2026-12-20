@@ -1,6 +1,6 @@
 # Process F12 courtyard
 
-The [mid release](https://github.com/volty13/greenline/releases/tag/v1.1.0) combines the central courtyard and both last points on Process F12 revision 106. See the [launcher controls](../launcher/README.md) for practice and demo playback.
+The [mid release](https://github.com/volty13/greenline/releases/tag/v1.1.0) combines the central courtyard and both last points on Process F12 revision 106. The [corridor build](../passages/README.md) starts from that courtyard pass. See the [launcher controls](../launcher/README.md) for practice and demo playback.
 
 ## Keep the visual reference consistent
 

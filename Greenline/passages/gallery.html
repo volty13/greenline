@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenline · Process F12</title>
+<style>
+:root{color-scheme:dark;--bg:#101413;--line:#313736;--text:#f2f5ee;--sub:#adb6b0;--lime:#c0ee39;--pad:clamp(16px,3vw,54px);font:15px/1.35 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100svh}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0}
+button:hover,a:hover{color:white}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#wrap{width:min(1920px,100%);margin:auto;padding:0 var(--pad) 24px}
+header,.brand,.controls,.switch,.details,.arrows,.tag,#tools,nav{display:flex;align-items:center}
+header{height:74px;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.7px;gap:11px}
+.brand svg{height:28px;width:32px;stroke:none;fill:var(--lime)}
+.tag{color:var(--sub);font-size:13px;font-weight:500;gap:12px;letter-spacing:.15px}
+.tag span{width:3px;height:3px;background:#819087;border-radius:100%}
+.controls,.details{justify-content:space-between;gap:14px}
+.controls{margin:20px 0 16px}
+h1{font-size:clamp(22px,2.1vw,32px);font-weight:550;letter-spacing:-.8px;line-height:1.2;margin:0}
+#tools{gap:10px}
+.switch{background:#1b201f;border:1px solid var(--line);padding:3px;border-radius:9px;gap:2px}
+.switch button{font-size:13px;font-weight:500;color:var(--sub);padding:7px 14px;line-height:1.2;border-radius:6px;min-height:32px}
+.switch button:hover,button.icon:hover,a.icon:hover{background:#303735;color:#fff}
+.switch button[aria-pressed=true]{background:#e6ede8;color:#161b19}
+.icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;color:#dfe3dd}
+#stage{--split:32%;position:relative;width:100%;isolation:isolate;overflow:hidden;background:#171c1b;border:1px solid #39423d;border-radius:10px;display:grid;place-items:center;min-height:160px}
+#box{width:100%;aspect-ratio:16/9;position:relative;isolation:isolate}
+#box>img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;user-select:none;object-fit:contain}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#stage[data-mode="now"] #old{display:none}
+#stage[data-mode="stock"] #old{clip-path:none}
+#stage:not([data-mode="mix"]) .wipe{display:none}
+#range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none;z-index:5}
+#range::-webkit-slider-thumb{appearance:none;width:2px;height:100%}
+#rail{position:absolute;left:var(--split);top:0;width:2px;bottom:0;background:white;transform:translateX(-1px);box-shadow:0 0 8px #0005;pointer-events:none}
+#handle{position:absolute;display:grid;place-items:center;width:40px;height:40px;top:50%;left:50%;border:2px solid white;transform:translate(-50%,-50%);border-radius:50%;background:#101715de;color:white;box-shadow:0 2px 6px #0003}
+#handle svg{width:23px;height:23px}
+#range:focus-visible~#rail #handle{outline:3px solid var(--lime);outline-offset:2px}
+.flag{position:absolute;bottom:16px;border:1px solid #ffffff25;background:#0d1311d9;padding:5px 10px;font-size:12px;font-weight:550;border-radius:5px;color:white;letter-spacing:.2px}
+.before{left:16px}.after{right:16px}
+.after:before{content:"";display:inline-block;background:var(--lime);width:6px;height:6px;margin:0 7px 2px 0;border-radius:50%}
+.details{margin:13px 0 16px;min-height:36px;font-size:13px;color:var(--sub)}
+.arrows{gap:8px}
+.arrows .icon{width:34px;height:34px}
+#count{min-width:52px;font-weight:600;letter-spacing:.4px;font-variant-numeric:tabular-nums;text-align:center;color:#e3eae4}
+.links,#open,#camera{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;font-size:13px}
+.links{gap:20px}
+.links svg{width:16px;height:16px}
+#pose{color:var(--text);background:#171c1b;border:1px solid #39423d;border-radius:14px;padding:22px;width:min(535px,92vw);box-shadow:0 12px 70px #0007}
+#pose::backdrop{background:#050a09b8}
+#pose h2{font-size:21px;font-weight:600;letter-spacing:-.4px;margin:0}
+#pose p{color:var(--sub);margin:14px 0 17px;line-height:1.55}
+#pose kbd{font:600 13px "Segoe UI",sans-serif;color:var(--text)}
+.dialogHead,.command{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#dismiss{width:30px;height:30px;flex-shrink:0}
+#command{min-width:0;width:100%;font:13px/1.5 Consolas,monospace;padding:10px 12px;resize:none;border-radius:7px;background:#0d1210;color:#e3eae4;border:1px solid var(--line);overflow-wrap:anywhere}
+#copy{background:var(--lime);padding:10px 14px;border-radius:7px;color:#19230f;font-weight:600;font-size:14px;min-width:82px}
+#copy:hover{background:#d4fc61}
+#feedback{font-size:13px;color:var(--lime);display:block;margin-top:12px}
+#feedback:empty{display:none}
+.hint{display:flex;align-items:center;gap:10px}
+#reference button{min-height:26px;padding:5px 11px;font-size:12px}
+#reference{padding:2px}
+#reference button[aria-pressed=true]{color:var(--lime);background:#333e2e}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.5vw,36px);border-top:1px solid var(--line);margin:0 0 15px}
+nav button{line-height:1.3;padding:15px 0 12px;color:var(--sub);font-size:14px;font-weight:550;position:relative}
+nav button[aria-pressed=true]{color:var(--lime)}
+nav button[aria-pressed=true]:after{content:"";height:2px;background:var(--lime);position:absolute;bottom:0;left:0;right:0}
+#choices{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px}
+#choices button{text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:7px;font-size:13px;font-weight:500;color:#bbc4bf;line-height:1.22}
+#choices img{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;border-radius:6px;outline:1px solid #ffffff18;outline-offset:-1px;opacity:.76}
+#choices button:hover img{opacity:1}
+#choices button[aria-pressed=true] img{outline:2px solid var(--lime);outline-offset:1px;opacity:1}
+#choices button[aria-pressed=true]{color:var(--text)}
+#stage:fullscreen{background:#090b0a;border:0;border-radius:0}
+#stage:fullscreen #box{width:min(100vw,177.7777778vh);max-height:100vh}
+#close{display:none;position:absolute;right:15px;top:15px;background:#0d1311d9;z-index:8}
+#stage:fullscreen #close{display:grid}
+@media(min-width:1020px) and (min-height:640px){
+ #wrap{width:clamp(980px,calc((100svh - 413px) * 1.77778 + 2 * var(--pad)),1920px);max-width:100%}
+}
+@media(min-width:1250px){
+ #wrap{width:clamp(1220px,calc((100svh - 232px) * 1.77778 + 278px + 2 * var(--pad)),2220px);max-width:100%}
+ header{height:64px}
+ main{display:grid;grid-template-columns:1fr 250px;column-gap:28px;align-items:start}
+ .controls{grid-column:1/-1}
+ #viewer{grid-column:1;grid-row:2}
+ #browse{grid-column:2;grid-row:2}
+ nav{border-top:none;gap:6px 16px;margin-bottom:19px}
+ nav button{padding:0 0 7px;font-size:13px}
+ #choices{display:flex;flex-direction:column;gap:10px}
+ #choices button{flex-direction:row;align-items:center;gap:14px;width:100%;min-height:51px}
+ #choices img{width:clamp(86px,10.6vh,120px)}
+}
+@media(max-width:960px){#choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:684px){
+ header{height:62px}.brand{font-size:19px;gap:7px}.brand svg{width:26px}
+ .tag{font-size:12px;gap:7px}.tag .kind{display:none}
+ .controls{flex-direction:column;align-items:flex-start;gap:13px;margin:17px 0 12px}
+ #tools,.switch{width:100%}#tools .icon{flex-shrink:0}
+ .switch button{flex:1;padding:6px 5px}
+ .flag{bottom:8px;font-size:11px;padding:3px 6px}.before{left:8px}.after{right:8px}
+ .details{margin:10px 0 13px}.hint{display:none}#choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+ #choices button{font-size:12px}nav{gap:0 17px}nav button{font-size:13px;padding:11px 0 8px}
+ #handle{width:34px;height:34px}
+}
+@media(max-width:410px){#choices{grid-template-columns:repeat(2,minmax(0,1fr))}.tag span,.tag .kind{display:none}.switch button{font-size:12px}}
+@media(max-width:760px){
+ .tag span{display:none}
+ .details{flex-wrap:wrap;gap:10px}
+ #source{display:flex;order:3;flex:0 0 100%;justify-content:space-between}
+ #reference{width:auto}
+ #reference button{flex:none;padding:6px 9px}
+ .links{gap:14px}
+ #open span{display:none}
+ .command{flex-wrap:wrap}
+ #copy{width:100%}
+ #command{min-height:84px}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <div class="brand"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 22 13 4h7L8 22zm10 0L23 4h7L18 22zm10 0 5-7.5h5L26 22z"/></svg>Greenline</div>
+  <div class="tag">Process F12<span></span><b class="kind" style="font-weight:500">Corridors</b></div>
+</header>
+<main>
+<div class="controls">
+  <h1 id="title" aria-live="polite">IT gardens</h1>
+  <div id="tools">
+    <div class="switch" aria-label="View" role="group">
+      <button data-view="stock">Before</button><button data-view="mix">Compare</button><button data-view="now">Greenline</button>
+    </div>
+    <button id="enlarge" class="icon" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  </div>
+</div>
+<div id="viewer">
+  <div id="stage" data-mode="mix">
+    <div id="box">
+      <img id="fresh" alt=""><img id="old" alt="">
+      <input type="range" min="0" max="100" step="1" value="32" id="range" class="wipe" aria-label="Drag to compare">
+      <div class="wipe flag before">Previous</div><div class="wipe flag after">Greenline</div>
+      <div id="rail" class="wipe"><div id="handle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></div></div>
+    </div>
+    <button id="close" class="icon" title="Exit full screen" aria-label="Exit full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="details">
+    <div class="arrows">
+      <button id="prev" class="icon" aria-label="Previous image" title="Previous (Left)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <span id="count"></span>
+      <button id="next" class="icon" aria-label="Next image" title="Next (Right)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="hint" id="source">
+      <span id="refLabel">Compare with</span>
+      <div class="switch" id="reference" aria-labelledby="refLabel" role="group">
+        <button data-source="before" aria-pressed="true">Previous</button>
+        <button data-source="stock" aria-pressed="false">Stock TF2</button>
+      </div>
+    </div>
+    <div class="links">
+      <button id="camera" aria-haspopup="dialog" title="Use this camera in local practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>TF2 camera</button>
+      <a id="open" target="_blank" rel="noopener" aria-label="Open full image" title="Open full image"><span>Open full image</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </div>
+</div>
+<section id="browse" aria-label="Choose a view">
+  <nav aria-label="Map area" id="areas"></nav>
+  <div id="choices"></div>
+</section>
+</main>
+</div>
+<dialog id="pose" aria-labelledby="cameraTitle">
+  <div class="dialogHead">
+    <h2 id="cameraTitle"></h2>
+    <button class="icon" id="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <p>In Greenline local practice, play as Soldier and press <kbd>F7</kbd> for the clean camera. Open the console with <kbd>F10</kbd>, paste the command and press Enter. Close the console to see the shot. Press <kbd>F9</kbd> to walk again at mid.</p>
+  <div class="command">
+    <textarea id="command" aria-label="Camera command" readonly rows="2" spellcheck="false"></textarea>
+    <button id="copy">Copy</button>
+  </div>
+  <output id="feedback" aria-live="polite"></output>
+</dialog>
+<script>
+"use strict";
+const shots=/*__SHOTS__*/[];
+const cameras=/*__CAMERAS__*/{};
+const $=id=>document.getElementById(id);
+const groups=[...new Set(shots.map(row=>row[0]))];
+const stage=$('stage'),range=$('range');
+let current=0,area='',mode='mix',source='before',customSplit=false;
+const imagePath=(index,old=false)=>'passages/'+shots[index][1]+(old?'_'+source:'')+'.png';
+const pad=n=>String(n).padStart(2,'0');
+function addButton(container,label,handler) {
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=handler;
+  $(container).appendChild(button);
+  return button;
+}
+function divide() {
+  if(!customSplit){
+    // On the opening view, put the handle just before the first garden.
+    // Retain room for the reference label on smaller screens.
+    const minSplit=Math.ceil(11400/Math.max(1,$('box').clientWidth));
+    range.value=Math.min(45,Math.max(minSplit,shots[current][1]==='glasshouse'?15:38));
+  }
+  const v=Number(range.value);
+  stage.style.setProperty('--split',v+'%');
+  document.querySelector('.before').hidden=v*$('box').clientWidth/100<112;
+  document.querySelector('.after').hidden=(100-v)*$('box').clientWidth/100<124;
+  range.setAttribute('aria-valuetext',v+'% '+document.querySelector('.before').textContent);
+}
+function view(m) {
+  mode=m;
+  stage.dataset.mode=m;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(m===b.dataset.view)));
+  $('open').href=imagePath(current,m==='stock');
+  divide();
+}
+function select(index,write=true) {
+  if($('pose').open)$('pose').close();
+  current=(index+shots.length)%shots.length;
+  const [group,key,label]=shots[current];
+  $('title').textContent=label;
+  document.title=label+' · Greenline';
+  $('count').textContent=pad(current+1)+' / '+pad(shots.length);
+  $('fresh').src=imagePath(current);
+  $('fresh').alt='Greenline · '+label;
+  $('old').src=imagePath(current,true);
+  $('old').alt=(source==='stock'?'Stock Process':'Previous Greenline')+' · '+label;
+  if(area!==group){
+    area=group;
+    Array.from($('areas').children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
+    $('choices').replaceChildren();
+    shots.forEach(([g,id,name],i)=>{
+      if(g!==group)return;
+      const b=addButton('choices',name,()=>select(i));
+      b.dataset.index=i;
+      const img=new Image();
+      img.src=imagePath(i);
+      img.alt='';
+      b.prepend(img);
+    });
+  }
+  Array.from($('choices').children).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===current)));
+  view(mode);
+  if(write&&location.hash!=='#'+key) {
+    try{history.replaceState(null,'','#'+key)}catch{location.hash=key}
+  }
+}
+function deepLink(){
+  const target=shots.findIndex(s=>s[1]===location.hash.slice(1));
+  select(Math.max(0,target),false);
+}
+function full(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>$('open').click());
+  else $('open').click();
+}
+groups.forEach(g=>addButton('areas',g,()=>select(shots.findIndex(row=>row[0]===g))));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+document.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{
+  source=b.dataset.source;
+  document.querySelectorAll('[data-source]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+  document.querySelector('.before').textContent=b.textContent;
+  if(mode==='now')mode='mix';
+  select(current,false);
+});
+range.oninput=()=>{customSplit=true;divide()};
+$('prev').onclick=()=>select(current-1);
+$('next').onclick=()=>select(current+1);
+$('enlarge').onclick=$('close').onclick=full;
+$('camera').onclick=()=>{
+  const [,key,name]=shots[current];
+  $('cameraTitle').textContent=name;
+  $('feedback').textContent='';
+  $('command').value=cameras[key];
+  $('pose').showModal();
+};
+$('dismiss').onclick=()=>$('pose').close();
+$('command').onclick=e=>e.target.select();
+$('copy').onclick=async()=>{
+  const field=$('command'),value=field.value;
+  try{
+    await navigator.clipboard.writeText(value);
+    if(field.value===value)$('feedback').textContent='Camera command copied.';
+  }catch{
+    if(field.value!==value)return;
+    field.focus();
+    field.select();
+    $('feedback').textContent='Press Ctrl+C to copy the selected command.';
+  }
+};
+addEventListener('keydown',e=>{
+  if($('pose').open||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key.toLowerCase()==='f')full();
+  if(e.target===range)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    select(current+(e.key==='ArrowRight'?1:-1));
+  }
+});
+addEventListener('resize',divide);
+addEventListener('hashchange',deepLink);
+deepLink();
+</script>
+</body>
+</html>

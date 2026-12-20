@@ -1,0 +1,31 @@
+# Soldier. Walk from below each planted window to the top of its ramp or stairs.
+redstart:setpos_exact 1746 735 544.03;setang -14 90 0;gl_hud
+redramp:+forward
+redbridge:echo GL_IT_ASCENT
+redout:-forward
+blustart:setpos_exact -1746 -735 544.03;setang -14 -90 0
+bluramp:+forward
+blubridge:echo GL_IT_ASCENT_B
+bluout:-forward
+stairbase:setpos_exact 270 1175 512.03;setang -12 90 0
+stairmid:+forward
+stairtop:echo GL_STAIR_ASCENT
+stairout:-forward
+revbase:setpos_exact -270 -1175 512.03;setang -12 -90 0
+revmid:+forward
+revtop:echo GL_STAIR_ASCENT_B
+revout:-forward
+# Walk alongside the long planters, then take the lobby staircase to upper.
+lobbybase:setpos_exact 2376 558 576.03;setang -3 90 0
+lobbygarden:+forward
+lobbyfoot:echo GL_LOBBY_FOOT
+lobbyrise:setang -13 90 0
+lobbytop:echo GL_LOBBY_ASCENT
+lobbyout:-forward
+oppbase:setpos_exact -2376 -558 576.03;setang -3 -90 0
+oppgarden:+forward
+oppfoot:echo GL_LOBBY_FOOT_B
+opprise:setang -13 -90 0
+opptop:echo GL_LOBBY_ASCENT_B
+oppout:-forward
+cleared:gl_home

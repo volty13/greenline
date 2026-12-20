@@ -1,0 +1,44 @@
+# Process F12 connectors. Soldier at 16 by 9, with 68 units from feet to eye.
+# Choke toward second and back under the opposite truss.
+choke:r_shadows 0;setpos_exact 740 1436 624.03;setang 0 84 0
+chokeblu:setpos_exact -719 -1488 591;setang -8 89 0
+# Sewer entry, landing between shutters, and reverse down the stair hall.
+sewer:setpos_exact 112 1158 512.03;setang -7 72 0
+sluice:setpos_exact -250 -1646 624.03;setang 0 -45 0
+pump:setpos_exact 174 2084 624.03;setang 3 -122 0
+# Tower dogleg to IT, split levels, clerestory, underpass and high crossing.
+itentry:setpos_exact 1457 101 544.03;setang 1 -166 0
+itturn:setpos_exact -1180 -76 544.03;setang -1 -114 0
+itfloor:setpos_exact 1402 612 544.03;setang 4 77 0
+itslot:setpos_exact 1740 1044 669.2;setang -9 -119 0
+itlower:setpos_exact -1528 -1112 480.03;setang -3 -89 0
+itcross:setpos_exact 1478 1498 704.03;setang 0 -3 0
+itupper:setpos_exact -1983 -1498 704.03;setang -2 12 0
+# Second to lobby. Both stairs, matched windows, and the turn onto upper.
+underpass:setpos_exact -2145 -1530 472.03;setang -12 97 0
+split:setpos_exact 2245 943 576.03;setang 5 74 0
+glassred:setpos_exact 2400 985 576.03;setang 0 -102 0
+glassblu:setpos_exact -2400 -985 576.03;setang 0 78 0
+upperturn:setpos_exact 2122 1492 704.03;setang 1 38 0
+# Upper rollout, lobby to last, and the long flank from shutter to exit.
+rollout:setpos_exact 2580 2210 704.03;setang 0 -90 0
+uppersill:setpos_exact -2465 -2147 704.03;setang -2 -169 0
+lobby:setpos_exact -2761 -1286 576.03;setang 3 19 0
+flank:setpos_exact -2928 -2468 576.03;setang 0 -7 0
+flankend:setpos_exact 3060 2556 576.03;setang 1 -36 0
+# Paired consoles and planted rooms at eye level.
+console:setpos_exact 1432 316 559;setang -3 180 0
+consoleside:setpos_exact -1327 -180 556;setang -5 -35 0
+readouts:setpos_exact 1266 260 544.03;setang -10 161 0
+office:setpos_exact 2229 476 581;setang -1 180 0
+courtyard:setpos_exact 2431 515 602;setang -8 -88 0
+itguide:setpos_exact 1536 1516 704.03;setang 0 -90 0
+cross:setpos_exact 2608 2233 704.03;setang 2 -12 0
+latch:setpos_exact -24 1932 624.03;setang 2 72 0
+flankdoor:setpos_exact 3410 2388 576.03;setang 1 173 0
+chokeguide:setpos_exact 828 1600 544.03;setang -19 -155 0
+lowguide:setpos_exact 2306 972 576.03;setang -21 -28 0
+# Confirm the adjacent mid and last passes, including plain freight roofs.
+freight:setpos_exact -593 -81 588;setang 4 47 0
+mid:setpos_exact -970.57 376.59 792.32;setang 6.31 -17.179 0
+lastcheck:setpos_exact 2920 847.3 573;setang .864 36.016 0

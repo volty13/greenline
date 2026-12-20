@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pg_yard_rear"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.34 1.31 1.25]"
+}

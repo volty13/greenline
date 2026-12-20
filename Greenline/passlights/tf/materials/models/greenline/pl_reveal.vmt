@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pl_reveal"
+	"$model" "1"
+	"$nocull" "1"
+}

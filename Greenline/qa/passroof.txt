@@ -1,0 +1,13 @@
+# Verify the pitched lightwell, its two old steel girders and the shutter.
+longview:r_shadows 0;setpos_exact 3410 2388 576.03;setang 1 173 0
+bay:setpos_exact 3234 2458 576.03;setang -12 180 0
+slot:setpos_exact 2924 2468 576.03;setang -85 180 0
+west:setpos_exact 2752 2402 576.03;setang -30 20 0
+back:setpos_exact 2808 2504 576.03;setang 8 -11 0
+oppview:setpos_exact -3410 -2388 576.03;setang 1 -7 0
+oppbay:setpos_exact -3234 -2458 576.03;setang -12 0 0
+oppslot:setpos_exact -2924 -2468 576.03;setang -85 0 0
+oppwest:setpos_exact -2752 -2402 576.03;setang -30 -160 0
+oppback:setpos_exact -2808 -2504 576.03;setang 8 169 0
+joint:setpos_exact 2877 2370 684;setang 32 111 0
+illuminate:setpos_exact -2833 -2549 675;setang 22 9 0
