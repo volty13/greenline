@@ -78,7 +78,16 @@ impl Art {
 fn hero(p: &Canvas, image: &Image, h: i32) {
     let area = r(0, 0, WIDTH, h);
     p.clear(PINE);
-    p.background(image, area, 0.46);
+    let vertical = if cfg!(feature = "mid") {
+        if h < 240 {
+            0.21
+        } else {
+            0.24
+        }
+    } else {
+        0.46
+    };
+    p.background(image, area, vertical);
     p.shade(
         area,
         &[
@@ -136,7 +145,11 @@ fn hero(p: &Canvas, image: &Image, h: i32) {
     p.line(&[(149, h - 43), (154, h - 56)], 0x99d3e6cf, 1.3);
     p.label(
         r(166, h - 64, 185, 30),
-        "Last point",
+        if cfg!(feature = "mid") {
+            "Mid + Last"
+        } else {
+            "Last point"
+        },
         17,
         Regular,
         0xffecf3ec,
@@ -363,6 +376,8 @@ fn demo(p: &Canvas, ui: &Ui) {
     if ui.preset().is_some() {
         let label = if ui.preset() == ui.tick_value() {
             "From start"
+        } else if cfg!(feature = "mid") {
+            "Jump to mid"
         } else {
             "Jump to last"
         };
@@ -438,6 +453,8 @@ fn footer(p: &Canvas, ui: &Ui) {
     p.fill(r(LEFT, 497, RIGHT - LEFT, 1), LINE);
     let keys = if ui.demo {
         ["Controls", "Pause", "HUD", "Weapon"]
+    } else if cfg!(feature = "mid") {
+        ["Fly", "Photo mode", "Go to last", "Mid"]
     } else {
         ["Fly", "Photo mode", "Other last", "Reset"]
     };

@@ -1,10 +1,13 @@
 [package]
 name = "greenline"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 publish = false
 build = "build.rs"
 description = "Local Greenline practice and demo launcher for Process F12"
+
+[features]
+mid = []
 
 [[bin]]
 name = "Greenline"
@@ -34,4 +37,3 @@ opt-level = "s"
 lto = true
 strip = "symbols"
 codegen-units = 1
-

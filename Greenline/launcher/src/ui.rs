@@ -160,7 +160,7 @@ impl Ui {
         self.demos.get(self.recording)
     }
     pub fn preset(&self) -> Option<u32> {
-        self.current()?.last_tick()
+        self.current()?.scene_tick()
     }
     pub fn set_demo(&mut self, index: usize) {
         self.recording = index;
@@ -655,7 +655,10 @@ mod tests {
         ui.add_demo(preset.clone());
         ui.scanned(vec![preset]);
         assert_eq!(ui.demos.len(), 1);
-        assert_eq!(ui.tick_value(), Some(24150));
+        assert_eq!(
+            ui.tick_value(),
+            Some(if cfg!(feature = "mid") { 12797 } else { 24150 })
+        );
         click(&mut ui, Last);
         assert_eq!(ui.tick_value(), Some(0));
         ui.state = Session::Opening;

@@ -37,8 +37,25 @@ def test(args):
     assert re.fullmatch('[a-z0-9_]+',args.name)
     folder=HERE/'qa'/args.name
     folder.mkdir(exist_ok=True,parents=True)
-    dst=install(HERE/'build/tf',3 if args.blue else 2,args.player)
-    orig=ORIG if args.baseline else HERE/('packsize' if args.packed else 'build')/'cp_process_f12.bsp'
+    dst=install(HERE/'build/tf',3 if args.blue else 2,args.player,mid=args.mid_profile)
+    if args.passages:
+        assert not args.previous_mid and not args.baseline and args.mid_profile
+        orig=HERE/'build/passages'
+        if args.iteration:
+            assert re.fullmatch('[a-z0-9_]+',args.iteration)
+            orig=orig/args.iteration
+            assert orig.resolve().is_relative_to(HERE/'build/passages')
+        if args.packed:orig=orig/'packed'
+        orig=orig/'cp_process_f12.bsp'
+    elif args.previous_mid:
+        # Read only the archived BSP. All QA commands stay in build/tf.
+        assert args.mid_profile and not args.launcher
+        assert re.fullmatch('[a-z0-9_-]+',args.previous_mid)
+        prior=HERE/'build/mid/prior'
+        orig=prior/args.previous_mid/'tf/maps/cp_process_f12.bsp'
+        assert orig.resolve().is_relative_to(prior)
+    else:
+        orig=ORIG if args.baseline else HERE/('packsize' if args.packed else 'build')/'cp_process_f12.bsp'
     if not orig.exists():raise RuntimeError('Build missing')
     shutil.copyfile(orig,dst/'maps/cp_process_f12.bsp')
     log=dst/'console.log'
@@ -50,7 +67,9 @@ def test(args):
     def frame(t,label):
         act(t-.06,'getpos')
         act(t,'startmovie shot'+args.name+'x'+label+'_ tga')
-        act(t+.10,'endmovie')
+        # Give TF2 time to render the first complete frame when switching
+        # from a scenery camera to the player's HUD and weapon.
+        act(t+(.21 if label in ('supply','redstart') else .10),'endmovie')
     act(.02,'fps_max 98')
     act(.12,'engine_no_focus_sleep 0')
     act(.28,'path')
@@ -64,6 +83,13 @@ def test(args):
     frame(4.62,'mirror')
     end=5.1
     if args.route:
+        # A click during a capture can fire a rocket into an otherwise
+        # registered photo, even with camera mouse motion disabled. Keep
+        # inputs local to the scripted walk in this throwaway profile.
+        act(end-.37,'-attack')
+        act(end-.33,'-attack2')
+        act(end-.29,'unbind MOUSE1')
+        act(end-.25,'unbind MOUSE2')
         act(end,'noclip 1')
         end+=.22
         for line in (HERE/'qa'/(args.route+'.txt')).read_text().splitlines():
@@ -73,6 +99,7 @@ def test(args):
             for i,c in enumerate(cmd.split(';')):
                 act(end+i*.045,c.strip())
             end+=.82+i*.045
+            if 'gl_hud' in cmd:end+=.65
             frame(end,label)
             end+=.32
     if args.exercise:
@@ -131,9 +158,13 @@ def test(args):
 if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('name')
-    for flag in ('baseline','blue','exercise','packed','launcher'): a.add_argument('--'+flag,action='store_true')
+    source=a.add_mutually_exclusive_group()
+    for flag in ('baseline','packed'):source.add_argument('--'+flag,action='store_true')
+    source.add_argument('--previous-mid',metavar='BACKUP',help='Compare with a saved private build')
+    for flag in ('blue','exercise','launcher','mid-profile','passages'):a.add_argument('--'+flag,action='store_true')
     a.add_argument('--player',default='soldier')
     a.add_argument('--width',type=int,default=1440)
     a.add_argument('--route')
+    a.add_argument('--iteration',help='Use a staged folder below build/passages with --passages')
     test(a.parse_args())
 

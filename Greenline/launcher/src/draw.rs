@@ -90,6 +90,9 @@ pub struct Image {
 }
 impl Image {
     pub fn cover() -> Result<Self, String> {
+        #[cfg(feature = "mid")]
+        let bytes = include_bytes!("../assets/mid.png");
+        #[cfg(not(feature = "mid"))]
         let bytes = include_bytes!("../assets/cover.png");
         unsafe {
             let stream = SHCreateMemStream(bytes.as_ptr(), bytes.len() as u32);

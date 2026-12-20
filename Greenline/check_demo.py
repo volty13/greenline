@@ -7,19 +7,26 @@ from source_map import DEMO
 def test_demo(args):
     preflight()
     assert re.fullmatch('[a-z0-9_]+',args.name)
-    dst=install(HERE/'build/tf')
+    assert not (args.baseline and args.passages)
+    dst=install(HERE/'build/tf',mid=args.passages)
     folder=HERE/'qa'/args.name
     folder.mkdir(exist_ok=True,parents=True)
     (dst/'demos').mkdir(exist_ok=True)
     log=dst/'console.log'
     if log.exists():log.replace(folder/'previous.log')
-    assert DEMO.exists()
-    shutil.copyfile(ORIG if args.baseline else HERE/('packsize' if args.packed else 'build')/'cp_process_f12.bsp',dst/'maps/cp_process_f12.bsp')
+    recording=DEMO.with_name('rec_2026-10-04_21-21-39.dem') if args.october else DEMO
+    assert recording.exists()
+    source=HERE/('packsize' if args.packed else 'build')
+    if args.passages:
+        source=HERE/'build/passages'
+        if args.packed:source=source/'packed'
+    shutil.copyfile(ORIG if args.baseline else source/'cp_process_f12.bsp',dst/'maps/cp_process_f12.bsp')
     cfg=dst/'cfg'
     (cfg/'gl_mode.cfg').write_text('exec gl_view\n')
     (cfg/'gl_view.cfg').write_text('con_enable 1\nsv_cheats 1\ncl_drawhud 0\nr_drawothermodels 0\nr_drawviewmodel 0\nbind "F6" "demoui"\nbind "F7" "demo_togglepause"\nbind "F8" "toggle cl_drawhud 0 1"\nbind "F9" "toggle r_drawviewmodel 0 1"\nbind "F10" "toggleconsole"\n')
-    (cfg/'gl_demo.cfg').write_text('exec gl_view\nplaydemo demos/'+DEMO.stem+'\n')
-    cue=dst/'demos'/(DEMO.stem+'.vdm')
+    with (cfg/'gl_view.cfg').open('a') as f:f.write('r_shadows 0\n')
+    (cfg/'gl_demo.cfg').write_text('exec gl_view\nplaydemo demos/'+recording.stem+'\n')
+    cue=dst/'demos'/(recording.stem+'.vdm')
     tick=args.tick
     entries=[]
     def add(t,cmd,key='commands',factory='PlayCommands'):
@@ -28,10 +35,13 @@ def test_demo(args):
     add(15,'exec gl_view; demo_timescale 6')
     add(65,tick-470,'skiptotick','SkipAhead')
     add(tick-165,'demo_timescale 1; exec gl_view; hideconsole; gameui_hide; echo GREENLINE_DEMO_READY')
+    if args.passages:
+        add(tick-86,'r_drawbeams')
+        add(tick-77,'r_drawsprites')
     add(tick-48,'engine_no_focus_sleep 0; host_framerate 0.015; bind f6; bind f8; sv_cheats; r_drawothermodels; mat_hdr_level')
     add(tick-2,'echo GL_QA_TARGET; getpos; startmovie rawbase_ tga')
     add(tick+2,'endmovie')
-    add(tick+16,'r_drawothermodels 1')
+    add(tick+16,'r_drawothermodels 1; r_shadows 1')
     add(tick+49,'getpos; startmovie rawplayers_ tga')
     add(tick+53,'endmovie')
     add(tick+71,'r_drawviewmodel 1; cl_drawhud 1')
@@ -41,6 +51,7 @@ def test_demo(args):
     cue.write_text('demoactions\n{\n'+''.join(entries)+'}\n',encoding='ascii')
     w=args.width
     command=[str(TF/'tf_win64.exe'),'-game',str(dst),'-insecure','-noip','-nosound','-nojoy','-novid','-noborder','-windowed','-w',str(w),'-h',str(int(w*9/16)),'-x','0','-y','0','-nowriteconfig','-condebug','-nocrashdialog','+engine_no_focus_sleep','0','+sv_lan','1','+exec','gl_demo']
+    command[1:1]=['-nomouse']
     si=subprocess.STARTUPINFO()
     si.dwFlags|=subprocess.STARTF_USESHOWWINDOW
     si.wShowWindow=subprocess.SW_HIDE
@@ -67,4 +78,6 @@ if __name__=='__main__':
     a.add_argument('--tick',type=int,default=54230)
     a.add_argument('--baseline',action='store_true')
     a.add_argument('--packed',action='store_true')
+    a.add_argument('--passages',action='store_true')
+    a.add_argument('--october',action='store_true')
     test_demo(a.parse_args())

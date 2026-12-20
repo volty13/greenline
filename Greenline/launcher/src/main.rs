@@ -39,7 +39,7 @@ fn main() {
             session::launch(&session::Plan::direct(desktop()), None)
         }
         (None, None) => window::run(),
-        _ => Err("Open Greenline.exe or use --play to enter RED last directly.".into()),
+        _ => Err("Open Greenline.exe or use --play to start a local game.".into()),
     };
     if let Err(e) = result {
         message(null_mut(), &e)

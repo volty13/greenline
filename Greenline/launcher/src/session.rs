@@ -57,8 +57,10 @@ impl Demo {
     pub fn duration(&self) -> String {
         format!("{}:{:02}", self.seconds / 60, self.seconds % 60)
     }
-    pub fn last_tick(&self) -> Option<u32> {
+    pub fn scene_tick(&self) -> Option<u32> {
         match self.path.file_stem()?.to_str()? {
+            "rec_2026-12-19_00-01-37" if cfg!(feature = "mid") => Some(12233),
+            "rec_2026-10-04_21-21-39" if cfg!(feature = "mid") => Some(12797),
             "rec_2026-12-19_00-01-37" => Some(54230),
             "rec_2026-10-04_21-21-39" => Some(24150),
             _ => None,
@@ -445,14 +447,15 @@ fn safe_demo_name(path: &Path) -> Option<&str> {
 fn view_cfg(view: usize, weapon: bool) -> String {
     format!(
         concat!(
-            "con_enable 1\nsv_cheats 1\ncl_drawhud {}\nr_drawothermodels {}\nr_drawviewmodel {}\n",
+            "con_enable 1\nsv_cheats 1\ncl_drawhud {}\nr_drawothermodels {}\nr_drawviewmodel {}\nr_shadows {}\n",
             "bind \"F5\" \"jpeg\"\nbind \"F6\" \"demoui\"\nbind \"F7\" \"demo_togglepause\"\n",
             "bind \"F8\" \"toggle cl_drawhud 0 1\"\nbind \"F9\" \"toggle r_drawviewmodel 0 1\"\n",
             "bind \"F10\" \"toggleconsole\"\n"
         ),
         (view == 1) as u8,
         (view != 2) as u8,
-        (view != 2 && weapon) as u8
+        (view != 2 && weapon) as u8,
+        (view != 2) as u8
     )
 }
 fn vdm(tick: u32, pause: bool, ticks: u32) -> String {
@@ -619,6 +622,34 @@ mod tests {
         h
     }
     #[test]
+    fn demo_landmarks_and_scenery_controls() {
+        let mut d = Demo {
+            path: "rec_2026-10-04_21-21-39.dem".into(),
+            ticks: 55000,
+            seconds: 825,
+        };
+        assert_eq!(
+            d.scene_tick(),
+            Some(if cfg!(feature = "mid") { 12797 } else { 24150 })
+        );
+        d.ticks = 12000;
+        assert_eq!(d.scene_tick(), None);
+        d.path = "unrelated.dem".into();
+        assert_eq!(d.scene_tick(), None);
+        let clean = view_cfg(2, true);
+        for item in [
+            "cl_drawhud 0",
+            "r_drawothermodels 0",
+            "r_drawviewmodel 0",
+            "r_shadows 0",
+        ] {
+            assert!(clean.lines().any(|v| v == item));
+        }
+        for mode in [0, 1] {
+            assert!(view_cfg(mode, true).contains("r_shadows 1"));
+        }
+    }
+    #[test]
     fn every_action_falls_inside_the_recording() {
         for ticks in [1, 2, 14, 15, 16, 24, 25, 26, 79, 80, 81, 800, 801, 5999999] {
             for tick in [0, ticks / 2, ticks - 1] {
@@ -694,15 +725,16 @@ mod tests {
         };
         assert!(profile.configure(&mode(56000)).is_err());
         profile
-            .configure(&mode(picked.last_tick().unwrap()))
+            .configure(&mode(picked.scene_tick().unwrap()))
             .unwrap();
         assert_eq!(
             fs::read_to_string(dir.join("cfg/gl_demo.cfg")).unwrap(),
             "exec gl_view\nplaydemo demos/rec_2026-12-19_00-01-37\n"
         );
         let actions = fs::read_to_string(dir.join("demos/rec_2026-12-19_00-01-37.vdm")).unwrap();
-        assert!(actions.contains("skiptotick \"53760\""));
-        assert!(actions.contains("starttick \"54230\""));
+        let expected = if cfg!(feature = "mid") { 12233 } else { 54230 };
+        assert!(actions.contains(&format!("skiptotick \"{}\"", expected - 470)));
+        assert!(actions.contains(&format!("starttick \"{expected}\"")));
         assert!(actions.contains("demo_pause"));
         assert!(!demo.with_extension("vdm").exists());
         assert_eq!(fs::read(demo).unwrap(), header(56000));

@@ -629,7 +629,14 @@ mod tests {
             assert_ne!(GetClientRect(hwnd, &mut bounds), 0);
             assert_eq!((bounds.right, bounds.bottom), (WIDTH, HEIGHT));
             let key = |k: u16| SendMessageW(hwnd, WM_KEYDOWN, k as usize, 0);
+            // SendMessageW supplies a virtual key but inherits the thread's
+            // real modifier state. A held Shift legitimately tabs backwards.
+            let reverse = GetKeyState(VK_SHIFT as i32) < 0;
             key(VK_TAB);
+            if reverse {
+                assert_eq!(app(|a| a.ui.focus), Some(Some(Id::Close)));
+                app(|a| a.ui.key(VK_TAB, false, false));
+            }
             assert_eq!(app(|a| a.ui.focus), Some(Some(Id::Local)));
             key(VK_RIGHT);
             assert_eq!(app(|a| a.ui.demo), Some(true));
