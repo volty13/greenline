@@ -1,0 +1,8 @@
+"sky"
+{
+	"$basetexture" "skybox/gl_cirrusbk"
+	"$hdrbasetexture" "skybox/gl_cirrusbk"
+	"$color" "[1.53 1.53 1.53]"
+	"$nofog" "1"
+	"$ignorez" "1"
+}

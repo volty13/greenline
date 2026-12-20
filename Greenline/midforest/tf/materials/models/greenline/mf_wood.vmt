@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mf_wood"
+	"$model" "1"
+	"$nocull" "1"
+}

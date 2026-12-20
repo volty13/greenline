@@ -1,0 +1,28 @@
+# Soldier, 68-unit eye. Match RED and BLU in world space with a half turn.
+# Ascend to the second-point threshold, look back down and inspect the crest.
+upred:r_shadows 0;setpos_exact 738 820 544.03;setang 8 90 0
+upblu:setpos_exact -738 -820 544.03;setang 8 -90 0
+downred:setpos_exact 737 1301 624.03;setang 32 -90 0
+downblu:setpos_exact -737 -1301 624.03;setang 32 90 0
+lipred:setpos_exact 889 913 544.03;setang 15 119 0
+lipblu:setpos_exact -889 -913 544.03;setang 15 -61 0
+crestred:setpos_exact 697 1156 599.03;setang 17 81 0
+crestblu:setpos_exact -697 -1156 599.03;setang 17 -99 0
+# Long pavement and the steps onto the capture approach.
+runred:setpos_exact 824 988 544.03;setang 12 -94 0
+runblu:setpos_exact -824 -988 544.03;setang 12 86 0
+joinred:setpos_exact 779 382 544.03;setang 9 -125 0
+joinblu:setpos_exact -779 -382 544.03;setang 9 55 0
+# Truss shadow across the paving and return wall below the bridge.
+castred:setpos_exact 658 774 705;setang 37 41 0
+castblu:setpos_exact -658 -774 705;setang 37 -139 0
+# Long shutter eaves. Frame both ends, then the right corner at a grazing angle.
+eavered:setpos_exact 591 -469 809;setang 21 3 0
+eaveblu:setpos_exact -591 469 809;setang 21 -177 0
+edgered:setpos_exact 698 -839 764;setang 15 42 0
+edgeblu:setpos_exact -698 839 764;setang 15 -138 0
+# Short shutter eaves above the side doors.
+doorred:setpos_exact 17 689 768;setang 18 98 0
+doorblu:setpos_exact -17 -689 768;setang 18 -82 0
+tipred:setpos_exact -32 808 731;setang 15 52 0
+tipblu:setpos_exact 32 -808 731;setang 15 -128 0

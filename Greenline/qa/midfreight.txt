@@ -1,0 +1,17 @@
+# Soldier, 68-unit eye. Match these labels across the before and after runs.
+# Inside corner and sunlit outer corner of the stack.
+freight:r_shadows 0;setpos_exact -593 -81 588;setang 4 47 0
+outboard:setpos_exact -764 537 661;setang 21 -40 0
+# Paired ground-level approaches and a broadside from the capture zone.
+haulred:setpos_exact 681 57 576.03;setang 1 -140 0
+haulblu:setpos_exact -681 -57 576.03;setang 1 40 0
+flutes:setpos_exact 313 80 480.03;setang -11 -92 0
+# Opposite outer car and the latches seen from the reference approach.
+lowcar:setpos_exact 797 -649 643;setang 13 129 0
+endcap:setpos_exact -657 166 593;setang -4 7 0
+# Walk the upper deck, then look across both stacks from above the point.
+roofmark:setpos_exact -475 196 745.03;setang 26 -3 0
+stacks:setpos_exact -225 -396 942;setang 38 64 0
+# Front elevation of both domes from the same axis before the lighting change.
+center:setpos_exact 342 0 863;setang -16 0 0
+centerblue:setpos_exact -342 0 863;setang -16 180 0

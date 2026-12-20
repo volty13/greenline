@@ -73,22 +73,28 @@ def gallery_porcelain(src,pre):
 def mirror(p):
     stem,(x,y,z),(pitch,yaw,roll),lo,hi=p
     return [stem,[-x,-y,z],[pitch,(yaw+180)%360,roll],[-hi[0],-hi[1],lo[2]],[-lo[0],-lo[1],hi[2]]]
-def prop_edits(v):
-    repl={int(k):a for k,a in json.loads((BASE/'survey/replacements.json').read_text()).items()}
-    for i in json.loads((BASE/'understory/hide.json').read_text()): repl[int(i)]='hide'
+def prop_edits(v,packs=PACKS,replacements=None,*,manifest=None):
+    if replacements is None:
+        repl={int(k):a for k,a in json.loads((BASE/'survey/replacements.json').read_text()).items()}
+        for i in json.loads((BASE/'understory/hide.json').read_text()): repl[int(i)]='hide'
+    else:
+        repl=dict(replacements)
     extra=[]
-    for pack in PACKS:
+    for pack in packs:
         path=BASE/pack/'props.json'
         if path.exists():
-            for it in json.loads(path.read_text()):
+            for it in (manifest(pack,'props') if manifest else json.loads(path.read_text())):
                 extra.extend([it,mirror(it)])
+        path=BASE/pack/'unique.json'
+        if path.exists():
+            extra.extend(json.loads(path.read_text()))
     vnum,names,sub,count,data=v.parse_props()
     assert vnum==10 and PROP.size==72 and len(data)==PROP.size*count
     origcount=count;sub=sub.tolist();records=bytearray(data)
     def ix(stem):
         n='models/greenline/'+stem+'.mdl'
         if n not in names:names.append(n)
-        assert any((BASE/pack/'tf'/n).is_file() for pack in PACKS),n
+        assert n in v.zip.NameToInfo or any((BASE/pack/'tf'/n).is_file() for pack in packs),n
         return names.index(n)
     for i,stem in repl.items():
         off=72*i

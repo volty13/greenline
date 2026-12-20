@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mp_pearl"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.43 1.48 1.54]"
+}

@@ -1,0 +1,9 @@
+mid:r_shadows 0;setpos_exact -970.57 376.59 792.32;setang 6.31 -17.179 0
+midmirror:setpos_exact 970.57 -376.59 792.32;setang 6.31 162.821 0
+south:setpos_exact -94 -935 641;setang 2.5 77 0
+north:setpos_exact 113 901 598;setang -3 -101 0
+capture:setpos_exact 395 41 502;setang -9.5 -175 0
+bluhut:setpos_exact 312 484 464;setang -7 -154 0
+glazing:setpos_exact 871 797 910;setang -7 -29 0
+bamboo:setpos_exact 314 -739 825;setang -6 -123 0
+playmid:r_shadows 1;cl_drawhud 1;r_drawviewmodel 1;r_drawothermodels 1;setpos_exact -710 88 576.03;setang 1 -10 0

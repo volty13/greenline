@@ -120,7 +120,7 @@ def world_box(local, transform):
 TEX = re.compile(r'(?im)^\s*"?\$(basetexture2?|envmap|envmapmask|normalmap|bumpmap2?|detail|selfillummask|phongexponenttexture)"?\s+"?([^"\s]+)')
 
 
-def check_assets(base, new, models, retired, folders, stats, warn):
+def check_assets(base, new, models, retired, folders, stats, warn, *, sky_files=(), lamp_files=()):
     """Resolve the actual packed names first. Optional loose paths support development builds."""
     original = {pathkey(e.filename): e for e in base.zip.infolist()}
     packed = {pathkey(e.filename): e for e in new.zip.infolist()}
@@ -164,7 +164,7 @@ def check_assets(base, new, models, retired, folders, stats, warn):
             warn(f'{k} still present for a replaced prop')
     extra = set(packed).difference(original)
     for k in extra:
-        require(k.startswith(('materials/greenline/', 'materials/models/greenline/', 'models/greenline/'))
+        require((k in sky_files or k in lamp_files or k.startswith(('materials/greenline/', 'materials/models/greenline/', 'models/greenline/')))
                 and Path(k).suffix in ('.vmt', '.vtf', '.mdl', '.vtx', '.vvd', '.phy'), f'Unexpected asset in pak {k}')
     custom = extra.union(loose)
     textures = {}
@@ -179,7 +179,7 @@ def check_assets(base, new, models, retired, folders, stats, warn):
         require(decl.count('{') == decl.count('}') > 0, f'{k} malformed material')
         for key, raw in TEX.findall(decl):
             value = pathkey(raw)
-            if value in ('env_cubemap', '_rt_fullframefb') or 'greenline/' not in value:
+            if value in ('env_cubemap', '_rt_fullframefb') or ('greenline/' not in value and k not in sky_files):
                 continue
             tex = f'materials/{value}.vtf'
             require(tex in textures, f'{k} references missing {tex}')

@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mg_fescue"
+	"$model" "1"
+	"$nocull" "1"
+}

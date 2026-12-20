@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mp_limestone"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.46 1.46 1.48]"
+}

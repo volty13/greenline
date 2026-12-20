@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mp_cable"
+	"$model" "1"
+	"$nocull" "1"
+	"$translucent" "1"
+	"$color2" "[1.35 1.38 1.4]"
+}

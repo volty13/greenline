@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mf_crown"
+	"$model" "1"
+	"$nocull" "1"
+	"$alphatest" "1"
+	"$alphatestreference" "0.32"
+	"$color2" "[1.15 1.15 1.09]"
+}

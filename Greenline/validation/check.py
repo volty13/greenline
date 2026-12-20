@@ -62,7 +62,7 @@ def chunks(v):
         pos = offset + span
 
 
-def check_corner_normals(base,new,stats):
+def check_corner_normals(base,new,stats,*,painted=None):
     """Validate remapping independently from the assembler, using the old planes."""
     data=new.lumps[30]
     original=base.lumps[30]
@@ -79,7 +79,8 @@ def check_corner_normals(base,new,stats):
     faces=np.repeat(np.arange(len(base.faces)),base.faces['n'].astype(int))
     require(len(index)==len(old)==len(faces),'Unexpected corner index count')
     require(index.max()<len(vectors),'Invalid corner index')
-    painted=np.char.startswith(new.mats,'greenline/gl_') & (new.mats!='greenline/gl_void')
+    if painted is None:
+        painted=np.char.startswith(new.mats,'greenline/gl_') & (new.mats!='greenline/gl_void')
     require(np.all(new.faces['disp'][painted]==-1),'Displaced surface in flat finish')
     relocated=index!=old
     require(not np.any(relocated&~painted[faces]),'Stock or invisible face normals changed')
@@ -142,7 +143,7 @@ def entities(base, new, stats, warn):
     stats.append(f'{len(a)} entities retain slots, target names, origin, model and outputs. Visual edits: {dict(edited)}')
 
 
-def material_table(base, v, stats):
+def material_table(base, v, stats, *, extra_overlays=()):
     for i in (2, 6, 43, 44):
         require(v.lumps[i].startswith(base.lumps[i]), f'Shared material data in lump {i} was modified')
     offsets = np.frombuffer(v.lumps[44], '<i')
@@ -162,7 +163,7 @@ def material_table(base, v, stats):
         require(oid == u32(base.lumps[45], p), f'Overlay {oid} renumbered')
         require(0 <= tx < len(v.tinfo) and n <= 64, f'Bad overlay texinfo or face count at {oid}')
         if v.lumps[45][p:p+352] != base.lumps[45][p:p+352]:
-            require(in_last(struct.unpack_from('<3f', base.lumps[45], p+328)),
+            require(oid in extra_overlays or in_last(struct.unpack_from('<3f', base.lumps[45], p+328)),
                     f'Overlay {oid} changed outside last')
         ids = struct.unpack_from(f'<{n}i', v.lumps[45], p+8)
         require(all(0 <= i < len(v.faces) for i in ids), f'Overlay {oid} has invalid face index')
@@ -174,7 +175,7 @@ def material_table(base, v, stats):
                      'identical local UV and texture dimensions')
 
 
-def lighting(base, v, stats, warn):
+def lighting(base, v, stats, warn, *, ambient_area=in_last):
     for fl, light, mode in [(7, 8, 'LDR'), (58, 53, 'HDR')]:
         f = np.frombuffer(v.lumps[fl], v.faces.dtype)
         original = np.frombuffer(base.lumps[fl], v.faces.dtype)
@@ -224,7 +225,7 @@ def lighting(base, v, stats, warn):
             # Leaf-relative unorm8 xyz values are the last three bytes before padding.
             leaves = v.leaves[np.repeat(np.arange(len(ar)), ar[:, 0])[ids]]
             pos = leaves['mins'] + (leaves['maxs'].astype(float)-leaves['mins']) * new[ids,24:27] / 255.
-            outside = int((~in_last(pos)).sum())
+            outside = int((~ambient_area(pos)).sum())
             if outside:
                 warn(f'{outside} of {len(ids)} modified ambient probes in lump {light} are outside last')
     for i in (15, 54):
@@ -239,7 +240,7 @@ def lighting(base, v, stats, warn):
             warn(f'World light data beyond RGB intensity differs in lump {i}')
 
 
-def props(base, v, stats, warn):
+def props(base, v, stats, warn, *, allowed=in_last):
     ver, old_names, src, count, raw = base.parse_props()
     version, names, ids, n, data = v.parse_props()
     require(version == ver == 10 and n >= count and len(data) == n * PROP.size, 'Invalid sprp v10 length')
@@ -259,13 +260,13 @@ def props(base, v, stats, warn):
             if raw[pos:pos+PROP.size] == data[pos:pos+PROP.size]:
                 continue
             require(not solid, f'Collision prop {i} was modified')
-            require(in_last(q[:3]), f'Prop {i} changed outside last')
+            require(allowed(q[:3]), f'Prop {i} changed outside selected area')
             replaced.append(i)
             if index != q[6] or length == 0 or p[20] & 64:
                 retired.add(i)
         else:
             require(not solid and length, f'Prop {i} has collision or no leaves')
-        require(in_last(p[:3]), f'Prop {i} placed outside last')
+        require(allowed(p[:3]), f'Prop {i} placed outside selected area')
         if index >= len(old_names):
             name = pathkey(names[index])
             require(name.startswith('models/greenline/') and name.endswith('.mdl'), f'Unexpected model {name}')

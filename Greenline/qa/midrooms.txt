@@ -1,0 +1,21 @@
+# Matched camera and high, low and side views of the glazing
+mid:r_shadows 0;setpos_exact -970.57 376.59 792.32;setang 6.31 -17.179 0
+midmirror:setpos_exact 970.57 -376.59 792.32;setang 6.31 162.821 0
+atrium:setpos_exact 536 293 863;setang -6 -37 0
+atriumblue:setpos_exact -476 34 862;setang -6 -175 0
+center:setpos_exact 342 0 863;setang -16 0 0
+centerblue:setpos_exact -342 0 863;setang -16 180 0
+sidea:setpos_exact 775 475 986;setang -7 -76 0
+sideb:setpos_exact 780 -464 986;setang -4 76 0
+fromlow:setpos_exact 408 50 576;setang -36 -5 0
+above:setpos_exact 479 218 1248;setang 29 -24 0
+glazing:setpos_exact 871 797 910;setang -7 -29 0
+glazingfar:setpos_exact 852 -829 923;setang -5 35 0
+wing:setpos_exact 700 588 962;setang 3 2 0
+balcony:setpos_exact -810 -821 818;setang -4 102 0
+bamboo:setpos_exact 314 -739 825;setang -6 -123 0
+terrace:setpos_exact -65 610 856;setang -2 89 0
+redhut:setpos_exact -309 -498 465;setang -8 31 0
+bluhut:setpos_exact 312 484 464;setang -7 -154 0
+inner:setpos_exact 210 642 630;setang -28 86 0
+upblu:setpos_exact -738 -820 544.03;setang 8 -90 0

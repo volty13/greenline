@@ -338,3 +338,42 @@ pub unsafe extern "C" fn gl_occlude(
     });
     0
 }
+
+// Average visibility of an area light at infinity. A fixed sequence keeps the
+// penumbra smooth across adjacent brushes even when their sample grids differ.
+#[no_mangle]
+pub unsafe extern "C" fn gl_sun(
+    verts: *const Triangle, ntri: usize, xyz: *const V, normals: *const V,
+    n: usize, out: *mut f32, directions: *const V, count: usize, workers: usize,
+) -> i32 {
+    if n == 0 { return 0; }
+    if verts.is_null() || xyz.is_null() || normals.is_null() || out.is_null()
+        || directions.is_null() || !(1..=512).contains(&count) { return 1; }
+    let scene = Scene::new(std::slice::from_raw_parts(verts, ntri));
+    let points = std::slice::from_raw_parts(xyz, n);
+    let normals = std::slice::from_raw_parts(normals, n);
+    let out = std::slice::from_raw_parts_mut(out, n);
+    let rays:Vec<Ray> = std::slice::from_raw_parts(directions,count).iter()
+        .map(|&d| Ray { d, inv: d.map(|c| if c.abs()<1e-10 {1e10f32.copysign(c)} else { 1. / c }) })
+        .collect();
+    let chunk = n.div_ceil(workers.clamp(1,32)).max(4096);
+    thread::scope(|scope| {
+        let scene = &scene;
+        let rays = rays.as_slice();
+        for ((points, normals), out) in points.chunks(chunk).zip(normals.chunks(chunk))
+            .zip(out.chunks_mut(chunk)) {
+            scope.spawn(move || {
+                for ((&p, &normal), value) in points.iter().zip(normals).zip(out) {
+                    if dot(normal,rays[0].d) < -0.07 { *value=0.; continue; }
+                    let eye=add(p,mul(normal,0.42));
+                    let mut visible=0;
+                    for &ray in rays {
+                        if scene.nearest(eye,ray,3400.) >= 3400. { visible+=1; }
+                    }
+                    *value=visible as f32 / rays.len() as f32;
+                }
+            });
+        }
+    });
+    0
+}

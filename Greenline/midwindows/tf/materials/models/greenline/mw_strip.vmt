@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/mw_strip"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.12 1.09 1.0]"
+}

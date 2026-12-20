@@ -1,0 +1,20 @@
+# Fine shadows and material boundaries, starting with the matched TF2 view.
+mid:setpos_exact -970.57 376.59 792.32;setang 6.31 -17.179 0
+strip:setpos_exact 648 647 769;setang 0 -29 0
+rightarc:setpos_exact -803 458 725;setang -16 -102 0
+deck:setpos_exact -725 2 702;setang 43 47 0
+arch:setpos_exact -534 420 815;setang 25 -124 0
+midmirror:setpos_exact 970.57 -376.59 792.32;setang 6.31 162.821 0
+shadow:setpos_exact -241 -83 603;setang 36 21 0
+point:setpos_exact 8 -109 740;setang 27 91 0
+pad:setpos_exact 244 52 505;setang 15 -169 0
+tower:setpos_exact 570 -155 540;setang -3 13 0
+threshold:setpos_exact 901 -44 547;setang 2 4 0
+left:setpos_exact -810 -821 818;setang -4 102 0
+grass:setpos_exact 228 747 486;setang 5 140 0
+bridge:setpos_exact -671 -36 577;setang -8 3 0
+atrium:setpos_exact 536 293 863;setang -6 -37 0
+sun:setpos_exact -690 191 607;setang 13 38 0
+rim:setpos_exact 212 325 506;setang 29 -156 0
+sunlit:setpos_exact 188 -641 676;setang -6 -42 0
+observatory:setpos_exact -232 263 656;setang -11 5 0
