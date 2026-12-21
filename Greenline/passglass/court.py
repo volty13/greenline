@@ -1,113 +1,117 @@
-"""Open-air light court behind the corridor pane, local dimensions in Hammer units.
+"""Dry garden in the existing light court behind the lobby glazing.
 
-The brush yard beyond y=256 is sealed from both playable portions of the map.
-Its sky ceiling is retained. The rear parapet is tall enough to hide the original
-solid fence and cliff from every point of the aperture, even at grazing angles.
+Local +x runs to the viewer's right, +y away from the aperture and +z up
+from the sill. The 224 by 112 opening, the parapets, the sky and the
+clearance over the hidden displacements remain those of the original court.
 """
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+from scipy import ndimage
 from textiles import uv, gauss, sm, sat, mix, write_model_texture, fbm
+import maple
+import rockery
 
 X0,X1=-18.,369.
 NEAR,STEP,FAR=12.,244.,580.
-LOW,TERRACE,HIGH,SKY=-28.,84.,392.,583.8
+LOW,TERRACE,HIGH,SKY=-10.,204.,392.,583.8
 W=X1-X0
-# Soil center, footprint, height from floor to bed, plant scale and facing.
-BEDS=(
-    (38.,174.,80.,48.,29.,1.96,-1),
-    (178.,86.,71.,40.,21.,1.61,1),
-)
-GROUPS=(
-    (((18.,28.,-4.1,73.,.92,5),(24.,33.,2.7,85.,1.14,6),
-      (31.5,26.,2.8,51.,.74,4)),
-     ((0,3,-4.,-4.,3.,5),(0,4,9.,-3.,3.,6),(0,5,-4.,1.,5.,5),
-      (1,3,7.,-4.,2.,5),(1,4,13.,1.,4.,5),(1,5,-6.,-3.,-4.,4),
-      (1,6,6.,2.,3.,5),(2,3,6.,1.,-2.,5),(2,4,5.,-4.,4.,4))),
-    (((18.6,32.,-5.,63.,1.,4),(28.,27.,6.1,40.,.82,3)),
-     ((0,2,4.,-2.,4.,4),(0,3,-6.,3.,2.,6),(0,4,11.,1.,3.,6),
-      (1,2,9.,1.,1.,6),(1,3,7.,-2.,-1.,5))),
-)
+SUN_X,SUN_Y=.412,.453
+BEAMS=(36.,126.,216.,306.)
 
-def geometry(m,panel,solid,planting):
-    # Reuse the same leaf and culm treatments as the display inside the hall.
-    # Only the curved shoots and stems are reused. The two planting beds are
-    # staggered 88 units to maintain strong parallax across the window.
-    cast=[]
-    for i,(cx,cy,w,d,rise,s,sign) in enumerate(BEDS):
-        def transform(v):
-            # A different profile for each grouping.
-            return (np.asarray(v)-[24.,30.,16.])*[sign*s,s,s]+[cx,cy,LOW+rise]
-        class Stand:
-            def grid(self,mat,p,uvs):
-                # Bright rim on the stems higher up in this sunlit space.
-                pos=transform(p)
-                uv=np.array(uvs,copy=True)
-                if mat=='gd_blade':
-                    row=int(np.floor(uv[0,0,1]*8.))
-                    if row<=4 and np.mean(pos[...,2])>54.:
-                        uv[...,1]+=.125
-                m.grid(mat,pos,uv)
-        plants=[]
-        planting(Stand(),plants,6918+i,*GROUPS[i])
-        cast.extend([transform(p) for p in plants])
-        bed(m,cx,cy,w,d,rise,i,solid,panel)
-    # Room planes join exactly along the step lip, including the two
-    # L-shaped side walls split at the threshold of the high terrace.
-    for face in ('screed','landing','cap','rear','left','right'):
-        finish(m,face,cast,panel)
-    # Chamfered top edges pick up a rim of skylight. No ornamental rails,
-    # glowing strips or added window dividers cross the original sightline.
-    solid(m,(X0,STEP-2.,TERRACE-3.),(X1,STEP+2.,TERRACE+.43),225,.54)
+
+def sun(x,y,z):
+    """Visibility of the sky opening and its four physical cross members."""
+    t=TERRACE-z
+    sx=x-SUN_X*t
+    sy=y-SUN_Y*t
+    penumbra=1.+np.maximum(0.,t)*.021
+    amount=sm(-penumbra,penumbra,sy-NEAR-9.)*sm(-penumbra,penumbra,sx-X0)
+    amount*=sm(-penumbra,penumbra,STEP-10.-sy)
+    for center in BEAMS:
+        amount*=sm(-penumbra,penumbra,abs(sx-center)-5.25)
+    return amount
+
+
+class Shadow:
+    """Project the real geometry and leaf cutouts into one sun-space mask.
+
+    Keep separate masks for the stone and ground receivers to avoid casting
+    the silhouette of a boulder back onto its own exposed face.
+    """
+    scale=4.
+    def __init__(self):
+        self.depth=Image.new('L',(1700,1664))
+        self.ink=ImageDraw.Draw(self.depth)
+        self.alpha=np.zeros((1664,1700),np.uint8)
+        f=(np.arange(66)+.5)/66.
+        q,r=np.meshgrid(f*2.,f*2.)
+        row=r.astype(int)
+        col=q.astype(int)
+        self.ij=(row,col)
+        self.frac=(q-col,r-row)
+
+    def xy(self,x,y,z):
+        # Rays travel along (+SUN_X, +SUN_Y, -1), so points on the
+        # same ray must give identical coordinates at the zero plane.
+        return ((x+SUN_X*z+36.)*self.scale,(y+SUN_Y*z+32.)*self.scale)
+
+    def opaque(self,grid):
+        x,y,z=np.moveaxis(np.asarray(grid),-1,0)
+        q=np.stack(self.xy(x,y,z),axis=-1).tolist()
+        for a,b in zip(q,q[1:]):
+            for x0,x1,y0,y1 in zip(a,a[1:],b,b[1:]):
+                self.ink.polygon([tuple(x0),tuple(x1),tuple(y1),tuple(y0)],fill=255)
+
+    def foliage(self,p,tex,mask):
+        # Bilinear leaf samples at the same folded-card locations used in
+        # the model. A rectangle per spray would leave a solid block on the wall.
+        i,j=self.ij
+        u,v=self.frac
+        x,y=self.xy(*np.moveaxis(p,-1,0))
+        def interp(g):
+            return ((1.-v)*((1.-u)*g[i,j]+u*g[i,j+1])+
+                    v*((1.-u)*g[i+1,j]+u*g[i+1,j+1]))
+        sx=interp(x).astype(int)
+        sy=interp(y).astype(int)
+        a=(interp(tex[:,:,0])*mask.shape[1]).astype(int)
+        b=(interp(tex[:,:,1])*mask.shape[0]).astype(int)
+        ok=(mask[b,a]>81)&(sy>=0)&(sx>=0)&(sx<self.alpha.shape[1])&(sy<self.alpha.shape[0])
+        self.alpha[sy[ok],sx[ok]]=219
+
+    def bake(self):
+        blocks=np.maximum(self.alpha,np.asarray(self.depth)).astype('f')/255.
+        self.near=ndimage.gaussian_filter(blocks,1.9)
+        self.wide=ndimage.gaussian_filter(blocks,8.2)
+
+    def light(self,x,y,z):
+        a,b=self.xy(x,y,z)
+        def read(mask):
+            return ndimage.map_coordinates(mask,[b,a],order=1,mode='constant')
+        soft=read(self.wide)
+        return sun(x,y,z)*(1.-.81*read(self.near)-.19*soft),soft
+
+
+def geometry(m,panel,solid):
+    shadow=Shadow()
+    maple.plant(m,shadow)
+    shadow.bake()
+    contact=rockery.stones(m,shadow)
+    shadow.bake()
+    rockery.understory(m,shadow)
+    shadow.bake()
+    rockery.bed(m,shadow,(X0,X1,NEAR,STEP),contact)
+    for face in ('landing','cap','rear','left','right'):
+        finish(m,face,shadow,panel)
+    solid(m,(X0,STEP-10.,TERRACE-6.),(X1,STEP+.35,TERRACE+.43),219,.54)
+    solid(m,(X0,NEAR,TERRACE-6.),(X1,NEAR+9.,TERRACE+.43),203,.54)
+    for x in BEAMS:
+        solid(m,(x-5.,NEAR+8.,TERRACE-5.),(x+5.,STEP-9.,TERRACE+5.),216,.51)
     solid(m,(X0,FAR-3.,HIGH-5.),(X1,FAR+3.,HIGH+.25),240,.57)
 
-
-def bed(m,x,y,w,d,rise,index,solid,panel):
-    lower=LOW
-    top=lower+rise
-    a=x-w/2.
-    b=y-d/2.
-    # A recessed toe, legible bevels and a white exposed aggregate planter.
-    solid(m,(a+2,b+2,lower-.12),(a+w-2,b+d-2,lower+3.1),138,.5)
-    solid(m,(a,b,lower+3.),(a+w,b+d,top-.84),223,.51)
-    solid(m,(a-.46,b-.46,top-.94),(a+w+.46,b+d+.46,top-.18),240,.52)
-    u,v=uv(256,128)
-    mask=sm(.01,.08,np.minimum(u,1.-u))*sm(.002,.124,np.minimum(v,1.-v))
-    speck=fbm(u,v,n=14,m=7,layers=4,p=.65,seed=654+index)
-    ground=mix((54.,83.,18.),(144.,171.,42.),sat(.56+.36*speck))
-    dist=gauss((u-.505)/.24)*gauss((v-.52)/.29)
-    ground*=(.73+.27*mask-.46*dist)[...,None]
-    label='pg_seed'+str(index)
-    write_model_texture(label,ground,clamp=True,plus={'$color2':'[1.14 1.18 1.02]'})
-    panel(m,label,[[(xx,yy,top-.11) for xx in (a+.84,a+w-.84)]
-                   for yy in (b+.84,b+d-.84)])
-
-
-def silhouettes(polys,face,w,h):
-    # Rectangular skylight above the chamber. Near leaves give crisper contact
-    # shadows on the storey below, then dissolve into the architectural wash.
-    image=Image.new('L',(2*w,2*h))
-    draw=ImageDraw.Draw(image)
-    for polygon in polys:
-        x,y,z=polygon.T
-        if face=='screed':
-            t=z-LOW
-            px=(x+.42*t-X0)/W
-            py=1.-(y+.74*t-NEAR)/(STEP-NEAR)
-        else:
-            t=(STEP-y)/.74
-            px=(x+.42*t-X0)/W
-            py=(TERRACE-z+t)/(TERRACE-LOW)
-        draw.polygon(list(zip(px*2*w,py*2*h)),fill=255)
-    def soft(radius):
-        img=image.filter(ImageFilter.GaussianBlur(radius*2))
-        return np.asarray(img.resize((w,h),Image.Resampling.BOX),float)/255.
-    return .25*soft(2.4)+.16*soft(7.7)
-
-
-def finish(m,face,cast,panel):
-    isfloor=face in ('screed','landing')
+def finish(m,face,shadow,panel):
+    """Fold the same limestone and coping detail around all three walls."""
     side=face in ('left','right')
-    width,height=(512,512) if face!='cap' else (512,128)
+    width,height=(1024,512) if face=='cap' else (512,512)
     u,v=uv(width,height)
     if side:
         along=NEAR+u*(FAR-NEAR)
@@ -116,66 +120,59 @@ def finish(m,face,cast,panel):
         near=np.minimum(y-NEAR,FAR-y)
         foot=z-np.where(y<STEP,LOW,TERRACE)
         ao=1.-.24*gauss(near/20.)-.18*gauss(foot/16.)
-        # An angled light break across each reveal. Paler than the courtyard
-        # shadows below, with no mirrored copy of a physical lamp.
-        light=sm(-6.,6.,z-128.-.43*(y-STEP))
+        ao-=.14*gauss((y-STEP)/9.)*sm(TERRACE,TERRACE-11.,z)
+        above=sm(TERRACE-7.,TERRACE+2.,z)
         if face=='left':
-            light=.34+.66*light
+            light=.08+.15*sm(-12.,134.,z)+.21*above+.1*gauss((y-STEP)/110.)
+            ao-=.11*gauss((y-164.)/52.)*gauss((z-80.)/55.)
         else:
-            light=.56+.44*sm(-12.,12.,z-11.-.81*(y-STEP))
-        g1=along
-        g2=z
+            light=.13+.63*sun(X1,along,z)+.49*above
+        g1,g2=along,z
     else:
         x=X0+u*W
         ao=1.-.17*gauss(np.minimum(x-X0,X1-x)/24.)
-        if isfloor:
-            start,end=(NEAR,STEP) if face=='screed' else (STEP,FAR)
-            y=start+(1.-v)*(end-start)
-            g1=x
-            g2=y
-            ao-=.23*gauss((y-end)/16.)
-            ao-=.08*gauss((y-start)/13.)
-            light=sm(-7.,7.,y-.35*(x-140.)-93.)
-            if face=='screed':
-                for cx,cy,w,d,rise,_,_ in BEDS:
-                    def contact(x0,y0,r):
-                        return gauss(np.maximum(abs(x-x0)-w*.5,0.)/r)*gauss(np.maximum(abs(y-y0)-d*.5,0.)/r)
-                    ao-=.43*contact(cx,cy,5.1)+.09*contact(cx,cy,17.)
-                    light*=1.-.64*contact(cx+rise*.42,cy+rise*.74,3.8)
+        if face=='landing':
+            y=STEP+(1.-v)*(FAR-STEP)
+            g1,g2=x,y
+            ao-=.23*gauss((y-FAR)/16.)+.08*gauss((y-STEP)/13.)
+            light=sm(-7.,7.,y-.35*(x-140.)-298.)
         else:
             lo,hi=(LOW,TERRACE) if face=='cap' else (TERRACE,HIGH)
             z=hi-v*(hi-lo)
-            g1=x
-            g2=z
-            ao-=.2*gauss((z-lo)/14.)+.082*gauss((z-hi)/4.3)
-            light=sm(-7.,7.,z-11.-.48*(x-167.))
+            g1,g2=x,z
+            ao-=.26*gauss((z-lo)/14.)+.082*gauss((z-hi)/4.3)
             if face=='rear':
                 light=.18+.82*sm(-7.,7.,z-174.-.6*(x-154.))
-        if face in ('screed','cap'):
-            ao*=1.-silhouettes(cast,face,width,height)
-    base=mix((174.,193.,213.),(254.,250.,238.),light)
-    if isfloor:
-        base*=.98
-        base+=np.random.default_rng(952).normal(0.,1.16,size=base.shape[:2])[...,None]
-    else:
-        # The same single band turns both rear corners, including its joints.
-        stripe=sm(125.,126.,z)*sm(164.,163.,z)
-        accent=mix((123.,165.,21.),(191.,226.,23.),light)
-        base=mix(base,accent,stripe)
-    def joint(d,period):
+            else:
+                direct,penumbra=shadow.light(x,STEP,z)
+                light=.04+.96*direct
+                ao*=1.-.11*penumbra-.18*gauss((z-TERRACE+6.)/7.)
+                ao-=.145*gauss((x-66.)/72.)*gauss((z-62.)/84.)
+                ao-=.115*gauss((x-241.)/65.)*gauss((z-11.)/27.)
+    base=mix((146.,168.,188.),(246.,233.,200.),light)
+    grain=fbm(u,v,n=40,m=29,layers=4,p=.6,seed=521)
+    base*=(1.+.017*grain)[...,None]
+    if face!='landing':
+        # The thin shadow line below the coping is high enough to leave the
+        # pale wall behind the crown clear from either approach.
+        joint=gauss((z-178.)/1.18)+.45*gauss((z-173.)/.67)
+        base*= (1.-.42*joint)[...,None]
+        accent=mix((113.,151.,28.),(190.,220.,43.),light)
+        base=mix(base,accent,sm(180.,181.,z)*sm(197.,196.,z))
+
+    def seam(d,period):
         dist=(d+period*.5)%period-period*.5
-        return 1.-.139*gauss(dist/.68)+.047*gauss((dist+1.3)/.61)
-    base*=(ao*joint(g1-X0,96.75)*joint(g2-LOW,112.))[...,None]
+        return 1.-.133*gauss(dist/.58)+.047*gauss((dist+1.23)/.61)
+    base*=(ao*seam(g1-(NEAR if side else X0),96.75)*seam(g2-LOW,112.))[...,None]
     tag='pg_yard_'+face
-    write_model_texture(tag,base,clamp=True,plus={'$color2':'[1.34 1.31 1.25]'})
+    write_model_texture(tag,base,clamp=True,plus={'$color2':'[1.1 1.1 1.06]'})
     if side:
         x=X0 if face=='left' else X1
         for y0,y1,z0 in ((NEAR,STEP,LOW),(STEP,FAR,TERRACE)):
             us=((y0-NEAR)/(FAR-NEAR),(y1-NEAR)/(FAR-NEAR))
             panel(m,tag,[[(x,y,z) for y in (y0,y1)] for z in (z0,SKY)],us,((SKY-z0)/(SKY-LOW),0.))
-    elif isfloor:
-        z=LOW if face=='screed' else TERRACE
-        panel(m,tag,[[(x,y,z) for x in (X0,X1)] for y in (start,end)])
+    elif face=='landing':
+        panel(m,tag,[[(x,y,TERRACE) for x in (X0,X1)] for y in (STEP,FAR)])
     else:
         y=STEP if face=='cap' else FAR
         panel(m,tag,[[(x,y,z) for x in (X0,X1)] for z in (lo,hi)])

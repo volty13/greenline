@@ -1,0 +1,14 @@
+# Soldier at 16 by 9. Two high views from inside the railing.
+terracered:r_shadows 0;setpos_exact 1140 2500 1078;setang 16 -29 0
+terraceblu:setpos_exact -1170 -2354 1008;setang 13 166 0
+# Matched fronts through the point marker toward the numbered entrances.
+axisred:setpos_exact 1044 2095 793;setang 0 0 0
+axisblu:setpos_exact -1044 -2095 793;setang 0 180 0
+# Choke approach, BLU dish from the ramp foot, and the three windows from the landing.
+courtentry:setpos_exact 880 1944 596;setang -10 14 0
+receiver:setpos_exact -814 -1616 552;setang -16 -62 0
+dayroom:setpos_exact 1664 2586 664.03;setang -17 90 0
+# Ground checks at the rocks, split ramp and turf behind the fence.
+rockbed:setpos_exact 1035 1957 684;setang 29 -77 0
+rampbed:setpos_exact -1888 -2370 782;setang 31 -50 0
+rearbed:setpos_exact 692 2690 1032;setang 34 145 0

@@ -1,0 +1,52 @@
+# Matched RED and BLU views of Last, the IT gallery, window and equipment.
+fitexitred:r_shadows 0;setpos_exact 2840 697 576.03;setang 1 -152 0
+fitexitblu:setpos_exact -2840 -697 576.03;setang 1 28 0
+fitjambred:setpos_exact 2866 690 576.03;setang 0 -155 0
+fitjambblu:setpos_exact -2866 -690 576.03;setang 0 25 0
+fitseamred:setpos_exact 2821 688 576.03;setang 15 -180 0
+fitseamblu:setpos_exact -2821 -688 576.03;setang 15 0 0
+fitslantred:setpos_exact 2823 788 576.03;setang 9 -136 0
+fitslantblu:setpos_exact -2823 -788 576.03;setang 9 44 0
+fitasidered:setpos_exact 2865 388 576.03;setang 1 145 0
+fitasideblu:setpos_exact -2865 -388 576.03;setang 1 -35 0
+fitlobbyred:setpos_exact 2470 744 576.03;setang 2 -5 0
+fitlobbyblu:setpos_exact -2470 -744 576.03;setang 2 175 0
+# Follow the entire lower edge of the continuous light, including both ends.
+fitendred:setpos_exact 1423 882 672;setang -10 115 0
+fitendblu:setpos_exact -1423 -882 672;setang -10 -65 0
+fitspanred:setpos_exact 1525 942 688;setang -12 177 0
+fitspanblu:setpos_exact -1525 -942 688;setang -12 -3 0
+fitstripred:setpos_exact 1390 920 631;setang -19 168 0
+fitstripblu:setpos_exact -1390 -920 631;setang -19 -12 0
+fitturnred:setpos_exact 1368 984 646;setang -15 -92 0
+fitturnblu:setpos_exact -1368 -984 646;setang -15 88 0
+fitbladesred:setpos_exact 1327 180 556;setang -12 90 0
+fitbladesblu:setpos_exact -1327 -180 556;setang -12 -90 0
+fitcornerred:setpos_exact 1164 319 544.03;setang -11 -12 0
+fitcornerblu:setpos_exact -1164 -319 544.03;setang -11 168 0
+# Wooden service door through the pane and light on the console room.
+fitopsred:setpos_exact 1443 192 544.03;setang -7 0 0
+fitopsblu:setpos_exact -1443 -192 544.03;setang -7 -180 0
+fithallred:setpos_exact 1360 235 544.03;setang -3 -12 0
+fithallblu:setpos_exact -1360 -235 544.03;setang -3 168 0
+fitroomred:setpos_exact 1292 86 556;setang 1 23 0
+fitroomblu:setpos_exact -1292 -86 556;setang 1 -157 0
+fitcabinetred:setpos_exact 1397 354 544.03;setang -5 9 0
+fitcabinetblu:setpos_exact -1397 -354 544.03;setang -5 -171 0
+fitstationred:setpos_exact 1266 260 544.03;setang -10 161 0
+fitstationblu:setpos_exact -1266 -260 544.03;setang -10 -19 0
+fitdialsred:setpos_exact 1250 320 544.03;setang 4 -180 0
+fitdialsblu:setpos_exact -1250 -320 544.03;setang 4 0 0
+# Spawn, the observation desks behind Last and the small pump room.
+fitbriefred:setpos_exact 4537 1280 576.03;setang 0 -180 0
+fitbriefblu:setpos_exact -4537 -1280 576.03;setang 0 0 0
+fitlockerred:setpos_exact 4846 1264 576.03;setang 0 0 0
+fitlockerblu:setpos_exact -4846 -1264 576.03;setang 0 -180 0
+fitforwardred:setpos_exact 2342 3032 688.03;setang -5 -180 0
+fitforwardblu:setpos_exact -2342 -3032 688.03;setang -5 0 0
+fitwatchred:setpos_exact 4076 1280 584.03;setang 2 -180 0
+fitwatchblu:setpos_exact -4076 -1280 584.03;setang 2 0 0
+fitrearred:setpos_exact 4048 1280 584.03;setang 3 0 0
+fitrearblu:setpos_exact -4048 -1280 584.03;setang 3 -180 0
+fitpumpred:setpos_exact -128 1916 664.03;setang -4 -180 0
+fitpumpblu:setpos_exact 128 -1916 664.03;setang -4 0 0

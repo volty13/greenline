@@ -1,0 +1,39 @@
+# Normal Soldier movement past the rollout wall and both lobby windows.
+# No teleport between the upper threshold and the entrance to last.
+entryredstart:setpos_exact 2536 1904 704.03;setang -1 90 0;viewmodel_fov 80;tf_use_min_viewmodels 0;gl_hud
+entryreddoor:+forward
+entryredbend:-forward
+entryredturn:setang -1 0 0
+entryredjamb:+forward
+entryredpass:echo GL_RED_TURN
+entryredstop:-forward
+entryblustart:setpos_exact -2536 -1904 704.03;setang -1 -90 0
+entrybludoor:+forward
+entryblubend:-forward
+entrybluturn:setang -1 180 0
+entryblujamb:+forward
+entryblupass:echo GL_BLU_TURN
+entryblustop:-forward
+# From the landing down the stairs and up to the pane.
+courtredstart:setpos_exact 2412 1518 704.03;setang 5 -90 0
+courtredtop:+forward
+courtredstep:echo GL_RED_STEPS
+courtredwalk:setang -4 -90 0
+courtredview:setang -12 -90 0
+courtredstop:-forward
+courtblustart:setpos_exact -2412 -1518 704.03;setang 5 90 0
+courtblutop:+forward
+courtblustep:echo GL_BLU_STEPS
+courtbluwalk:setang -4 90 0
+courtbluview:setang -12 90 0
+courtblustop:-forward
+# Back up the two stair flights toward second.
+upredstart:setpos_exact 2412 937 576.03;setang -6 90 0
+upredfloor:+forward
+upredsteps:echo GL_RED_ASCENT
+upredstop:-forward
+upblustart:setpos_exact -2412 -937 576.03;setang -6 -90 0
+upblufloor:+forward
+upblusteps:echo GL_BLU_ASCENT
+upblustop:-forward
+endhome:gl_home

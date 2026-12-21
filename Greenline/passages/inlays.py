@@ -1,10 +1,9 @@
 """Artwork tied to existing Process architecture. No decals on open space."""
 from pathlib import Path
-import math
 import numpy as np
 from PIL import Image, ImageDraw
 import textiles
-from passages import joinery
+from passages import joinery,screens
 
 ROOT=Path(__file__).resolve().parents[1]
 # Width and height in texels, then the two nominal texel densities.
@@ -18,11 +17,17 @@ SPECS={
     'wing':(1024,2048,4,4),
     'loft':(1024,2048,4,4),
     'landing':(1024,2048,4,4),
+    'stair':(1024,2048,4,4),
     'forward':(1024,2048,4,4),
     'store':(1024,2048,4,4),
 }
 RIBBONS={'wash':(668,724),'return':(604,672),'wing':(776,840),'loft':(772,836),
          'landing':(772,828),'forward':(712,776),'store':(616,676)}
+
+# One uncut wall beside the stairs spans the lobby and the upper landing.
+# Both courses must remain in their own world coordinates on this surface.
+COURSES={k:(v,) for k,v in RIBBONS.items()}
+COURSES['stair']=(RIBBONS['return'],RIBBONS['landing'])
 
 def telemetry():
     """Abstract backlit transmission plot for the original 208 by 102 screen.
@@ -32,17 +37,8 @@ def telemetry():
     """
     w,h=2080,1020
     im=Image.new('RGB',(w,h),(215,233,219))
-    pen=ImageDraw.Draw(im,'RGBA')
     def ring(x,y,r):
         return (round(x-r),round(y-r),round(x+r),round(y+r))
-    for x in range(10,w,52):
-        pen.line((x,0,x,h),fill=(59,111,100,31),width=2)
-    for y in range(16,h,52):
-        pen.line((0,y,w,y),fill=(59,111,100,31),width=2)
-    for x in range(10,w,156):
-        for y in range(16,h,156):
-            pen.line((x-5,y,x+5,y),fill=(76,121,99,77),width=2)
-            pen.line((x,y-5,x,y+5),fill=(76,121,99,77),width=2)
     # Deliberately abbreviated, original coastlines. Each continent can
     # be recognized across the hall without a wall of fine labels.
     coasts=(
@@ -77,45 +73,26 @@ def telemetry():
         [(130,32),(135,34),(141,40),(143,44),(145,42),(141,36),(135,33)],
         [(95,5),(99,2),(105,-5),(101,-4)],[(109,1),(114,7),(119,1),(114,-5),(110,-3)])
     def world(lon,lat):
-        return (round(1070+lon*6.28),round(602-lat*6.28))
+        return (round(1040+lon*5.53),round(582-lat*5.53))
     mask=Image.new('L',im.size)
     land=ImageDraw.Draw(mask)
     for points in coasts:
         land.polygon([world(*a) for a in points],fill=255)
-    im.paste((147,184,167),(0,0,w,h),mask)
+    im.paste((153,189,174),(0,0,w,h),mask)
     pen=ImageDraw.Draw(im,'RGBA')
-    for y in range(35,h,14):
-        for x in range(35,w,14):
-            if mask.getpixel((x,y)):pen.ellipse(ring(x,y,2),fill=(240,255,242,99))
-    nodes=[world(*q) for q in [(-116,34),(-76,39),(-45,-20),(-3,50),(20,45),
-                                (32,0),(78,22),(105,30),(142,39),(145,-32)]]
-    for j,r,phase in ((1,352,215),(4,174,148),(7,259,34),(9,88,212)):
-        x,y=nodes[j]
-        pen.ellipse(ring(x,y,r),fill=(196,231,51,95),outline=(115,163,32,175),width=4)
-        pen.ellipse(ring(x,y,r*.7),outline=(250,255,219,179),width=3)
-        pen.arc(ring(x,y,r+20),phase,phase+112,fill=(73,127,116,140),width=6)
-        for k in range(0,360,5):
-            a=math.radians(k)
-            pen.line([(x+t*math.cos(a),y+t*math.sin(a))
-                      for t in (r+8,r+(24 if k%30==0 else 15))],(81,123,105,152),width=2)
+    # One coast-to-coast link. Leave the land and ocean as large quiet
+    # shapes, with a single soft chartreuse halo at the receiving station.
+    nodes=[world(*q) for q in [(-120,37),(-74,40),(0,51),(72,20),(138,36)]]
+    x,y=nodes[-1]
+    pen.ellipse(ring(x,y,104),fill=(191,223,60,78))
+    pen.ellipse(ring(x,y,54),fill=(186,219,54,139))
     t=np.linspace(0,1,160)[:,None]
-    for j,k,offset in ((0,1,64),(1,3,155),(1,2,-69),(3,4,50),(2,5,-178),
-                       (4,5,0),(4,6,96),(5,6,103),(6,7,53),(7,8,69),(7,9,38)):
-        points=(1.-t)*nodes[j]+t*nodes[k]-4*t*(1-t)*[0,offset]
-        pen.line([tuple(p) for p in points],fill=(45,103,90,201),width=5)
-    for j,(x,y) in enumerate(nodes):
-        pen.ellipse(ring(x,y,20),fill=(250,255,235),outline=(54,105,89),width=4)
-        pen.ellipse(ring(x,y,10),(232,151,40) if j%3==0 else (72,130,38))
-    # Analog reference scale in the lower unused part of the panel.
-    for j in range(42):
-        x=77+9*j
-        pen.line((x,921,x,921-(29 if j%5==0 else 14)),(79,122,107),width=3)
-    pen.polygon([(220,933),(247,933),(234,947)],fill=(232,161,46))
-    pen.line((77,932,453,932),(65,105,99),width=2)
-    for y in (70,87,104):
-        pen.line((78,y,204,y),(91,135,118,184),width=7)
-        pen.line((213,y,263,y),(124,175,25,196),width=7)
-    for x in range(w-141,w-58,27):pen.ellipse(ring(x,75,8),(85,140,130))
+    for a,b,rise in zip(nodes,nodes[1:],(64,105,68,85)):
+        curve=(1.-t)*a+t*b-4*t*(1.-t)*[0,rise]
+        pen.line([tuple(p) for p in curve],fill=(51,108,97,227),width=8)
+    for x,y in nodes:
+        pen.ellipse(ring(x,y,20),fill=(220,239,222),outline=(46,103,91),width=7)
+    pen.ellipse(ring(x,y,11),fill=(124,166,30))
     y=np.arange(h)[:,None]
     x=np.arange(w)[None,:]
     outer=np.minimum(np.minimum(x,w-x-1),np.minimum(y,h-y-1))
@@ -147,7 +124,14 @@ def gate():
     return rgb+np.random.default_rng(712).normal(0,.66,rgb.shape[:2])[...,None]
 
 def paint(base,name):
-    """Change ribbon elevations independently of the continuous 128-unit grid."""
+    """Keep Last's recessed panel joints in the paint at each elevation."""
+    if name=='stair':
+        out=paint(base,'return')
+        upper=paint(base,'landing')
+        split=(1024-704)*4
+        assert np.array_equal(out[split-3:split+3],upper[split-3:split+3])
+        out[:split]=upper[:split]
+        return out
     tex=base.zip.read('materials/greenline/gl_wall.vtf')
     surface=np.tile(np.frombuffer(tex,'u1')[-1024*1024*3:].reshape(1024,1024,3),(2,1,1))
     lo,hi=RIBBONS[name]
@@ -161,13 +145,27 @@ def paint(base,name):
             ends=surface[indices[[0,-1]]].astype(float)
             surface[indices]=np.rint(np.linspace(*ends,len(indices)))
     a,b=(1024-hi)*4,(1024-lo)*4
-    t=np.linspace(0,1,b-a)
-    line=np.tile(np.array([161.,209.,8.]),(b-a,1))
-    line+=np.exp(-t[:,None]*8)*[9.,7.,6.]
-    line-=np.exp(-(1.-t[:,None])*14)*[5.,4.,2.]
-    # Color is constant along each row, including across world subdivisions.
-    surface[a:b]=np.rint(line[:,None,:])
+    # Use the painted ceramic itself, including the scale and phase of
+    # the vertical grooves and the bevel through the middle of the band.
+    # Crop equally on either side of Last's z=638 centre. Stretching this
+    # strip would change the width of the hairline on the shorter walls.
+    ref=base.zip.read('materials/greenline/gl_band.vtf')
+    band=np.frombuffer(ref,'u1')[-2048*1024*3:].reshape(2048,1024,3)
+    start=(1024-638)*4-(b-a)//2
+    assert 1408<=start and start+b-a<=1680
+    surface[a:b]=band[start:start+b-a]
     return surface
+
+def workstation_atlas():
+    """Only the older observation desks share this existing atlas and UV layout."""
+    saved=textiles.MATROOT
+    try:
+        textiles.MATROOT=ROOT/'build/passages/inlays/materials'
+        name=textiles.MODEL+'sp_telemetry'
+        return textiles.vtf(name,screens.workstations(),clamp=True).read_bytes()
+    finally:
+        textiles.MATROOT=saved
+
 
 def assets(s,base):
     saved=textiles.MATROOT
@@ -179,10 +177,10 @@ def assets(s,base):
             if key=='telemetry':data=telemetry()
             elif key=='gate':data=gate()
             elif key=='hatch':data=joinery.hatch()
-            elif key=='emblem':data=joinery.emblem()
+            elif key=='emblem':data=joinery.it_panel()
             else:data=paint(base,key)
             assert data.shape==(h,w,3)
-            single=key not in RIBBONS
+            single=key not in COURSES
             fn=textiles.vtf(name,np.rint(data),clamp=single)
             if single:
                 shader='UnlitGeneric' if key=='telemetry' else 'LightmappedGeneric'

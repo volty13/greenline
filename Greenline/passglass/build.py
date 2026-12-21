@@ -33,6 +33,12 @@ D=59.5
 SILL=8.
 HEAD=109.
 SIDE=3.
+# Measure the entire insert from the center of the original door aperture.
+CASE_X=OFFICE[3]/2.
+CASE_Y=30.
+CASE_STEMS=((CASE_X-7.25,CASE_Y-2.,-3.1,62.,.88,4),
+            (CASE_X,CASE_Y+3.,.68,82.,1.22,5),
+            (CASE_X+7.25,CASE_Y-4.,3.1,47.,.74,3))
 Z=np.array([0.,0.,1.])
 Y=np.array([0.,1.,0.])
 
@@ -158,9 +164,9 @@ BRANCHES=(
 )
 
 def lining(m):
-    from textiles import uv, gauss, mix, write_model_texture, sat
+    from textiles import uv, gauss, mix, write_model_texture, sm
     cast=[]
-    planting(m,cast)
+    planting(m,cast,stems=CASE_STEMS)
     # A fully enclosed case occupies only the 64-unit-deep original door
     # reveal. The fitted shell avoids any dependence on office PVS contents.
     for side in ('rear','west','east','floor','ceiling'):
@@ -205,26 +211,33 @@ def lining(m):
             face=mix((190.,202.,188.),(255.,255.,246.),gauss(ax/.77)*gauss((v-.52)/.36))
         else:
             # Contact shadows and lime bounce at the foot of the ceramic planter.
-            near=gauss(np.maximum(abs((u-.425)*50)-16.,0.)/4.2)
-            near*=gauss(np.maximum(abs((1.-v)*(D-front)+front-30.)-10.,0.)/4.)
+            near=gauss(np.maximum(abs((u-.5)*(b-a))-16.,0.)/3.2)
+            near*=gauss(np.maximum(abs((1.-v)*(D-front)+front-CASE_Y)-10.,0.)/3.)
             face=mix((177.,191.,165.),(225.,226.,200.),gauss((v-.83)/.25))
-            ao*=1.-near*.35
+            ao*=1.-near*.46
+        if side in ('rear','west','east'):
+            # A matching lime return immediately under the overhead diffuser.
+            band=sm(.021,.026,v)*sm(.081,.076,v)
+            face=mix(face,(176.,213.,48.),band)
         mat='pg_'+side
         write_model_texture(mat,face*ao[...,None],clamp=True,plus={'$color2':'[1.13 1.15 1.06]'})
         panel(m,mat,pos)
-    solid(m,(8.,20.,7.94),(40.,40.,16.12),208,.59)
-    solid(m,(7.8,19.8,15.46),(40.2,40.2,16.06),226,.53)
-    solid(m,(8.62,20.62,16.08),(39.38,39.38,16.31),100,.88)
+    def plinth(dx,dy,low,high,tone):
+        solid(m,(CASE_X-dx,CASE_Y-dy,low),(CASE_X+dx,CASE_Y+dy,high),tone,.54)
+    plinth(14.9,8.9,SILL-.06,9.12,117)
+    plinth(16.,10.,9.,15.52,215)
+    plinth(16.22,10.22,15.46,16.18,237)
+    plinth(15.38,9.38,16.10,16.31,97)
     # Light aggregate catches the rim shadow and has a tiny contact disk
     # around each insertion point, which stays visible in close-ups.
     u,v=uv(128,128)
-    x=8.84+u*30.32
-    y=39.16-v*18.32
-    d=np.minimum.reduce([np.hypot(x-a,y-b) for a,b in ((18.,28.),(24.,33.),(31.5,26.))])
+    x=CASE_X+(u-.5)*30.32
+    y=CASE_Y+(.5-v)*18.32
+    d=np.minimum.reduce([np.hypot(x-a,y-b) for a,b,*_ in CASE_STEMS])
     bed=mix((85.,112.,29.),(146.,166.,71.),np.random.default_rng(42).random(u.shape))
     bed*=(1.-.41*gauss(d/2.13)-.23*gauss(d/5.))[...,None]
     write_model_texture('pg_seed2',bed,clamp=True)
-    panel(m,'pg_seed2',[[(x,y,16.36) for x in (8.84,39.16)] for y in (20.84,39.16)])
+    panel(m,'pg_seed2',[[(CASE_X+x,CASE_Y+y,16.36) for x in (-15.16,15.16)] for y in (-9.16,9.16)])
 
 def check_openings(atlas):
     x,y,z=atlas.ct.T
@@ -285,7 +298,7 @@ def build(stock):
         if office:
             lining(m)
         else:
-            court.geometry(m,panel,solid,planting)
+            court.geometry(m,panel,solid)
         world=[]
         for piece in (m,pane):
             vertices=compile_private(piece)
@@ -309,7 +322,7 @@ def build(stock):
                 outside=(y>256.01)
                 assert np.all(g[outside]>=[2343.99,256.,647.99])
                 assert np.all(g[outside]<=[2568.01,268.5,760.01])
-                assert np.all(g[~outside]>=[2198.,-320.,619.])
+                assert np.all(g[~outside]>=[2198.,-320.,637.8])
                 assert np.all(g[~outside]<=[2590.,256.01,1232.])
         # The glass and opaque model share all leaves. Include the interior
         # as well as a few units of the adjacent hallway in these PVS bounds.
@@ -326,6 +339,8 @@ def build(stock):
     for path in (TEMP/'tf/materials/models/greenline').glob('pg_*.vtf'):
         check_vtf(path.read_bytes(),path.name)
     for path in (TEMP/'tf').rglob('pg_*'):
+        # Ignore stale outputs from the old two pots and the timber screen.
+        if path.stem in ('pg_seed0','pg_seed1','pg_oak'):continue
         if path.suffix not in ('.vmt','.vtf','.mdl','.vvd','.vtx'):continue
         output=HERE/path.relative_to(TEMP)
         output.parent.mkdir(exist_ok=True,parents=True)

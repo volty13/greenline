@@ -5,7 +5,7 @@ for glass and green paint, and a dark gasket. Shape the highlights in the
 cross-sections to stay legible in either of the game's lighting modes.
 """
 import numpy as np
-from mesh import Mesh
+from mesh import Mesh, vertex
 from fittings import smd, X, Y, Z
 
 WHITE,LEAF,STEEL,SEAL,ALLOY,PEARL,LENS,LINER=range(8)
@@ -65,6 +65,24 @@ class Finish(Mesh):
                 self.shadow.extend([[a,a+p,a+q],[b,b+p,b+q],
                                     [a+p,a+q,b+q],[a+p,b+q,b+p]])
 
+    def disc(self,color,center,radius,level,n=32,down=False):
+        """Close a lathed part with one plane and one shared centre vertex.
+
+        Light on a flat lid varies with position. Continuing the curved
+        side's angular reflection into its pole makes a starburst.
+        """
+        angles=np.linspace(0,(-2 if down else 2)*np.pi,n+1)
+        arc=np.column_stack([np.cos(angles),np.sin(angles),np.zeros(n+1)])
+        p=smd(np.vstack((np.zeros(3),arc))*radius+center)
+        normal=-Z if down else Z
+        uv=(level,(color+.5)/8)
+        mid=vertex(p[0],normal,uv)
+        self.pos.extend(p)
+        rim=[vertex(v,normal,(level+.026*x-.012*y,uv[1]))
+             for v,(x,y,_) in zip(p[1:],arc)]
+        for a,b in zip(rim,rim[1:]):
+            self.tri.append('mc_enamel\n'+mid+a+b)
+
 
 def case(name,w,h,z):
     """Reusable ceramic freight case. Keep the hardware within the old footprint."""
@@ -107,17 +125,26 @@ def rack(short):
 
 def drum():
     m=Finish('drum')
-    m.turned(WHITE,[0,0,0],[(-.28,.05,.54),(-.28,16.18,.63),(.25,16.56,.68),
+    m.turned(WHITE,[0,0,0],[(-.28,16.18,.63),(.25,16.56,.68),
         (1.66,16.56,1.04),(2.,16.22,.84),(8,16.22,1.),(46,16.22,1.02),
         (53.5,16.3,.82),(54.6,16.49,1.06),(55.42,16.4,1.23),
-        (55.52,15.1,1.),(55.29,14.6,.81),(55.29,.03,1.28)],n=32,cast=True)
+        (55.52,15.1,1.),(55.29,14.6,.81)],n=32,cast=True)
+    m.disc(WHITE,[0,0,-.28],16.18,.365,down=True)
+    # Keep the shallow contact shadow at the rolled rim, then transition
+    # to the planar enamel finish before the centre of the lid.
+    theta=np.linspace(0,2*np.pi,33)
+    arc=np.column_stack([np.cos(theta),np.sin(theta),np.zeros(33)])
+    radii=np.array([14.6,14.,12.7])
+    ends=arc[None,:,:]*radii[:,None,None]+[0.,0.,55.29]
+    light=np.array([.50,.595,.68])[:,None]+.026*arc[:,0]-.012*arc[:,1]
+    m.panel(WHITE,ends,light,True)
+    m.disc(WHITE,[0,0,55.29],12.7,.68)
     for z in [14.9,40.1]:
         m.turned(ALLOY,[0,0,z],[(-1.06,16.1,.68),(-.8,16.57,.82),
                    (.74,16.57,1.22),(1.04,16.12,.96)],n=32)
     m.turned(LEAF,[0,0,0],[(32,16.35,.93),(36,16.35,1.1)],n=32)
-    m.turned(STEEL,[8,0,55.25],[(0.,2.15,.84),(.55,2.1,1.26),(.58,.1,.76)],n=12)
-    m.box(PEARL,[-.35,-.35,54.95],[.35,.35,55.42])
-    m.box(STEEL,[-.22,-.22,-.32],[.22,.22,.46])
+    m.turned(STEEL,[8,0,55.25],[(0.,2.15,.84),(.48,2.1,1.26),(.58,1.91,.95)],n=16)
+    m.disc(STEEL,[8,0,55.83],1.91,.57,n=16)
     return m
 
 

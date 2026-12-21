@@ -12,7 +12,7 @@ from sun import encode,decode
 from occlusion import trace
 from stitch import stitch
 from passages.finish import manifest,ROOT,PACKS
-from passages import atria,finish
+from passages import atria,cove,finish
 
 CACHE=ROOT/'build/passages/shade'
 JOBS=max(1,min(6,int(os.environ.get('GL_BAKE_THREADS',3))))
@@ -63,8 +63,10 @@ def compiler():
     return ct.CDLL(str(lib))
 
 def area(tri,p,n,tubes,quick):
-    lights=np.ascontiguousarray([[*c,*d,f,r] for c,d,f,r in tubes],'f')
-    assert lights.shape==(len(tubes),8) and np.all(lights[:,7]>0)
+    rows=[[*c,*d,f,r,5.] for c,d,f,r in tubes]
+    rows.extend(cove.emitters())
+    lights=np.ascontiguousarray(rows,'f')
+    assert lights.shape==(len(rows),9) and np.all(lights[:,7:]>0)
     out=np.empty_like(p)
     sample=compiler().gp_irradiance
     ptr,z=ct.c_void_p,ct.c_size_t
@@ -86,6 +88,7 @@ def measurements(tri,p,n,quick,windows):
                  Path(atria.__file__),trace.SRC,Path(daylight.__file__)):
         digest.update(path.read_bytes())
     digest.update(atria.openings())
+    digest.update(np.asarray(list(cove.emitters()),'f'))
     digest.update(repr((tubes,quick,'sky-v1')).encode())
     target=CACHE/(digest.hexdigest()[:16]+'.npz')
     CACHE.mkdir(parents=True,exist_ok=True)
@@ -93,7 +96,8 @@ def measurements(tri,p,n,quick,windows):
         print('Reusing verified light geometry',target.stem,flush=True)
         with np.load(target,allow_pickle=False) as src:
             return src['sun'],src['ao'],src['light'],src['glass']
-    print('Tracing',len(tubes),'fixtures over',len(p),'samples with',len(tri),'triangles',flush=True)
+    print('Tracing',len(tubes),'ceiling fixtures and',len(cove.RUNS)*2,'continuous runs over',
+          len(p),'samples with',len(tri),'triangles',flush=True)
     light=area(tri,p,n,tubes,quick)
     print('Tracing daylight',flush=True)
     sun=daylight.disk(tri,p,n,8 if quick else 40,spread=.013)
@@ -142,7 +146,7 @@ def field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,fine):
     # Cool ambient shade and a warm, raking shaft of light on the floors.
     from passages import sunprint
     sky,room,lamps=smooth(records,faces,taps,.82).T
-    skylight,foliage,_=smooth(records,faces,glass,.84).T
+    skylight,foliage,_,indoor=smooth(records,faces,glass,.84).T
     ao=smooth(records,faces,ao,.37)
     up=np.maximum(n[:,2],0)[:,None]
     down=np.maximum(-n[:,2],0)[:,None]
@@ -154,9 +158,11 @@ def field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,fine):
     skylight=1.-np.exp(-1.72*skylight)
     shell+=skylight[:,None]*[.130,.149,.158]
     shell+=(1.-np.exp(-3.2*foliage))[:,None]*[.030,.070,-.020]
+    shell+=(1.-np.exp(-1.92*indoor))[:,None]*[.199,.150,.078]
     lamp=1.-np.exp(-1.8*lamps)
     shell+=lamp[:,None]*[.619,.501,.328]
     shell+=penumbra(p,n)[:,None]*[1.24,1.015,.717]
+    shell+=cove.spill(p,n)[:,None]*[1.07,1.12,.51]
     outdoor=np.array([.700,.766,.86],'f')+up*[-.181,-.160,-.102]-down*[.12,.13,.177]
     mix=np.clip((np.sqrt(np.clip(sky,0.,1.))[:,None]-.24)*2.,0.,1.)
     shell=shell*(1.-mix)+outdoor*mix

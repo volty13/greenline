@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pg_frond"
+	"$model" "1"
+	"$nocull" "1"
+}

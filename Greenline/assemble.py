@@ -73,7 +73,7 @@ def gallery_porcelain(src,pre):
 def mirror(p):
     stem,(x,y,z),(pitch,yaw,roll),lo,hi=p
     return [stem,[-x,-y,z],[pitch,(yaw+180)%360,roll],[-hi[0],-hi[1],lo[2]],[-lo[0],-lo[1],hi[2]]]
-def prop_edits(v,packs=PACKS,replacements=None,*,manifest=None):
+def prop_edits(v,packs=PACKS,replacements=None,*,manifest=None,mirror_fn=mirror):
     if replacements is None:
         repl={int(k):a for k,a in json.loads((BASE/'survey/replacements.json').read_text()).items()}
         for i in json.loads((BASE/'understory/hide.json').read_text()): repl[int(i)]='hide'
@@ -84,7 +84,7 @@ def prop_edits(v,packs=PACKS,replacements=None,*,manifest=None):
         path=BASE/pack/'props.json'
         if path.exists():
             for it in (manifest(pack,'props') if manifest else json.loads(path.read_text())):
-                extra.extend([it,mirror(it)])
+                extra.extend([it,mirror_fn(it)])
         path=BASE/pack/'unique.json'
         if path.exists():
             extra.extend(json.loads(path.read_text()))

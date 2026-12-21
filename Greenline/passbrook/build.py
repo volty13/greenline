@@ -19,7 +19,7 @@ from scipy.spatial import ConvexHull
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-TEMP = BASE/'build/passages/brook'
+TEMP = BASE/'build/passages/brook/indoor'
 sys.path[:0] = [str(HERE),str(BASE),str(BASE/'kit')]
 from room import Atlas, TF, VMap
 from props import prop_leaves
@@ -33,37 +33,38 @@ PIVOT = [1659.,1440.,555.]
 ANGLES = [0,180,0]
 BLU = np.array([-1.,-1.,1.])
 LEFT, RIGHT, FAR, HIGH = -14.,254.,204.,108.
-# Give the tree one clear, panoramic pane. Two narrow returns pick up
-# the reflected sky when looking along the wall from either entrance.
+# One uninterrupted central pane with slim returns at either end.
 DIVIDERS = (32.,208.)
-SUN = np.array([-.32,1.,.44])
-WATER = -3.
+SUN = np.array([-.53,.74,1.])
+FLOOR = -3.
 ISLANDS = ((63.,92.,48.,34.,9.),(192.,132.,37.,24.,6.))
 STONES = ((38,89,6,13,12,16),(52,72,5,8,7,9),(83,96,6,10,9,10),
           (93,76,1,7,6,7),(15,77,-3,8,7,5),(21,68,-3,5,5,4),
           (188,133,2,17,14,27),(206,127,3,14,12,15),(173,128,1,9,9,10),
           (160,110,-3,11,8,8),(152,101,-3,5,4,4),
-          (126,65,-3,9,8,5),(116,63,-3,5,3,3),(133,55,-3,3,2,2))
+          (126,65,-3,9,8,5),(116,63,-3,5,3,3),(133,55,-3,3,2,2),
+          (89,57,-3,5,4,3.8),(95,59,-3,2.4,2.,2.8),(78,54,-3,2.,1.4,1.3),
+          (136,63,-3,2.2,2.,2.4),(108,59,-3,2.2,1.6,1.5),
+          (172,105,-3,4.,4.,4.),(179,103,-3,2.,2.,2.),(147,114,-3,3.,2.,2.4),
+          (226,115,-3,6.,5.,4.5),(233,119,-3,2.,2.,2.6))
 
 
 def finishes():
-    from textiles import write_model_texture,write_vmt,uv,mix,gauss,sm,sat
+    from textiles import write_model_texture,uv,mix,gauss,sm,sat
     x,y = uv(256,64)
     tones = [[.985,1.,1.025],[.90,1.,1.065],[1.035,1.,.945],[.736,1.,.035],
              [.662,.838,.193],[.408,.531,.149],[.865,.946,1.],[.95,.969,1.]]
     write_model_texture('pb_enamel',255*x[...,None]*np.asarray(tones)[np.int32(y*8)],
                         clamp=True,plus={'$color2':'[1.23 1.24 1.25]'})
-    write_vmt('models/greenline/pb_horizon','UnlitGeneric',{
-        '$basetexture':'models/greenline/pv_sky','$model':1,'$nocull':1,'$color2':'[1.30 1.31 1.32]'})
     x,y = uv(512,256)
     gap = np.minimum.reduce([240*x,240*(1-x),94*y,94*(1-y),*(abs(240*x-v) for v in DIVIDERS)])
     rim = gauss(gap/3.5)
     ray = x+.31*y
     flash = sm(.62,.632,ray)*sm(.81,.645,ray)*sm(.86,.06,y)
-    tint = mix((137,218,191),(250,255,255),sat(.23+flash+.6*rim))
-    alpha = 12.+52.*rim+29.*flash
+    tint = mix((179,202,199),(250,255,255),sat(.23+flash+.6*rim))
+    alpha = 9.+40.*rim+24.*flash
     write_model_texture('pb_optic',np.dstack((tint,alpha)),clamp=True,plus={
-        '$translucent':1,'$envmap':'greenline/gl_atrium','$envmaptint':'[.074 .083 .075]'})
+        '$translucent':1,'$envmap':'greenline/gl_atrium','$envmaptint':'[.052 .057 .055]'})
 
 
 def framing(sash,pane):
@@ -84,58 +85,129 @@ def framing(sash,pane):
     panel(pane,'pb_optic',[[(x,2.,z) for x in (2.,238.)] for z in (2.,92.)])
 
 
+def reveal(x, pitch, offset=0.):
+    """Thin panel reveal with a light bevel."""
+    from textiles import gauss
+    gap = (x-offset+pitch*.5)%pitch-pitch*.5
+    return 1.-.145*gauss(gap/.34)+.037*gauss((gap-.51)/.28)
+
+
+def oak(m):
+    """Individual upright fins over a recessed charcoal substrate."""
+    from textiles import uv,sm,fbm,gauss,mix,write_model_texture
+    u,v = uv(256,512)
+    # Eight different boards, front and narrow shaded return of each fin.
+    a = (u*8)%1.
+    z = 94.-v*88.
+    curve = .038*fbm(u,v,n=14,m=5,layers=4,p=.42,seed=431)
+    grain = fbm(u+curve,v,n=170,m=6,layers=3,p=.55,seed=419)
+    timber = mix((112,74,43),(192,144,90),.43+.23*grain+.07*np.sin(107*u))
+    # A broad angled cut of light crosses the grain. The oak meets the
+    # charcoal rail above and below with a narrow, dark contact shadow.
+    diffuse = .78+.18*sm(49.,74.,z)+.12*gauss((z-87.)/6.)
+    diffuse *= 1.-.36*gauss((z-6.)/6.)-.26*gauss((z-94.)/2.)
+    diffuse *= 1.-.15*gauss((a-.06)/.09)+.10*gauss((a-.95)/.08)
+    write_model_texture('pb_oak',timber*diffuse[...,None],clamp=True,plus={'$color2':'[1.23 1.20 1.15]'})
+    lo,hi = 154.,226.
+    solid(m,(lo,200.3,4.),(hi,203.5,97.),54,1)
+    solid(m,(lo-1,194.,4.),(hi+1,202.,6.),66,1)
+    solid(m,(lo-1,194.,94.),(hi+1,202.,96.),67,1)
+    for j in range(14):
+        left = lo+2.+j*5.
+        right = left+2.72
+        n = (j*5)%8
+        panel(m,'pb_oak',[[(x,194.65,z) for x in (left,right)] for z in (6.,94.)],
+              ((n+.065)/8.,(n+.94)/8.))
+        for x,g in ((left,104.),(right,70.)):
+            swatch(m,[[(x,y,z) for y in (194.65,200.4)] for z in (6.,94.)],g,2)
+        swatch(m,[[(x,194.58,z) for x in (left,left+.16)] for z in (6.,94.)],174,2)
+
+
 def enclosure(m):
-    from textiles import uv,sm,mix,gauss,write_model_texture
-    # The glazed ceiling and rear opening use a continuous view of the
-    # actual city panorama. The closed ends never reveal the brush void.
-    def sky(grid):
-        p = np.asarray(grid)
-        x,y,z = np.moveaxis(p,2,0)
-        azi = np.arctan2(x-120,y+135.)*1.35+.28
-        slope = .038+1.23*(z-10.)/np.hypot(x-120,y+135.)
-        # Keep every spire on the vertical face. The horizon stays fixed at
-        # the wall coping, with only clear sky crossing the roof junction.
-        slope += .169*np.clip((z-39.)/(HIGH-39.),0.,1.)**1.65
-        m.grid('pb_horizon',p,np.stack([.5+azi/3.84,1.-slope/.96],axis=-1))
-    xs,ys,zs = np.linspace(LEFT,RIGHT,20),np.linspace(0,FAR,17),np.linspace(-14,HIGH,9)
-    sky([[(x,FAR,z) for x in xs] for z in zs])
-    sky([[(x,y,HIGH) for x in xs] for y in ys])
+    from textiles import uv,sm,mix,gauss,fbm,write_model_texture
+    # One opaque continuous shell occupies the former recess. The bright
+    # ceiling well is above the normal line of sight, behind the soffit.
     for a,b,l,h in ((LEFT,0.,-14,HIGH),(240.,RIGHT,-14,HIGH),
                     (0.,240.,94.,HIGH),(0.,240.,-14.,0.)):
         swatch(m,[[(x,.35,z) for x in (a,b)] for z in (l,h)],175)
-    for i,(a,b,top) in enumerate(((LEFT,RIGHT,40.),(.1,FAR,HIGH),(.1,FAR,HIGH))):
-        u,v = uv(512,128 if i==0 else 256)
-        x,z = a+(b-a)*u,top-(top+6.)*v
+    swatch(m,[[(x,y,-14.) for x in (LEFT,RIGHT)] for y in (.35,FAR)],112,6)
+    for i,(a,b) in enumerate(((LEFT,RIGHT),(.35,FAR),(.35,FAR))):
+        u,v = uv(512,256)
+        x,z = a+(b-a)*u,HIGH-(HIGH+6.)*v
+        # The long limestone courses share a datum on all three returns.
+        grit = fbm(u,v,n=16,m=9,layers=5,p=.64,seed=18+i)
+        speck = np.random.default_rng(216+i).standard_normal(grit.shape)
+        grain = 1.+.014*grit+.011*speck
+        grain *= reveal(x,61.,-4.)*reveal(z,48.,9.)
+        ao = 1.-.30*gauss((z+2)/12.)-.22*gauss((z-HIGH)/7.)
+        ao -= .21*gauss((x-a)/11.)+.18*gauss((x-b)/10.)
         if i==0:
-            pts = [[(x,FAR-4.,h) for x in (a,b)] for h in (-6.,top)]
-            solid(m,(a,FAR-5.,top-2.),(b,FAR-.5,top+.2),223,2)
-            direct = .28+.3*sm(104.,110.,x-.37*z)
+            pts = [[(x,FAR,h) for x in (a,b)] for h in (-6.,HIGH)]
+            # Diffuse wash from the cove with two oblique bands of
+            # daylight. Less exposure behind the recessed oak screen.
+            t = x+.74*z
+            field = sm(38.,43.,t)*sm(151.,146.,t)
+            field *= 1.-.73*sm(83.,87.,t)*sm(99.,95.,t)
+            light = .12+.17*gauss((x-82.)/104.)+.67*field*sm(2.,40.,z)
+            ao *= 1.-.34*gauss(np.maximum(0.,abs(x-190.)-36.)/7.)
+            warm = .36*gauss((z-90.)/14.)+.26*gauss((z-92.)/4.)
+            warm *= sm(-8.,12.,x)*sm(154.,139.,x)
         else:
             cx = LEFT if i==1 else RIGHT
-            pts = [[(cx,y,h) for y in (a,b)] for h in (-6.,top)]
-            direct = sm(50.,56.,z+.40*x)*(.31 if i==1 else 1.)
-            # Keep the end caps behind the painted wall. Flush caps
-            # sparkle above both frame corners from a low camera.
-            solid(m,(cx-1.,1.,99.),(cx+1.,FAR,106.),204,2)
-        ao = .98-.19*gauss((z+3.)/8.)-.15*gauss((z-top+2.)/3.)
-        ao -= .13*gauss((x-a)/9.)+.12*gauss((x-b)/9.)
-        ao -= .079*gauss(((x+2.)%64-2.)/.42)
-        wall = mix((170,188,207),(248,238,216),direct)
-        band = mix((123,167,15),(190,226,24),direct)
-        paint = mix(wall,band,(z>=19.)&(z<=29.))
+            pts = [[(cx,y,h) for y in (a,b)] for h in (-6.,HIGH)]
+            t = x+.91*z
+            field = sm(83.,90.,t)*sm(186.,179.,t)
+            field *= 1.-.84*sm(121.,124.,t)*sm(138.,134.,t)
+            light = .11+.23*gauss((x-145.)/83.)+field*(.09 if i==1 else .66)
+            warm = .37*gauss((z-97.)/11.)*sm(18.,53.,x)*sm(190.,170.,x)
+            ao *= 1.-.21*gauss((x-182.)/6.)-.18*gauss((x-130.)/9.)*sm(76.,98.,z)
+        wall = mix((150,159,165),(249,238,211),light)
+        wall = wall*ao[...,None]*grain[...,None]+warm[...,None]*[143,101,47]
+        # Dark stone plinth with a very thin anodised reveal just above.
+        wall = mix(wall,np.array((67,76,77))*ao[...,None],sm(4.2,3.8,z))
+        wall = mix(wall,(143,180,52),.76*gauss((z-3.85)/.48))
+        wall *= 1.-.3*gauss((z-5.8)/.68)[...,None]
         key = 'pb_lining'+str(i)
-        write_model_texture(key,paint*ao[...,None],clamp=True,plus={'$color2':'[1.24 1.25 1.26]'})
+        write_model_texture(key,wall,clamp=True,plus={'$color2':'[1.18 1.19 1.20]'})
         panel(m,key,pts)
-    for x in (LEFT+3.,RIGHT-3.):
-        solid(m,(x-2.5,194.,-3.),(x+2.5,201.,107.),201)
-    for y in (16.,70.,124.,178.):
-        solid(m,(LEFT,y-1.6,104.),(RIGHT,y+1.6,107.8),221)
-    swatch(m,[[(x,y,-14.) for x in (LEFT,RIGHT)] for y in (0.,FAR)],112,6)
+
+    u,v = uv(512,256)
+    x,y = LEFT+(RIGHT-LEFT)*u,(1-v)*FAR
+    edge = np.minimum(x-LEFT,RIGHT-x)
+    cap = .94-.22*gauss(edge/12.)-.25*gauss((y-127.)/8.)-.24*gauss(y/14.)
+    cap *= reveal(x,61.,-4.)*reveal(y,59.,9.)
+    upper = mix((171,179,187),(220,221,214),sm(25.,136.,y))*cap[...,None]
+    well = sm(131.,137.,y)*sm(93.,62.,x-128.)*sm(6.,16.,edge)
+    ceiling = mix(upper,(255,251,232),well)
+    write_model_texture('pb_soffit',ceiling,clamp=True,plus={'$color2':'[1.17 1.18 1.19]'})
+    panel(m,'pb_soffit',[[(x,y,HIGH) for x in (LEFT,RIGHT)] for y in (.35,FAR)])
+    # The folded lip of the cove clears the pine by ten units in plan.
+    # Its front face has a shadow gap against the soffit and two returns.
+    u,v = uv(512,32)
+    x,z = LEFT+(RIGHT-LEFT)*u,107.9-v*12.7
+    paint = mix((137,146,153),(207,213,218),sm(108.,98.,z))
+    paint *= (reveal(x,61.,-4.)*(1.-.22*gauss((107.9-z)/1.4)
+              -.20*gauss(np.minimum(x-LEFT,RIGHT-x)/14.)))[...,None]
+    write_model_texture('pb_lintel',paint,clamp=True,plus={'$color2':'[1.16 1.17 1.18]'})
+    panel(m,'pb_lintel',[[(x,127.,z) for x in (LEFT,RIGHT)] for z in (95.2,107.9)])
+    solid(m,(LEFT,128.,94.),(RIGHT,137.,107.9),162)
+    swatch(m,[[(x,y,z) for x in (LEFT,RIGHT)] for y,z in ((127.,95.2),(128.,94.))],222,2)
+    solid(m,(LEFT,128.,93.75),(RIGHT,129.1,94.1),71,1)
+    solid(m,(LEFT,134.,93.66),(RIGHT,136.,94.1),240,2)
+    solid(m,(LEFT,182.,95.),(RIGHT,203.9,107.8),182)
+    solid(m,(LEFT,182.4,94.8),(RIGHT,184.,95.2),56,1)
+    solid(m,(LEFT+5.,199.,93.35),(151.,200.7,95.3),241,2)
+    for cx in (LEFT+2.6,RIGHT-2.6):
+        solid(m,(cx-2.6,1.,99.),(cx+2.6,127.,107.7),185)
+        solid(m,(cx-1.6,27.,98.57),(cx+1.6,126.,99.2),242,2)
+        solid(m,(cx-2.6,137.,99.),(cx+2.6,182.,107.7),187)
+        solid(m,(cx-1.7,179.,-3.),(cx+1.7,182.,99.),86,1)
+    oak(m)
 
 
 def stone(m,casts,row,seed):
-    # Rounded but faceted basalt. A flatter upper surface faces the light
-    # and a darker wet foot meets the soft contact ring on the water.
+    # Rounded basalt. The upper facets face the light. The darker lower
+    # faces meet the contact shadow cast onto the moss and gravel.
     x,y,z,rx,ry,h = row
     rng = np.random.default_rng(seed)
     points = []
@@ -149,16 +221,15 @@ def stone(m,casts,row,seed):
     hull = ConvexHull(points)
     for ids,eq in zip(hull.simplices,hull.equations):
         a,b,c = points[ids]
-        value = 96.+max(0.,np.dot(eq[:3],SUN))*98.+eq[2]*28.
+        value = 96.+max(0.,np.dot(eq[:3],SUN))*71.+eq[2]*21.
         value += rng.uniform(-9.,9.)
         value *= .76+.28*np.clip((np.mean([a[2],b[2],c[2]])-z)/h,0.,1.)
         swatch(m,[[a,b],[(a+c)*.5,c]],value,2 if value>135 else 6)
         casts.append(points[ids])
 
 
-def mask(casts,bounds,shape,height,reflection=False,blur=2.):
-    # Bake soft solar silhouettes or a rippled reflection as seen from the
-    # center of the corridor. The shadow triangles are the pine's actual hulls.
+def mask(casts,bounds,shape,height,blur=2.):
+    # Project actual pine, fern, stone and terrain silhouettes into receivers.
     a,b,c,d = bounds
     h,w = shape
     image = Image.new('L',(w,h))
@@ -167,11 +238,7 @@ def mask(casts,bounds,shape,height,reflection=False,blur=2.):
         v = np.asarray(tri)
         if np.max(v[:,2])<=height:
             continue
-        if reflection:
-            eye = np.array([120.,-140.,42.])
-            p = eye + (v-eye)*((eye[2]-height)/(eye[2]+v[:,2:]-2*height))
-        else:
-            p = v - SUN*np.maximum(0.,v[:,2:]-height)/SUN[2]
+        p = v - SUN*np.maximum(0.,v[:,2:]-height)/SUN[2]
         x = w*(p[:,0]-a)/(b-a)
         y = h*(d-p[:,1])/(d-c)
         dr.polygon(list(zip(x,y)),fill=255)
@@ -186,9 +253,10 @@ def island(m,casts,row,index):
     xx = box[0]+u*2.5*rx
     yy = box[3]-v*2.5*ry
     flecks = fbm(u,v,n=17,m=14,layers=4,p=.71,seed=68+index)
-    tex = mix((53,86,5),(178,212,37),sat(.49+flecks*.36))
+    tex = mix((46,78,11),(162,192,42),sat(.50+flecks*.39))
     shade = mask(casts,box,u.shape,h,blur=2.2)
-    ao = .96-.39*shade
+    q = np.hypot((xx-x)/rx,(yy-y)/ry)
+    ao = (.97-.39*shade)*(1.-.39*sm(.69,1.08,q))
     if index==0:
         ao -= .45*gauss(np.hypot(xx-x,yy-y)/6.)
     for sx,sy,sz,a,b,_ in STONES:
@@ -198,9 +266,9 @@ def island(m,casts,row,index):
     t = np.linspace(0,math.tau,41)
     edge = 1.+.093*np.sin(t*3)+.052*np.sin(t*7+1.35)+.035*np.cos(t*11)
     rows = []
-    for frac,dz in ((.002,0),(.28,0),(.59,-1.),(.78,-2.),(.96,-5.),(1.,-9.),(.95,-18.)):
+    for frac,dz in ((.001,0),(.28,0),(.51,-.85),(.69,-2.),(.83,-4.),(1.,-7.),(1.13,-11.),(1.21,-14.)):
         r = frac*(1.+(edge-1.)*frac)
-        zz = h+dz+.45*frac*np.sin(6*t+1.)
+        zz = h+dz+.85*frac*np.sin(6*t+1.)
         rows.append(np.column_stack([x+rx*r*np.cos(t),y+ry*r*np.sin(t),zz]))
     p = np.asarray(rows)
     uv = np.stack([(p[...,0]-box[0])/(rx*2.5),(box[3]-p[...,1])/(ry*2.5)],-1)
@@ -230,35 +298,82 @@ def rushes(m):
             m.grid('pb_rush',blade,np.stack(np.meshgrid([.06,.94],.985-t*rng.uniform(.65,.97)),-1))
 
 
-def pool(m,casts):
+def ground(m,casts):
     from textiles import uv,sm,mix,gauss,sat,fbm,write_model_texture
-    from scipy.ndimage import map_coordinates
-    u,v = uv(1024,512)
+    u,v = uv(1024,1024)
     bounds = (LEFT,RIGHT,0.,FAR)
     x,y = LEFT+(RIGHT-LEFT)*u,(1.-v)*FAR
-    a = fbm(u,v,n=19,m=96,layers=4,p=.53,seed=182)
-    b = fbm(u,v,n=35,m=182,layers=3,p=.52,seed=71)
-    wave = y+1.6*a+.74*b
-    pond = mix((45,121,130),(168,221,225),sat(.23+.6*y/FAR+.09*a))
-    reflected = mask(casts,bounds,u.shape,WATER,reflection=True,blur=2.2)
-    reflected = map_coordinates(reflected,[(FAR-wave)*512/FAR,u*1024+1.5*b],order=1,mode='nearest')
-    pond = mix(pond,(35,73,58),.39*reflected)
-    glint = .56*sm(.94,1.38,b)+.30*gauss((wave-151.)/10.)
-    pond = mix(pond,(241,253,255),sat(glint))
-    shade = mask(casts,bounds,u.shape,WATER,blur=3.1)
-    gain = 1.-.38*shade
-    gain -= .23*gauss((y-199.)/13.)+.10*gauss(y/14.)
-    for sx,sy,rx,ry,h in ISLANDS:
-        d = np.hypot((x-sx)/rx,(wave-sy)/ry)
-        gain *= 1.-.41*gauss((d-1.)/.27)
-        gain += .13*gauss((d-1.11)/.06)
+    rng = np.random.default_rng(1168)
+    fine = fbm(u,v,n=161,m=136,layers=3,p=.52,seed=711)
+    coarse = fbm(u,v,n=11,m=9,layers=4,p=.60,seed=619)
+    # Raked pale aggregate. Each contour flows around both uneven beds,
+    # gradually fading into the darker volcanic grit along their edges.
+    q = np.hypot((x-63.)/48.,(y-92.)/34.)
+    r = np.hypot((x-192.)/37.,(y-132.)/24.)
+    near = np.minimum(q,r)
+    edge = near+.12*coarse+.06*fine
+    contour = -np.log(np.exp(-q*6.)+np.exp(-r*6.))/6.
+    rake = np.sin(contour*56.+coarse*.42+fine*.20)*sm(1.14,1.36,near)
+    grit = sat(.50+.24*fine+.083*rng.standard_normal(u.shape))
+    pale = mix((154,151,134),(238,234,216),grit)
+    sand = pale*(1.+.052*rake+.04*coarse)[...,None]
+    black = mix((62,67,60),(110,119,99),grit)
+    surface = mix(black,sand,sm(.98,1.31,edge))
+    # Shafts enter the narrow clerestory above the garden and break around
+    # a structural rib. The canopy is softer on the floor than on the bank.
+    aperture = y+.68*x
+    sun = sm(59.,66.,aperture)*sm(217.,210.,aperture)
+    sun *= 1.-.82*sm(148.,154.,aperture)*sm(162.,156.,aperture)
+    shadow = mask(casts,bounds,u.shape,FLOOR,blur=4.8)
+    sky = 1.-.19*gauss((y-204.)/22.)-.19*gauss(y/14.)
+    sky *= 1.-.25*gauss((x-LEFT)/16.)-.22*gauss((x-RIGHT)/16.)
+    sky *= 1.-.39*gauss((near-1.02)/.24)
     for sx,sy,sz,rx,ry,h in STONES:
-        if sz>0:continue
-        d = np.hypot((x-sx)/rx,(wave-sy)/ry)
-        gain *= 1.-.42*gauss(d/1.26)
-        gain += .38*gauss((d-1.10)/.12)
-    write_model_texture('pb_pool',pond*gain[...,None],clamp=True,plus={'$color2':'[1.18 1.23 1.24]'})
-    panel(m,'pb_pool',[[(x,y,WATER) for x in (LEFT,RIGHT)] for y in (0.,FAR)])
+        gap = np.hypot((x-sx)/rx,(y-sy)/ry)
+        sky *= 1.-.72*gauss(gap/1.26)
+    light = mix((.68,.74,.80),(1.15,1.11,1.02),sun*(1.-shadow))
+    light *= (sky*(1.-.12*shadow))[...,None]
+    write_model_texture('pb_sand',surface*light,clamp=True,plus={'$color2':'[1.16 1.17 1.17]'})
+    panel(m,'pb_sand',[[(x,y,FLOOR) for x in (LEFT,RIGHT)] for y in (.35,FAR)])
+
+
+def ferns(m,casts):
+    from textiles import uv,mix,write_model_texture
+    u,v = uv(128,128)
+    vein = np.exp(-((u-.5)/.041)**2)
+    blade = mix((31,73,28),(171,201,43),1.-v)
+    blade *= (.77+.19*(u<.51)+.17*vein)[...,None]
+    write_model_texture('pb_fern',blade,clamp=True,plus={'$color2':'[1.20 1.25 1.14]'})
+    rng = random.Random(755)
+    Z = np.array([0.,0.,1.])
+    # Each fern consists of arcing rachises and pairs of tapered pinnules.
+    for x,y,z,size,count in ((28,102,4,21,8),(80,105,6,17,7),(61,72,5,13,6),
+                             (178,115,2,17,7),(216,133,2,28,9),(199,146,3,22,6),
+                             (99,96,2,14,6),(44,114,4,17,6)):
+        for j in range(count):
+            angle = math.tau*j/count+rng.uniform(-.35,.35)
+            out = np.array([math.cos(angle),math.sin(angle),0])
+            perp = np.cross(out,Z)
+            length = rng.uniform(.72,1.28)*size
+            span = length*rng.uniform(.37,.91)
+            def point(t):
+                return np.array([x,y,z-1.])+t**1.25*span*out+Z*length*(1.60*t-.99*t*t)
+            along = np.linspace(0.,1.,7)
+            stem = np.asarray([[point(t)+perp*side*.17*(1.-.73*t) for side in (-1,1)] for t in along])
+            m.grid('pb_fern',stem,np.stack(np.meshgrid([.41,.56],.95-.85*along),-1))
+            for k,t in enumerate(np.linspace(.24,.96,8)):
+                w = (.09+.15*math.sin(math.pi*t))*(1.17-.52*t)*length
+                for sign in (-1.,1.):
+                    root = point(t-.023*(sign>0))
+                    tip = root + w*(sign*perp+.57*out+Z*(.2+.49*t))
+                    center = .5*(root+tip)+Z*.09*w
+                    side = (.53*Z+.90*out)*w*.255
+                    shade = rng.uniform(.018,.28)+.11*(1.-t)
+                    grid = np.array([[root-side*.23,root+side*.23],
+                                     [center-side,center+side],[tip-side*.03,tip+side*.03]])
+                    m.grid('pb_fern',grid,np.stack(np.meshgrid([.01,.99],
+                           [.95-.28*t,shade+.12,shade]),-1))
+                    casts.extend(([root,center-side,tip],[root,center+side,tip]))
 
 
 def geometry():
@@ -278,10 +393,11 @@ def geometry():
     casts = list(pine.draw(tree,lambda p:p))
     for i,row in enumerate(STONES):
         stone(garden,casts,row,65+i)
+    ferns(garden,casts)
     for i,row in enumerate(ISLANDS):
         island(garden,casts,row,i)
     rushes(garden)
-    pool(garden,casts)
+    ground(garden,casts)
     u,d,h = np.moveaxis(np.asarray(casts),-1,0)
     return parts,np.stack([1664.+d,1560.-u,508.+h],-1)
 
@@ -348,7 +464,7 @@ def build():
     assert np.all(world>=[1663.55,1304.,487.]) and np.all(world<=[1874.,1576.,616.1])
     lo = np.floor(np.minimum(world.min(0)-PIVOT,0.)-.5)
     hi = np.ceil(np.maximum(world.max(0)-PIVOT,0.)+.5)
-    verify(VMap(TEMP.parent/'stock.bsp'),lo,hi)
+    verify(VMap(BASE/'build/passages/stock.bsp'),lo,hi)
     for f in (TEMP/'tf/materials/models/greenline').glob('pb_*.vtf'):
         check_vtf(f.read_bytes(),f.name)
     for f in (TEMP/'tf').rglob('pb_*'):

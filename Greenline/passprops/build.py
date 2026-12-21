@@ -71,7 +71,8 @@ def model_plan(records,names):
 
     # Utility closets and the twin sets of observation desks.
     add([730,812,967,971,991,985],'computer_industrial','sp_service')
-    add([731,1052,733,968,984,992],'computer_industrial','sp_service_display')
+    add([1052,968,992],'computer_industrial','sp_service_display')
+    add([731,733,984],'computer_industrial',instruments.service_panel())
     add([639,642],'computer_industrial',finish.cabinet()) # paired 639+640 and 642+643
     add([969,989,573,658],'control_room_console01',instruments.console(0))
     add([970,988,574,657],'control_room_console',instruments.console(2))
@@ -195,8 +196,8 @@ def build():
         patches=getattr(m,'shadow',[])
         if name.startswith('pc_instrument'):
             desk=finish.Finish('proxy')
-            desk.caster([-40.,-34.,0],[40.,2.,36.])
-            desk.caster([-40.,-34.,36.],[40.,29.,42.])
+            desk.caster([-40.,-32.85,0],[40.,2.,36.])
+            desk.caster([-40.,-32.85,36.],[40.,29.,42.])
             desk.caster([-40.,-29.,42.],[40.,8.,65.])
             patches=desk.shadow
         if patches:

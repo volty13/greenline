@@ -192,7 +192,10 @@ def rounded(xlo,xhi,ylo,yhi,r):
 def housing(m, rows, color=WHITE, top=True, bottom=True, cx=0.):
     """Extrude a horizontal profile by height, taper and corner radius."""
     glaze_top = m.glaze_top
-    rear = rows[0][2] < -32 and rows[0][0] < glaze_top
+    # A desk against a solid partition has a shallow closed back. Only the
+    # freestanding desks need the garden glazing on their rear panels.
+    inset = m.rear_inset
+    rear = not inset and rows[0][2] < -32 and rows[0][0] < glaze_top
     if rear and rows[-1][0] > glaze_top:
         # Add a ring exactly at the glass cutoff, preserving the original loft.
         n = next(i for i,row in enumerate(rows) if row[0]>glaze_top)
@@ -202,6 +205,8 @@ def housing(m, rows, color=WHITE, top=True, bottom=True, cx=0.):
         rows = [*rows[:n],ring,*rows[n:]]
     surfaces, shades = [],[]
     for z, half, back, front, radius, value in rows:
+        # Blend out the recess as the chassis rolls into the top bezel.
+        back += inset * min(1.,max(0.,(-back-20.)/12.))
         xy,n = rounded(cx-half,cx+half,back,front,radius)
         surfaces.append(np.column_stack((xy,np.full(len(xy),z))))
         spec = np.exp(-((n[:,0]-.62)/.18)**2)
@@ -234,9 +239,10 @@ def workstation_name(style,window):
     return f'sp_workstation_{style}' + ('' if window else '_inner')
 
 
-def console(style, window=True):
+def console(style, window=True, *, rear_inset=0.):
     m = Mesh(workstation_name(style,window))
     m.glaze_top = GARDEN_TOP if window else BACK_TOP
+    m.rear_inset = rear_inset
     # Plinth, illuminated reveal, satin base cupboard and shadow below the lip.
     housing(m,[(-.20,40.5,-34.4,1.35,1.1,.42),
                (1.3,40.8,-34.7,1.50,1.5,.57),

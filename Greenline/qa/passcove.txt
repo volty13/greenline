@@ -1,0 +1,45 @@
+# Last is the reference for the way the light, green glazing and returns meet.
+lastside:r_shadows 0;setpos_exact 3860 585 576.03;setang -12 -145 0
+# Lobby by the planter, the skylight, the sloping course and the turn onto the stairs.
+bedscorner:setpos_exact 2389 711 576.03;setang -8 -139 0
+courtturn:setpos_exact 2380 680 576.03;setang -14 -71 0
+lobbyfull:setpos_exact -2415 -973 666;setang -1 90 0
+loftturn:setpos_exact 2335 1128 576.03;setang -14 153 0
+riser:setpos_exact 2174 1210 590;setang -24 142 0
+returnstep:setpos_exact -2265 -1233 576.03;setang -22 25 0
+# Upper landing and the recessed passage across from the seating bay.
+turnwell:setpos_exact 2702 2206 704.03;setang -14 179 0
+turnlast:setpos_exact -2472 -2134 704.03;setang -12 -149 0
+flankacross:setpos_exact 3066 2338 576.03;setang -9 90 0
+flankturn:setpos_exact 2790 2427 576.03;setang -8 19 0
+flankreverse:setpos_exact -3338 -2432 576.03;setang -10 -21 0
+flankinside:setpos_exact 3056 2655 576.03;setang -19 -20 0
+# Staircase and the EXIT header.
+stepsaround:setpos_exact 128 1380 590;setang -22 -132 0
+stepsreturn:setpos_exact 154 1260 560;setang -24 152 0
+stairsout:setpos_exact -169 -1725 624.03;setang -8 1 0
+pumpturn:setpos_exact 190 1908 624.03;setang -12 -14 0
+# IT. Include the two ends of the transom and the return behind the pipes.
+itspan:setpos_exact 1525 942 688;setang -12 177 0
+itend:setpos_exact -1423 -882 672;setang -10 -65 0
+itstart:setpos_exact 1368 984 646;setang -15 -92 0
+itwrap:setpos_exact 1327 180 556;setang -12 90 0
+itpipes:setpos_exact -1164 -319 544.03;setang -11 168 0
+# Main spawn, forward at second and the storeroom circuit.
+briefangle:setpos_exact 4460 1308 590;setang -12 -27 0
+briefreverse:setpos_exact -4700 -1272 576.03;setang -12 -73 0
+lockerhead:setpos_exact 4663 1280 576.03;setang -5 0 0
+rackend:setpos_exact 4934 1342 576.03;setang -10 -50 0
+fwin:setpos_exact 2298 2778 680.03;setang -12 99 0
+fwout:setpos_exact -2320 -3054 680.03;setang -9 76 0
+storeturn:setpos_exact 961 -562 552.03;setang -10 38 0
+storeexit:setpos_exact -1150 492 552.03;setang -10 7 0
+stockroom:setpos_exact 1093 -398 577;setang -10 3 0
+stockedge:setpos_exact -1108 447 595;setang -3 -154 0
+# Look along the beams from the reverse approach.
+courney:setpos_exact 2450 470 607;setang -16 126 0
+itentrywall:setpos_exact 1237 207 544.03;setang -11 -65 0
+crossheader:setpos_exact -4600 -1280 576.03;setang -13 52 0
+underpipes:setpos_exact 71 1814 624.03;setang -10 160 0
+lobbylink:setpos_exact 2452 864 621;setang -11 163 0
+flankhead:setpos_exact 3080 2467 576.03;setang -9 180 0

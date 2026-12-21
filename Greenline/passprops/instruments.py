@@ -1,55 +1,33 @@
 """Small, in-plane instrument clusters for the two passage desk orientations."""
 import math
 import numpy as np
-from PIL import Image,ImageDraw
 import booth
 from textiles import write_model_texture
+from passages import screens
 
-def scope(style):
-    # The illuminated area of the actual lens is 32 x 16 units in its
-    # tilted plane. Draw it at that same aspect, with square sample cells.
-    paper=(220,237,226)
-    grid=(172,204,194)
-    wave=(34,108,97)
-    needle=(133,170,23)
-    amber=(236,159,61)
-    im=Image.new('RGB',(1024,512),paper)
-    pen=ImageDraw.Draw(im)
-    for i in range(32,1024,64):pen.line((i,44,i,468),grid,2)
-    for j in range(64,490,64):pen.line((32,j,992,j),grid,2)
-    for u in range(32,993,32):
-        h=23 if u%128==32 else 12
-        pen.line((u,10,u,10+h),wave,4)
-        pen.line((u,502-h,u,502),wave,4)
-    if style==0:
-        t=np.linspace(0,1,900)
-        for k,col in enumerate((needle,wave)):
-            signal=274+68*np.sin(10*t+.83*k)+36*np.cos(28*t+k*2.35)
-            signal+=np.exp(-(((t-.58)*7)**2))*128*np.sin(65*t+.41*k)
-            pts=list(zip(34+955*t,signal-63*k))
-            pen.line(pts,fill=col,width=13,joint='curve')
-        pen.line((606,44,606,464),amber,width=6)
-        pen.ellipse((591,116,621,146),fill=amber)
-    else:
-        for i in range(23):
-            x=56+40*i
-            h=40+259*math.exp(-((i-6.7)/3.3)**2)+141*math.exp(-((i-16.5)/4.2)**2)
-            h*=1.+.21*math.cos(2.4*i)
-            pen.rectangle((x,432-h,x+24,432),fill=wave if i<9 else needle)
-            pen.rectangle((x,412-h,x+24,421-h),fill=amber)
-        pen.line((32,441,992,441),wave,5)
-    y,x=np.mgrid[:512,:1024]
-    gain=1.-.095*np.exp(-np.minimum.reduce([x,1023-x,y,511-y])/21.)
-    gain+=.044*np.exp(-((x+.53*y-390.)/88.)**2)
-    return np.clip(np.asarray(im)*gain[...,None],0,255)
 
 def materials():
-    for style in (0,2):
-        write_model_texture('pc_scope_'+str(style),scope(style),clamp=True,
-                            plus={'$color2':'[1.46 1.48 1.43]'})
+    write_model_texture('pc_scope_0',screens.signal(),clamp=True,plus={'$color2':'[1.46 1.48 1.43]'})
+    write_model_texture('pc_scope_2',screens.status(),clamp=True,plus=screens.GAIN)
+
+
+def service_panel():
+    from fittings import panel,block,smd
+    m=panel(False)
+    m.name='pc_service_idle'
+    # Keep the original display casing and its shadow line against the
+    # cabinet. Keep the readout flush with the glass.
+    block(m,2.58,3.13,-16.8,16.8,72.,89.,151)
+    block(m,3.05,3.24,-16.,16.,72.75,88.25,59)
+    p=[[(3.29,y,z) for y in (-15.1,15.1)] for z in (88.,73.)]
+    m.grid('pc_scope_2',smd(p),[[(0.,0.),(1.,0.)],[(0.,1.),(1.,1.)]])
+    return m
+
 
 def console(style):
-    m=booth.console(style,False)
+    # The EXIT wall is 35 units behind the pivot, the IT wall just 34.
+    # Preserve the keyboard, chair and solid base positions on both teams.
+    m=booth.console(style,False,rear_inset=2.25)
     m.name='pc_instrument_'+str(style)
     old=len(m.tri)
     m.tri=[tri for tri in m.tri if not tri.startswith(booth.GLASS+'\n')]

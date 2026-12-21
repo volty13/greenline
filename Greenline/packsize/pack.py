@@ -65,13 +65,15 @@ def main():
     build = parser.add_mutually_exclusive_group()
     build.add_argument('--mid', action='store_true', help='Validate Process mid plus both last points')
     build.add_argument('--passages', action='store_true', help='Pack and check the separate corridor build')
+    build.add_argument('--second', action='store_true', help='Pack and check both second yards')
     args = parser.parse_args()
     source, output = SOURCE, OUTPUT
     check = ROOT / ('mid/verify.py' if args.mid else 'validation/check.py')
-    if args.passages:
-        source = ROOT / 'build/passages' / SOURCE.name
+    if args.passages or args.second:
+        area = 'second' if args.second else 'passages'
+        source = ROOT / 'build' / area / SOURCE.name
         output = source.parent / 'packed' / SOURCE.name
-        check = ROOT / 'passages/verify.py'
+        check = ROOT / area / 'verify.py'
     pack(source, output, check)
 
 

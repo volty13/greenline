@@ -5,6 +5,17 @@ import numpy as np
 
 QA=Path(__file__).resolve().parents[1]/'qa'
 
+def positions(log):
+    # TF2's asynchronous movie logger sometimes writes setang one line
+    # before its setpos, or appends the movie notification after the ';'.
+    # Check each ordered stream, including interrupted echo lines.
+    vector=r'([-+0-9.]+) ([-+0-9.]+) ([-+0-9.]+)'
+    # The demo cue's echo and getpos can also arrive on the same line.
+    xyz=re.findall(r'^(?:GL_QA_TARGET[ \t]+)?setpos '+vector+r';',log,re.M)
+    angles=re.findall(r'(?:^|;)setang '+vector,log,re.M)
+    assert len(xyz)==len(angles),(len(xyz),len(angles))
+    return np.asarray([a+b for a,b in zip(xyz,angles)],float)
+
 def poses(run,route):
     commands=(QA/(route+'.txt')).read_text().splitlines()
     expected={}
@@ -17,10 +28,8 @@ def poses(run,route):
         coords[2]+=68.  # getpos reports the eye, setpos_exact takes the feet.
         expected[label]=coords
     log=(QA/run/'console.log').read_text(encoding='utf-8',errors='replace')
-    reported=re.findall(r'^setpos (.+);setang (.+)$',log,re.M)
-    # The test profile always records play, wideview and the reverse view
-    # before the route. These have their own VScript camera transitions.
-    actual=np.array([' '.join(parts).split() for parts in reported[3:]],float)
+    # Three introductory cameras precede the actual route.
+    actual=positions(log)[3:]
     assert len(actual)==len(expected),(run,len(actual),len(expected))
     angles=actual[:,3:]-np.array(list(expected.values()))[:,3:]
     errors=np.column_stack([actual[:,:3]-np.array(list(expected.values()))[:,:3],

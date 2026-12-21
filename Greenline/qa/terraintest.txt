@@ -1,0 +1,24 @@
+redtoe:r_shadows 0;setpos_exact 748 1705 533;setang 30 -90 0
+redclimb:setpos_exact 754 1770 502;setang 3 -90 0
+rededge:setpos_exact 745 1594 650;setang 88 -90 0
+redwall:setpos_exact 664 1655 549;setang 33 -40 0
+redhutwide:setpos_exact 318 527 539;setang 17 -151 0
+redhutbase:setpos_exact 206 662 501;setang 24 -124 0
+redhutface:setpos_exact -70 717 469;setang 20 -90 0
+redhutside:setpos_exact 372 365 493;setang 23 171 0
+redhutend:setpos_exact -383 432 476;setang 21 0 0
+redpadtoe:setpos_exact 380 265 468;setang 40 -90 0
+redpadrim:setpos_exact 336 356 481;setang 22 -89 0
+redpadcorner:setpos_exact 257 320 500;setang 33 -135 0
+blutoe:setpos_exact -748 -1705 533;setang 30 90 0
+bluclimb:setpos_exact -754 -1770 502;setang 3 90 0
+bluedge:setpos_exact -745 -1594 650;setang 88 90 0
+bluwall:setpos_exact -664 -1655 549;setang 33 140 0
+bluhutwide:setpos_exact -318 -527 539;setang 17 29 0
+bluhutbase:setpos_exact -206 -662 501;setang 24 56 0
+bluhutface:setpos_exact 70 -717 469;setang 20 90 0
+bluhutside:setpos_exact -372 -365 493;setang 23 -9 0
+bluhutend:setpos_exact 383 -432 476;setang 21 -180 0
+blupadtoe:setpos_exact -380 -265 468;setang 40 90 0
+blupadrim:setpos_exact -336 -356 481;setang 22 91 0
+blupadcorner:setpos_exact -257 -320 500;setang 33 45 0

@@ -104,7 +104,7 @@ def install_update(staging,profile,run,*,map_only=False):
     print('Updated',len(changed),'file.' if len(changed)==1 else 'files.',
           'Preserved previous assets in',backup)
 
-def assemble(run,update=False,map_only=False,passages=False):
+def assemble(run,update=False,map_only=False,passages=False,second=False):
     assert re.fullmatch('[a-z0-9_]+',run)
     profile=OUT/'Greenline Mid'
     assert profile.resolve()==profile and profile.is_dir()==update
@@ -112,15 +112,21 @@ def assemble(run,update=False,map_only=False,passages=False):
         # This folder is disposable. Only copies created under the playable
         # profile and the accessible backup directory survive publication.
         with tempfile.TemporaryDirectory(prefix='stage_'+run+'_',dir=ROOT/'build') as path:
-            prepare(run,profile,Path(path),update,map_only,passages)
+            prepare(run,profile,Path(path),update,map_only,passages,second)
     else:
-        assert not passages
+        assert not (passages or second)
         prepare(run,profile,profile,update,map_only)
 
-def prepare(run,profile,dst,update,map_only,passages=False):
+def prepare(run,profile,dst,update,map_only,passages=False,second=False):
     assert sha(ORIG)==GAME
     source,output=SOURCE,OUTPUT
-    if passages:
+    if second:
+        assert update and map_only and not passages
+        from yards import CURRENT,PACKED
+        from second.verify import verify as check_yards
+        source,output=CURRENT,PACKED
+        check_yards(output)
+    elif passages:
         assert update and map_only
         from corridors import CURRENT,PACKED
         from passages.verify import verify as check_passages
@@ -163,11 +169,13 @@ if __name__=='__main__':
     options.add_argument('--update',action='store_true')
     options.add_argument('--update-map',action='store_true',help='Replace only the playable BSP, retaining a backup')
     options.add_argument('--passages',action='store_true',help='Install just the verified corridor BSP and back up the playable map')
+    options.add_argument('--second',action='store_true',help='Install the verified second-yard BSP and retain the prior map')
     ns=args.parse_args()
     if ns.viewer_test:
         dst=ROOT/'build'/('proof_'+ns.run+'_qhd')
         copy_views(ns.run,dst/'views')
         print('Viewer ready',dst)
     else:
-        assemble(ns.run,update=ns.update or ns.update_map or ns.passages,
-                 map_only=ns.update_map or ns.passages,passages=ns.passages)
+        map_only=ns.update_map or ns.passages or ns.second
+        assemble(ns.run,update=ns.update or map_only,map_only=map_only,
+                 passages=ns.passages,second=ns.second)

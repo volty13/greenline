@@ -1,0 +1,56 @@
+# Soldier at 16 by 9. Paired yard overview, high and low approaches, and the point.
+spirevista:r_shadows 0;setpos_exact 928 2652 1145;setang 26 -24 0
+spireblue:setpos_exact -928 -2652 1145;setang 26 156 0
+spirechoke:setpos_exact 845 1702 654;setang 0 29 0
+spireupper:setpos_exact -2360 -1852 1028;setang 25 -20 0
+spiredeck:setpos_exact 2013 2590 951;setang 21 -137 0
+spireclose:setpos_exact -2128 -1848 890;setang 18 -37 0
+# Open sky over the courtyard from each end, then the four facades around the plate.
+spirelight:setpos_exact 914 2420 929;setang 4 -14 0
+spiresky:setpos_exact -2088 -2442 976;setang 2 31 0
+spiresouth:setpos_exact 1657 2223 850;setang -6 -98 0
+spireeast:setpos_exact -1640 -2200 792;setang -7 -177 0
+spirenorth:setpos_exact 1677 2070 801;setang -4 88 0
+spirewest:setpos_exact -1610 -2194 853;setang -7 -1 0
+# Single bridge from IT, double ramps from the rear and the plate itself.
+spirewalk:setpos_exact 1664 1640 704.03;setang 1 90 0
+spireslope:setpos_exact -1500 -1640 724;setang 12 -129 0
+spireturn:setpos_exact 1848 1812 805;setang 20 149 0
+spiresplit:setpos_exact 1620 2656 664.03;setang -8 -84 0
+spirerise:setpos_exact -1748 -2664 746;setang 13 74 0
+spiredown:setpos_exact 1703 2324 768.03;setang 27 94 0
+spireplate:setpos_exact -1674 -1989 768.03;setang 15 -82 0
+spirehigh:setpos_exact 1350 2316 1081;setang 41 -18 0
+# From the floor, look across the bowl and back under both ramps.
+spirebase:setpos_exact 1146 2248 594;setang -12 -3 0
+spiregrass:setpos_exact -718 -2064 516;setang -9 -168 0
+spireunder:setpos_exact 1466 1730 512;setang -7 48 0
+spirebay:setpos_exact -1658 -2520 576.03;setang -5 91 0
+spirestairs:setpos_exact 1186 2404 575;setang 1 36 0
+spirewell:setpos_exact -2091 -2432 576.03;setang -5 -13 0
+# Skyline, fence and retaining wall by the sewer exits.
+spirefence:setpos_exact 1071 1900 682;setang -13 110 0
+spirehill:setpos_exact -1680 -2325 815;setang -7 -51 0
+spiresewer:setpos_exact 1076 2120 791;setang 5 163 0
+spireside:setpos_exact -754 -1937 644;setang -2 23 0
+spiregate:setpos_exact 645 2440 648;setang -5 -176 0
+# Choke ramp and the two levels of IT where they meet the yard.
+spirelip:setpos_exact 746 1389 624.03;setang 15 79 0
+spirefoot:setpos_exact -850 -1935 454;setang -20 59 0
+spirepine:setpos_exact 1474 1921 483;setang -3 -77 0
+spirebridge:setpos_exact -1600 -1930 771;setang 2 79 0
+# Lobby floor, the catwalk above and the crossing into the upper passage.
+spirelobby:setpos_exact 2184 2040 481;setang -5 -89 0
+spirelow:setpos_exact -2128 -1732 472;setang -12 -72 0
+spireloft:setpos_exact 2250 1828 734;setang -4 -106 0
+spirerail:setpos_exact -2296 -1699 752;setang 19 -105 0
+spirehall:setpos_exact 2320 1759 704.03;setang 1 77 0
+# The flank shutter and forward spawn, from the point and from the threshold.
+spireflank:setpos_exact -2068 -2410 606;setang -7 -173 0
+spirespawn:setpos_exact 2118 2260 790;setang -4 73 0
+spireexit:setpos_exact -2184 -2599 678;setang 4 25 0
+# The two forward storerooms. Retest the shared drum cover in the earlier scene.
+drumroom:setpos_exact 1093 -398 577;setang -10 3 0
+drumred:setpos_exact 1175 -424 583;setang 57 -46 0
+drumblu:setpos_exact -1175 424 583;setang 57 134 0
+drumflat:setpos_exact 1194 -444 580;setang 89 0 0

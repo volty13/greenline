@@ -1,0 +1,23 @@
+spirevista:r_shadows 0;setpos_exact 928 2652 1145;setang 26 -24 0
+spireblue:setpos_exact -928 -2652 1145;setang 26 156 0
+spirechoke:setpos_exact 845 1702 654;setang 0 29 0
+spireupper:setpos_exact -2360 -1852 1028;setang 25 -20 0
+spiredeck:setpos_exact 2013 2590 951;setang 21 -137 0
+spireclose:setpos_exact -2128 -1848 890;setang 18 -37 0
+spineast:setpos_exact 1690 2144 875;setang 8 0 0
+spinnorth:setpos_exact 1650 2125 859;setang 5 90 0
+spinwest:setpos_exact 1720 2155 850;setang 6 177 0
+spinsouth:setpos_exact 1620 2285 866;setang 9 -85 0
+spinlobby:setpos_exact 1088 1770 990;setang 22 -6 0
+spinfern:setpos_exact 1375 1870 856;setang 5 126 0
+spinhigh:setpos_exact 2180 1450 1250;setang 31 130 0
+spinslope:setpos_exact 665 1990 820;setang 6 54 0
+spinbase:setpos_exact 1390 2370 690;setang -4 -24 0
+spinshut:setpos_exact 1930 1910 913;setang 7 96 0
+spinledge:setpos_exact 1970 2635 899;setang 7 -90 0
+spintop:setpos_exact 1664 2176 1070;setang 89 0 0
+stockroom:setpos_exact 1093 -398 577;setang -10 3 0
+barrelred:setpos_exact 1175 -424 583;setang 57 -46 0
+barrelblu:setpos_exact -1175 424 583;setang 57 134 0
+barrelflat:setpos_exact 1194 -444 580;setang 89 0 0
+barrelpair:setpos_exact 1740 510 577;setang 47 45 0

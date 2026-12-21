@@ -9,7 +9,7 @@ import hashlib
 import numpy as np
 import textiles
 from midground import ground
-from mid import detail
+from mid import detail,contacts
 
 ROOT=Path(__file__).resolve().parents[1]
 NAME={1:'gm_yard_n',-1:'gm_yard_s'}
@@ -64,6 +64,7 @@ def paint(s,tx,source,side,tri,day):
         n=day.normalized(np.cross(np.gradient(p,axis=1),np.gradient(p,axis=0)))
         assert np.min(n[...,2])>0.
         n=day.normalized(n+np.array([0.,0.,.08],'f'))
+        contacts.overlap(s,i,p,ground.BEVELS)
         lit=detail.cast_fine(day,tri,p,n)
         warm=np.maximum(0.,n@day.SUN)[...,None]**.53
         # The remaining irradiance is carried by Source's displacement
@@ -79,7 +80,7 @@ def paint(s,tx,source,side,tri,day):
 def render(s,tx,tri,day):
     src=ROOT/'midground/tf/materials/greenline/mg_court.vtf'
     digest=hashlib.sha256(tri.tobytes())
-    for path in (src,Path(__file__),Path(detail.__file__),Path(day.__file__),ROOT/'occlusion/trace.rs'):
+    for path in (src,Path(__file__),Path(detail.__file__),Path(day.__file__),Path(contacts.__file__),ROOT/'occlusion/trace.rs'):
         digest.update(path.read_bytes())
     raw=src.read_bytes()
     source=np.frombuffer(raw,'u1')[-W*H*3:].reshape(H,W,3)

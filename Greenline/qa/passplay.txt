@@ -1,6 +1,7 @@
 # Run in walk mode, from each marked start to the other side of the door.
 # The hidden test session closes itself after returning to mid.
-redstart:setpos_exact 88 2075 624.03;setang 0 90 0;gl_hud
+# Match the playable Greenline viewmodel even when the main game hides its weapon.
+redstart:setpos_exact 88 2075 624.03;setang 0 90 0;viewmodel_fov 80;tf_use_min_viewmodels 0;gl_hud
 redgate:+forward
 redout:-forward
 blustart:setpos_exact -88 -2075 624.03;setang 0 -90 0
@@ -28,9 +29,17 @@ bluepinegate:+forward
 bluepinepass:echo GL_LOWER_BLU
 bluepineout:-forward
 desk:setpos_exact 1410 362 544.03;setang -3 -170 0
-# F7, three gallery commands, then F9.
+# F7, gallery commands and close-up checks, then F9.
 overview:gl_photo
 pinephoto:setpos_exact -1530 -1368 480.03;setang -2 -160 0
 glassphoto:setpos_exact 1342 1056 696;setang -3 -48 0
 wallphoto:setpos_exact 839.49 1304.82 624.03;setang -2.071 176.991 0
+stockroom:setpos_exact 1093 -398 577;setang -10 3 0
+lobbylink:setpos_exact 2452 864 621;setang -11 163 0
+# Inspect the recessed strips and the EXIT mounting from the floor.
+pumpband:setpos_exact 212 1856 624.03;setang -20 1 0
+stepband:setpos_exact 154 1260 560;setang -24 171 0
+doorband:setpos_exact 1327 180 556;setang -12 90 0
+flankband:setpos_exact 3066 2338 576.03;setang -9 90 0
+upperband:setpos_exact 2490 2080 728;setang -12 49 0
 cleared:gl_home

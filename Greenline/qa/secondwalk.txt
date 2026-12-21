@@ -1,0 +1,61 @@
+# Soldier at normal speed. The first shot restores walk mode and the HUD.
+# Start on the IT catwalk, climb the single bridge and stop on the point.
+capredstart:setpos_exact 1664 1636 704.03;setang -3 90 0;viewmodel_fov 80;tf_use_min_viewmodels 0;gl_hud
+capredramp:+forward
+capredrim:echo GL_RED_IT_RIM
+capredstop:-forward
+capblustart:setpos_exact -1664 -1636 704.03;setang -3 -90 0
+capbluramp:+forward
+capblurim:echo GL_BLU_IT_RIM
+capblustop:-forward
+# Use one lane of the split ramp on RED and the other on BLU.
+twinredstart:setpos_exact 1616 2684 664.03;setang -7 -90 0
+twinredramp:+forward
+twinredrim:echo GL_RED_NORTH_RIM
+twinredstop:-forward
+twinblustart:setpos_exact -1712 -2684 664.03;setang -7 90 0
+twinbluramp:+forward
+twinblurim:echo GL_BLU_NORTH_RIM
+twinblustop:-forward
+# Descend both chokes and cross the change from pavement to terrain.
+dropredstart:setpos_exact 736 1376 624.03;setang 10 90 0
+dropredramp:+forward
+dropredrim:echo GL_RED_YARD
+dropredstop:-forward
+dropblustart:setpos_exact -736 -1376 624.03;setang 10 -90 0
+dropbluramp:+forward
+dropblurim:echo GL_BLU_YARD
+dropblustop:-forward
+# Follow the centre of each asphalt approach all the way up the matching ramp.
+westredstart:setpos_exact 1120 2016 469;setang -3 45 0
+westredramp:+forward
+westredrim:echo GL_YARD_WESTRED
+westredstop:-forward
+eastredstart:setpos_exact 1888 2016 469;setang -3 45 0
+eastredramp:+forward
+eastredrim:echo GL_YARD_EASTRED
+eastredstop:-forward
+westblustart:setpos_exact -1120 -2016 469;setang -3 -135 0
+westbluramp:+forward
+westblurim:echo GL_YARD_WESTBLU
+westblustop:-forward
+eastblustart:setpos_exact -1888 -2016 469;setang -3 -135 0
+eastbluramp:+forward
+eastblurim:echo GL_YARD_EASTBLU
+eastblustop:-forward
+# Open the flank shutters from the yard side.
+rollredstart:setpos_exact 2432 2432 576.03;setang -2 0 0
+rollredramp:+forward
+rollredstop:-forward
+rollblustart:setpos_exact -2432 -2432 576.03;setang -2 180 0
+rollbluramp:+forward
+rollblustop:-forward
+# Enter the upper catwalk passage and leave the lower lobby on the opposite side.
+loftredstart:setpos_exact 2536 1824 704.03;setang -2 90 0
+loftredramp:+forward
+loftredstop:-forward
+pitblustart:setpos_exact -2176 -1408 472.03;setang -6 -90 0
+pitbluramp:+forward
+pitblurim:echo GL_BLU_LOWER
+pitblustop:-forward
+yardhome:gl_home

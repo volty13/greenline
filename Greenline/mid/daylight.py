@@ -10,7 +10,8 @@ from occlusion import trace
 from sun import encode, decode
 from stitch import stitch
 from midsurface.surfaces import _curved
-from mid import sunprint,detail
+from mid import sunprint,detail,contacts
+from midground import ground
 
 ROOT=Path(__file__).resolve().parents[1]
 SUN=np.array([-.45,.62,1.0],dtype='f')
@@ -124,6 +125,9 @@ def project(s,base,keys,tx):
             grid=terrain(s,i)
             w,h=f['lsize']+1
             p,n=sample_terrain(grid,(w,h),v.norm[i])
+            if i in ground.COURT:
+                p=contacts.terrain_point(grid,h,w).reshape(-1,3)
+                contacts.overlap(s,i,p,ground.BEVELS)
         else:
             assert f['lofs']>=0 and tuple(f['style'])==(0,255,255,255), (i,k,f)
             # Use a common spacing wherever possible to keep shadow edges

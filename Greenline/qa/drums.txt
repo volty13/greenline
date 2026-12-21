@@ -1,0 +1,6 @@
+# The two forward storerooms. Retest the shared drum cover in the earlier scene.
+drumroom:setpos_exact 1093 -398 577;setang -10 3 0
+drumred:setpos_exact 1175 -424 583;setang 57 -46 0
+drumblu:setpos_exact -1175 424 583;setang 57 134 0
+drumflat:setpos_exact 1194 -444 580;setang 89 0 0
+drumpair:setpos_exact 1746 553 601;setang 64 -26 0

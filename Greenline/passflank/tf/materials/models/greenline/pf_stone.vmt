@@ -1,6 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "models/greenline/pf_stone"
-	"$model" "1"
-	"$nocull" "1"
-}

@@ -3,7 +3,7 @@
 fn direction(d: V) -> Ray {
     Ray { d, inv: d.map(|c| if c.abs()<1e-10 {1e10f32.copysign(c)} else {1./c}) }
 }
-fn integrate(scene:&Scene,p:V,n:V,lamps:&[[f32;8]],samples:&[[f32;3]],sky:&[Ray])->V {
+fn integrate(scene:&Scene,p:V,n:V,lamps:&[[f32;9]],samples:&[[f32;3]],sky:&[Ray])->V {
     let o=add(p,mul(n,0.42));
     // Cosine-weighted sky visibility. A small remainder for distant white
     // walls carries a little outside fill into the mouths of the tunnels.
@@ -28,7 +28,9 @@ fn integrate(scene:&Scene,p:V,n:V,lamps:&[[f32;8]],samples:&[[f32;3]],sky:&[Ray]
         let r2=dot(delta,delta)/(reach*reach);
         if r2>=14.44 || delta[2]< -5.0 { continue; }
         let ln=dot(half,half).sqrt();
-        let minor=if ln>0.2 {mul([-half[1],half[0],0.],5.0/ln)} else {[0.,4.,0.]};
+        // A wall diffuser is far slimmer than the overhead panels.
+        // Sampling past its lip would put light inside the wall.
+        let minor=if ln>0.2 {mul([-half[1],half[0],0.],light[8]/ln)} else {[0.,4.,0.]};
         let axis=if ln>0.2 {half} else {[4.,0.,0.]};
         if dot(n,delta)+dot(n,axis).abs()+dot(n,minor).abs()<0. {continue;}
         let mut sum=0.;
@@ -53,7 +55,7 @@ fn integrate(scene:&Scene,p:V,n:V,lamps:&[[f32;8]],samples:&[[f32;3]],sky:&[Ray]
 #[no_mangle]
 pub unsafe extern "C" fn gp_irradiance(
     tri:*const Triangle, ntri:usize, pts:*const V, normals:*const V, n:usize,
-    lights:*const [f32;8], count:usize, out:*mut V,
+    lights:*const [f32;9], count:usize, out:*mut V,
     sky_count:usize, ns:usize, threads:usize
 )->i32 {
     if n==0 {return 0;}

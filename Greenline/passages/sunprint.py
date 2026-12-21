@@ -32,7 +32,7 @@ CUTS={
     1070,1743,1804,2238,3118,3348,4590,
 }
 FAMILIES={'floor':'tile','mg_stone':'stone','riser':'stone',
-          **dict.fromkeys(inlays.RIBBONS,'wall'),
+          **dict.fromkeys(inlays.COURSES,'wall'),
           'band':'wall','white':'frame','trim':'edge'}
 
 def patches(s,keys,tx):
@@ -122,7 +122,7 @@ def support(faces,records,solar,fine):
     return mask
 
 def art(base,tx,material):
-    if material in inlays.RIBBONS:
+    if material in inlays.COURSES:
         source=inlays.paint(base,material)
     else:
         name,w,h,*_=tx.meta[material]

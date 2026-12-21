@@ -9,7 +9,7 @@ os.environ.update(OPENBLAS_NUM_THREADS='1')
 from pathlib import Path
 import sys,shutil,subprocess,json,math
 import numpy as np
-from PIL import Image,ImageDraw
+from PIL import Image
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
@@ -29,44 +29,9 @@ TWINS=[1128,1129,1130,1127]
 TURN=np.array([-1.,-1.,1.])
 
 
-def gauge():
-    # A two-channel circular level meter with a short spectral trace.
-    im=Image.new('RGB',(1024,512),(221,239,229))
-    d=ImageDraw.Draw(im)
-    dark=(28,99,94)
-    green=(142,181,20)
-    metal=(161,199,186)
-    amber=(239,161,49)
-    for k in range(32,993,32):
-        length=23 if k%128==32 else 12
-        d.line((k,10,k,10+length),dark,4)
-        d.line((k,502-length,k,502),dark,4)
-    for k in range(32,1024,64):d.line((k,48,k,464),metal,2)
-    for j in range(64,460,64):d.line((32,j,992,j),metal,2)
-    for x in (256,768):
-        def radial(deg,r):
-            theta=np.radians(deg)
-            return (x+np.cos(theta)*r,261+np.sin(theta)*r)
-        a=318 if x==256 else 232
-        for r,w,c,z in [(174,30,metal,400),(174,30,dark,a),(125,22,metal,400),
-                        (125,22,green,238 if x==256 else 366)]:
-            d.arc((x-r,261-r,x+r,261+r),140,z,c,w)
-        for k in range(140,401,10):
-            d.line([radial(k,179),radial(k,196 if k%40==0 else 187)],dark,5)
-        d.line([(x,261),radial(a,172)],amber,10)
-        d.ellipse((x-21,240,x+21,282),dark)
-        d.ellipse((x-10,251,x+10,271),amber)
-        for k in range(7):
-            xx=x-99+29*k
-            d.rounded_rectangle((xx,368,xx+23,410),3,green if k<=int((a-140)/32) else metal)
-    y,x=np.mgrid[:512,:1024]
-    light=1.-.086*np.exp(-np.minimum.reduce([x,1023-x,y,511-y])/21.)
-    light+=.044*np.exp(-((x+.53*y-390.)/88.)**2)
-    return np.asarray(im)*light[...,None]
-
-
 def assets(s):
     import textiles
+    from passages import screens
     import booth
     from mesh import Mesh
     from fittings import smd
@@ -74,7 +39,7 @@ def assets(s):
     sheet.save(TEMP/'plot.png')
     textiles.write_model_texture('psd_route',sheet.resize((2048,1024),Image.Resampling.LANCZOS),
                                  clamp=True,plus={'$color2':POWER})
-    textiles.write_model_texture('psd_meter',gauge(),clamp=True,plus={'$color2':POWER})
+    textiles.write_model_texture('psd_meter',screens.meter(),clamp=True,plus={'$color2':POWER})
     board=Mesh('psd_route')
 
     def profile(x,w,h,r):
@@ -192,7 +157,9 @@ def build():
     items=[]
     occlusion=[]
     models={}
-    desk=('pc_instrument_0','pc_instrument_0','pc_instrument_2','psd_route')
+    # The middle desk has the two-needle meter. The flanking consoles keep
+    # their original orientation and the same 32 x 16 glass cutout.
+    desk=('pc_instrument_2','pc_instrument_0','pc_instrument_2','psd_route')
     for name in set(desk)|{'psd_meter'}:models[name]=validate(name)
     assert np.isclose(s.nrm[5894,0],.90978,atol=.0002)
     for rid,bid in zip(ANCHORS,TWINS):

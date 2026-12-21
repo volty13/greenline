@@ -1,0 +1,11 @@
+spirevista:r_shadows 0;setpos_exact 928 2652 1145;setang 26 -24 0
+spirechoke:setpos_exact 845 1702 654;setang 0 29 0
+spireupper:setpos_exact -2360 -1852 1028;setang 25 -20 0
+spireturn:setpos_exact 1848 1812 805;setang 20 149 0
+spiregrass:setpos_exact -718 -2064 516;setang -9 -168 0
+spireunder:setpos_exact 1466 1730 512;setang -7 48 0
+spirebay:setpos_exact -1658 -2520 576.03;setang -5 91 0
+spirehill:setpos_exact -1680 -2325 815;setang -7 -51 0
+spirefoot:setpos_exact -850 -1935 454;setang -20 59 0
+spirepine:setpos_exact 1474 1921 483;setang -3 -77 0
+spirelobby:setpos_exact 2184 2040 481;setang -5 -89 0

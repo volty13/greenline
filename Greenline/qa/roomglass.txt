@@ -1,0 +1,36 @@
+# Soldier at 16 by 9. IT side hall, full sash and the return beside the panels.
+opsnear:r_shadows 0;setpos_exact 1443 192 544.03;setang -7 0 0
+opsview:setpos_exact 1360 235 544.03;setang -3 -12 0
+opsedge:setpos_exact -1434 -55 544.03;setang -5 -130 0
+# Forward supply room. Look over the shelf for the angled check.
+storenear:setpos_exact 1124 -394 552.03;setang -23 2 0
+storeview:setpos_exact -1060 407 552.03;setang -17 -174 0
+storeedge:setpos_exact 1108 -447 595;setang -3 26 0
+# Flank seating bay. Include the sill and both jambs on the close shot.
+flanknear:setpos_exact 3338 2450 576.03;setang -11 0 0
+flankview:setpos_exact -3269 -2456 576.03;setang -8 176 0
+flankedge:setpos_exact 3325 2356 576.03;setang -11 25 0
+# Pine court, including the view back toward IT from the yard entrance.
+pinenear:setpos_exact 1558 1440 480.03;setang -4 0 0
+pineview:setpos_exact -1504 -1440 480.03;setang -3 180 0
+pineedge:setpos_exact 1538 1552 480.03;setang -3 -36 0
+# Laboratory at the main spawn rollout.
+labnear:setpos_exact -4358 -875 576.03;setang -8 -177 0
+labview:setpos_exact 4316 920 576.03;setang -7 -12 0
+labedge:setpos_exact 4348 726 576.03;setang -7 42 0
+# Look down through the lobby courtyard glass for grass on the paving, then inspect both sides.
+courtred:setpos_exact 2456 395 641;setang 12 -90 0
+courtblu:setpos_exact -2456 -395 641;setang 12 90 0
+courtcut:setpos_exact 2550 423 610;setang -5 -126 0
+courtside:setpos_exact -2382 -442 636;setang 8 120 0
+# Recessed bamboo, long planter on the dais and small planter beside the printer.
+nichenear:setpos_exact 2198 476 576.03;setang -3 180 0
+nichelean:setpos_exact -2212 -426 576.03;setang -2 -23 0
+beds:setpos_exact 2364 596 576.03;setang -6 157 0
+desktop:setpos_exact -2548 -937 576.03;setang 10 180 0
+# Wall panels and fascia across the lobby, upper landing, home rollout, IT and choke.
+lobbyband:setpos_exact 2260 1150 600;setang -3 173 0
+topband:setpos_exact -2492 -1430 704.03;setang -5 -85 0
+homeband:setpos_exact 4331 1714 589;setang -6 7 0
+itband:setpos_exact 1525 942 688;setang -12 177 0
+chokeband:setpos_exact -663 -1329 631;setang -12 176 0

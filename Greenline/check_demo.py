@@ -7,8 +7,9 @@ from source_map import DEMO
 def test_demo(args):
     preflight()
     assert re.fullmatch('[a-z0-9_]+',args.name)
-    assert not (args.baseline and args.passages)
-    dst=install(HERE/'build/tf',mid=args.passages)
+    second=getattr(args,'second',False)
+    assert sum([args.baseline,args.passages,second])<=1
+    dst=install(HERE/'build/tf',mid=args.passages or second)
     folder=HERE/'qa'/args.name
     folder.mkdir(exist_ok=True,parents=True)
     (dst/'demos').mkdir(exist_ok=True)
@@ -17,14 +18,23 @@ def test_demo(args):
     recording=DEMO.with_name('rec_2026-10-04_21-21-39.dem') if args.october else DEMO
     assert recording.exists()
     source=HERE/('packsize' if args.packed else 'build')
-    if args.passages:
-        source=HERE/'build/passages'
+    if args.passages or second:
+        source=HERE/'build'/('second' if second else 'passages')
         if args.packed:source=source/'packed'
     shutil.copyfile(ORIG if args.baseline else source/'cp_process_f12.bsp',dst/'maps/cp_process_f12.bsp')
     cfg=dst/'cfg'
     (cfg/'gl_mode.cfg').write_text('exec gl_view\n')
-    (cfg/'gl_view.cfg').write_text('con_enable 1\nsv_cheats 1\ncl_drawhud 0\nr_drawothermodels 0\nr_drawviewmodel 0\nbind "F6" "demoui"\nbind "F7" "demo_togglepause"\nbind "F8" "toggle cl_drawhud 0 1"\nbind "F9" "toggle r_drawviewmodel 0 1"\nbind "F10" "toggleconsole"\n')
-    with (cfg/'gl_view.cfg').open('a') as f:f.write('r_shadows 0\n')
+    # Match the Rust launcher's fixed modes as well as testing switches
+    # inside a recording. In fixed modes the three images are time samples.
+    view=getattr(args,'view','cycle')
+    players=int(view in ('frag','full'))
+    hud=int(view=='full')
+    (cfg/'gl_view.cfg').write_text(
+        f'con_enable 1\nsv_cheats 1\ncl_drawhud {hud}\nr_drawothermodels {players}\n'
+        f'r_drawviewmodel {hud}\nr_shadows {players}\n'
+        'bind "F6" "demoui"\nbind "F7" "demo_togglepause"\n'
+        'bind "F8" "toggle cl_drawhud 0 1"\nbind "F9" "toggle r_drawviewmodel 0 1"\n'
+        'bind "F10" "toggleconsole"\n',encoding='ascii')
     (cfg/'gl_demo.cfg').write_text('exec gl_view\nplaydemo demos/'+recording.stem+'\n')
     cue=dst/'demos'/(recording.stem+'.vdm')
     tick=args.tick
@@ -35,16 +45,16 @@ def test_demo(args):
     add(15,'exec gl_view; demo_timescale 6')
     add(65,tick-470,'skiptotick','SkipAhead')
     add(tick-165,'demo_timescale 1; exec gl_view; hideconsole; gameui_hide; echo GREENLINE_DEMO_READY')
-    if args.passages:
+    if args.passages or second:
         add(tick-86,'r_drawbeams')
         add(tick-77,'r_drawsprites')
     add(tick-48,'engine_no_focus_sleep 0; host_framerate 0.015; bind f6; bind f8; sv_cheats; r_drawothermodels; mat_hdr_level')
     add(tick-2,'echo GL_QA_TARGET; getpos; startmovie rawbase_ tga')
     add(tick+2,'endmovie')
-    add(tick+16,'r_drawothermodels 1; r_shadows 1')
+    if view=='cycle':add(tick+16,'r_drawothermodels 1; r_shadows 1')
     add(tick+49,'getpos; startmovie rawplayers_ tga')
     add(tick+53,'endmovie')
-    add(tick+71,'r_drawviewmodel 1; cl_drawhud 1')
+    if view=='cycle':add(tick+71,'r_drawviewmodel 1; cl_drawhud 1')
     add(tick+104,'getpos; startmovie rawfull_ tga')
     add(tick+108,'endmovie')
     add(tick+144,'echo GL_DEMO_END; quit')
@@ -75,9 +85,12 @@ if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('name')
     a.add_argument('--width',type=int,default=1440)
+    a.add_argument('--view',choices=('cycle','frag','full','scenery'),default='cycle',
+                   help='Use a fixed launcher view or cycle through the three modes')
     a.add_argument('--tick',type=int,default=54230)
     a.add_argument('--baseline',action='store_true')
     a.add_argument('--packed',action='store_true')
     a.add_argument('--passages',action='store_true')
+    a.add_argument('--second',action='store_true')
     a.add_argument('--october',action='store_true')
     test_demo(a.parse_args())

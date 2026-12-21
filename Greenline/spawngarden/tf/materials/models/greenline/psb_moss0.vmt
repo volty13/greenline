@@ -1,7 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "models/greenline/psb_moss0"
-	"$model" "1"
-	"$nocull" "1"
-	"$color2" "[1.14 1.16 1.07]"
-}

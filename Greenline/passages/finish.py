@@ -12,7 +12,7 @@ WINDOWS=('passit','passwater','passflank','passcanopy','passvista','spawnroof','
 BROOK_BANK={7208,7209,9295,9296}
 LIGHTS=('passlights','spawnlight')
 PACKS=('passprops',*LIGHTS,'passglass','passmarks','passbotany',*WINDOWS,
-       'spawnconsole','spawnprops','spawnpipes')
+       'spawnconsole','spawnprops','spawnpipes','passcove')
 
 def manifest(folder,key,default=()):
     file=ROOT/folder/(key+'.json')
@@ -25,6 +25,15 @@ def manifest(folder,key,default=()):
         return [light for light in data
                 if (*light[0][:2],light[0][2]+4.25) not in omit]
     return data
+
+def opposite(entry):
+    """Place the paired model before computing its PVS leaves and lighting origin."""
+    from assemble import mirror
+    from passcove.layout import elevation
+    other=mirror(entry)
+    if entry[0].startswith('pcv_'):
+        other[1][2]+=elevation(entry[0][4:],-1)
+    return other
 
 def fixtures(key):
     return [entry for folder in LIGHTS for entry in manifest(folder,key)]
@@ -40,8 +49,20 @@ def approach(s):
     assert len(chosen)==52 and {7764,7765,7779,9143,9144,9156}<=chosen,chosen
     return chosen
 
+# The rollout crosses the original Last cut at x=2688 half way along
+# one plane. Carry its finish onto the two door returns and lintels.
+ROLLOUT=((6244,6228,6226,6227,6230,6229),(10213,10210,10211,10212,10222,10221))
+# Each low ribbon runs to the door frame. The upper one continues over
+# the high door and folds onto the pier framing the white service niche.
+# RED has two 16-unit pieces left by the former x=2688 section boundary.
+STAIR_FINISH={6987:'stair',10063:'stair',7002:'return',10066:'return',
+              6984:'return',7001:'return',6985:'landing',10062:'landing',
+              6986:'landing',10061:'landing',6971:'landing',10060:'landing'}
+STAIR_RETURN=STAIR_FINISH.keys()-{6987,10063,7002,10066}
+LAST_RETURN={i for run in ROLLOUT for i in run[3:]}
+
 def refinished(s):
-    return approach(s)|reserve.supply(s)
+    return approach(s)|reserve.supply(s)|LAST_RETURN|STAIR_RETURN
 
 def survey(s):
     left=from_mid.select(s)
@@ -56,6 +77,12 @@ def survey(s):
     supplies=reserve.supply(s)
     assert supplies<=surfaces_for(s).keys()
     routes.update(dict.fromkeys(supplies,'supply'))
+    for turn in ROLLOUT:
+        assert all(routes[i]=='upper' for i in turn[:3])
+        assert all(i in s.ids and s.skins[i].startswith('concretewall012') for i in turn[3:])
+    routes.update(dict.fromkeys(LAST_RETURN,'upper'))
+    assert all(i in s.ids and s.skins[i].startswith('concretewall012') for i in STAIR_RETURN)
+    routes.update(dict.fromkeys(STAIR_RETURN,'lobby'))
     # These two original lamp strips still belonged to the stock hall
     # beyond the former cut at x=2688. Keep its painted ceiling intact.
     for i in (11962,11963):
@@ -101,7 +128,7 @@ def material(s,i,route):
     if skin.startswith('metalgrate'):return 'grate'
     if skin.startswith('metaltrack'):return 'riser' if rise<=16.1 else 'trim'
     if route=='lobby' and skin=='ground_04':return 'white'
-    if i in (6987,7002,10063,10066,6226,6228,10210,10211):return 'wall'
+    if i in STAIR_FINISH:return STAIR_FINISH[i]
     # Leave the divider behind the direction sign white. The two lime
     # arrows belong against the light panel, well clear of the ribbon.
     if i in (506,1528):return 'wall'
@@ -128,8 +155,8 @@ def material(s,i,route):
     if skin.startswith('officedoor'):return 'white'
     if route=='choke':return 'band'
     if route=='sewer':return 'wash'
-    # Finish the turn on the stair landing, with a white break at the
-    # short chamfer separating the lower wall from the upper gallery.
+    # Keep the landing aligned with the upper course of the adjoining
+    # split-level panel. The lower chamfer carries the lobby course.
     if i in (6890,9872,6885,9863):return 'wing'
     if i in (7158,7159,9936,9937):return 'wall'
     if i in (7144,7147,9916,9917):return 'white'
@@ -191,7 +218,7 @@ class Finish(Exterior):
             a[0,:3]=u*(w/width)
             a[1,2]=-h/height
             a[:,3]=[w/2,h/2]-a[:,:3]@(p-s.pivot[i])
-        elif k in (*inlays.RIBBONS,'riser','ceiling','white','trim'):
+        elif k in (*inlays.COURSES,'riser','ceiling','white','trim'):
             # The same projection and origin on a whole plane, even where an
             # old brush cut or func_brush changes the local model origin.
             n=s.v.norm[i]

@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/yg_upper_left"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.16 1.18 1.09]"
+}

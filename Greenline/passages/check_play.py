@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'kit')]
+from mid.registration import positions
 
 def capture(name):
     assert re.fullmatch('[a-z0-9_]+',name)
@@ -31,16 +32,6 @@ def images(root,keys):
             pink=(raster[:,:,0]>220)&(raster[:,:,2]>218)&(raster[:,:,1]<35)
             assert pink.mean()<.0007,f'Possible missing texture in {key}'
 
-def positions(log):
-    # TF2's asynchronous movie logger sometimes writes setang one line
-    # before its setpos, or appends the movie notification after the ';'.
-    # Check each ordered stream, including interrupted echo lines.
-    vector=r'([-+0-9.]+) ([-+0-9.]+) ([-+0-9.]+)'
-    xyz=re.findall(r'^setpos '+vector+r';',log,re.M)
-    angles=re.findall(r'(?:^|;)setang '+vector,log,re.M)
-    assert len(xyz)==len(angles),(len(xyz),len(angles))
-    return np.asarray([a+b for a,b in zip(xyz,angles)],float)
-
 def daylight(root):
     """Measure the earlier defects at the registered camera poses."""
     def region(key,x0,y0,x1,y1):
@@ -54,7 +45,7 @@ def daylight(root):
         green=np.median(swatch[:,:,1]-swatch[:,:,2],axis=0)
         assert green.min()>55,(key,'break in the truss band',green.min())
     for key,x0,y0,x1,y1 in (
-            ('skywindow',.46,.39,.536,.52),('lobbywide',.43,.04,.55,.18),
+            ('lobbywide',.43,.04,.55,.18),
             ('bridgeglass',.39,.06,.54,.22),('medbay',.40,.05,.60,.15),
             ('upperwell',.47,.05,.63,.18)):
         swatch=region(key,x0,y0,x1,y1)
@@ -63,12 +54,172 @@ def daylight(root):
         swatch=region(key,x0,y0,x1,y1)
         amount=(swatch[:,:,1]-swatch[:,:,2]>55).mean()
         assert .60<amount<.98,(key,'check garden glazing',amount)
-    print('Both MID bands, five sky views and both garden windows visible in TF2')
+    for key in ('skywindow','cityframe','flankgarden'):
+        rgb=region(key,.38,.35,.60,.59)
+        assert (rgb[:,:,2]-rgb[:,:,0]>70).mean()<.015,(key,'unexpected horizon behind glass')
+    print('Both MID bands, four skylights, two gardens and three enclosed window views verified')
+
+def interior_views(root):
+    """Measure the visible glass, planter alignment and both courtyard floors."""
+    from scipy.ndimage import gaussian_filter1d
+    def frame(key):
+        with Image.open(root/(key+'.png')) as im:
+            return np.asarray(im.convert('RGB'),dtype=np.int16)
+
+    for name in ('ops','store','flank','pine','lab'):
+        for angle in ('near','view','edge'):
+            key=name+angle
+            rgb=frame(key)
+            if key=='opsnear':hallway(rgb,key)
+            h,w,_=rgb.shape
+            tile=rgb[round(.29*h):round(.71*h),round(.29*w):round(.71*w)]
+            r,g,b=tile.transpose(2,0,1)
+            assert (b-r>70).mean()<.015,(key,'skyline or missing wall')
+            assert (tile.min(axis=2)>249).mean()<.04,(key,'clipped exposure')
+            if name in ('flank','pine','lab','store'):
+                leafy=(g>r+6)&(g>b+10)&(g<120)
+                wood=(r>b+22)&(r>g+5)&(g>b+6)
+                assert leafy.mean()>.016 and wood.mean()>.05,(key,'obscured planting or wood')
+    for key in ('courtred','courtblu'):
+        rgb=frame(key)
+        h,w,_=rgb.shape
+        r,g,b=rgb[round(.58*h):round(.76*h),round(.22*w):round(.76*w)].transpose(2,0,1)
+        grass=(g-b>23)&(g-r>2)&(r<157)&(g<162)
+        assert grass.mean()<.0001,(key,'grass on the lobby paving',grass.mean())
+        # Keep the front apron clear. Above it the maple crown and both
+        # moss banks must remain visible through the glazing on each team.
+        for x0,y0,x1,y1 in ((.29,.118,.63,.36),(.33,.473,.499,.57),(.54,.467,.75,.573)):
+            tile=rgb[round(y0*h):round(y1*h),round(x0*w):round(x1*w)]
+            r,g,b=tile.transpose(2,0,1)
+            leaves=(g-b>16)&(g-r>7)&(g<190)
+            assert leaves.mean()>.185,(key,'obscured courtyard planting',x0,leaves.mean())
+    # This camera looks straight down the middle of the recess. The two
+    # strongest opposite transitions across the ceramic plinth are its edges.
+    rgb=frame('nichenear')
+    h,w,_=rgb.shape
+    value=rgb[int(.78*h):int(.793*h)].mean(axis=(0,2))
+    edges=np.diff(gaussian_filter1d(value,2))
+    left=int(.42*w)+np.argmax(edges[int(.42*w):w//2])
+    right=w//2+np.argmin(edges[w//2:int(.58*w)])
+    offset=(left+right+2-w)/2
+    assert edges[left]>4 and edges[right]<-4 and .10*w<right-left<.13*w,'Planter is obscured'
+    assert abs(offset)<.002*w,('Off-centre niche planter',offset)
+    print(f'15 window views, two planted maple courts and a planter offset of {offset:.1f} pixels at {w}px')
+
+def readout(rgb,u,v,dx,dy,pale,label):
+    """Sample an interior rectangle so the frame cannot pass as a lit trace."""
+    h,w=rgb.shape[:2]
+    panel=rgb[round((v-dy)*h):round((v+dy)*h),round((u-dx)*w):round((u+dx)*w)]
+    value=panel.mean(axis=2)
+    lo,mid,hi=np.percentile(value,[3,50,97])
+    if pale:
+        assert mid>135. and mid-lo>17.,(label,'missing dark trace',lo,mid,hi)
+    else:
+        assert 26.<mid<98. and hi-mid>23.,(label,'blank or overlit',lo,mid,hi)
+
+
+def screens(root,spawn=False):
+    """Check for readouts on the actual 2:1 glass in IT, the lobby and spawn."""
+    stations={
+        'readouts':[(.274,.691,.043,.033,True),(.641,.670,.026,.023,False)],
+        'lowguide':[(.506,.781,.011,.010,False),(.573,.778,.010,.009,True)],
+    }
+    if spawn:
+        stations={key:[(.440,.662,.010,.009,False),(.514,.663,.011,.010,True),
+                       (.599,.664,.012,.010,False)] for key in ('briefred','briefblu')}
+    for key,points in stations.items():
+        with Image.open(root/(key+'.png')) as im:
+            rgb=np.asarray(im.convert('RGB'))
+        for point in points:readout(rgb,*point,(key,point[0]))
+    print('Instrument levels and traces verified at','both spawn boards' if spawn else 'IT and lobby')
+
+
+def hallway(rgb,label):
+    """Keep the door warm and the projecting wall close to the shade outside."""
+    h,w=rgb.shape[:2]
+    def field(a,b,c,d):
+        return rgb[round(b*h):round(d*h),round(a*w):round(c*w)].astype(float)
+    outside=np.median(field(.784,.59,.844,.77),axis=(0,1))
+    wall=field(.535,.48,.67,.75)
+    inside=np.median(wall,axis=(0,1))
+    door=np.median(field(.316,.52,.36,.68),axis=(0,1))
+    assert 6.<inside[2]-inside[0]<42. and abs(inside.mean()-outside.mean())<32.,(
+        label,'mismatched IT shade',inside,outside)
+    assert np.percentile(wall[:,:,0]-wall[:,:,2],98)<2.,(label,'warm transom stripe')
+    assert door[0]-door[2]>15. and door.mean()<inside.mean(),(label,'missing timber door')
+
+
+def station_views(frame,team):
+    """Cover every visible console once. The pump cabinets differ by team."""
+    # Centers and internal half-extents in 16:9 photos at the itfix poses.
+    tests={
+        'station':[(.274,.691,.043,.033,True),(.641,.670,.026,.023,False)],
+        'lobby':[(.374,.526,.026,.020,False),(.548,.523,.024,.020,True)],
+        'brief':[(.335,.535,.018,.014,False),(.471,.535,.018,.014,True),
+                 (.609,.535,.018,.014,False)],
+        'watch':[(u,.522,.054,.027,False) for u in (.234,.411,.589,.766)],
+        'rear':[(u,.532,.076,.040,False) for u in (.298,.702)],
+        'forward':[(.5,.514,.040,.016,False)],
+        'locker':[(.605,.489,.040,.016,False)],
+        'cabinet':[(.435,.452,.031,.026,False)],
+    }
+    if team=='red':
+        tests['pump']=[(.577,.499,.023,.020,False)]
+    for label,boxes in tests.items():
+        key='fit'+label+team
+        rgb=frame(key)
+        for area in boxes:readout(rgb,*area,(key,area[0]))
+    return sum(map(len,tests.values()))
+
+
+def interiors(run):
+    """Repeat the eye-level fixes on both teams, including the original problem angles."""
+    from mid.registration import poses
+    root,log=capture(run)
+    assert 'Server shutting down' in log and '"fov_desired" = "90"' in log
+    eyes=poses(run,'itfix')
+    assert len(eyes)==48
+    images(root,eyes)
+    def frame(key):
+        with Image.open(root/(key+'.png')) as im:
+            return np.asarray(im.convert('RGB'),dtype=np.int16)
+    def green(rgb,key,points):
+        r,g,b=wall_samples(rgb,eyes[key],points)
+        assert len(g)>75,(key,'surface out of view')
+        return ((g-b>42)&(g>85)).mean()
+    y,z=np.meshgrid(np.linspace(649.,727.,100),np.linspace(581.,621.,51))
+    face=np.stack((np.full(y.size,2688.),y.ravel(),z.ravel()),axis=1)
+    instruments=0
+    for team,sign,level in (('red',1,776.),('blu',-1,772.)):
+        for view in ('exit','jamb','seam','slant','aside'):
+            k='fit'+view+team
+            fraction=green(frame(k),k,face*[sign,sign,1])
+            assert fraction<.001,(k,'desk clipping through EXIT wall',fraction)
+        # Work in world units. The lower edge must be clean 2 units below
+        # the diffuser's frame and green inside the panel, along its full run.
+        for view in ('span','end','strip'):
+            k='fit'+view+team
+            rgb=frame(k)
+            ys=sign*np.linspace(700.,1264.,650)
+            def course(z,depth=0.):
+                return green(rgb,k,np.stack([np.full_like(ys,(1280.+depth)*sign),ys,
+                                             np.full_like(ys,z)],axis=1))
+            # The satin lip is only 0.79 units tall. Probe the metal itself
+            # as well as both sides, otherwise the old 4-unit gap also passes.
+            below,rim,above=course(level-2.),course(level+.78,1.22),course(level+7.)
+            assert below<.015 and rim<.03 and above>.95,(
+                k,'exposed paint or missing glass',below,rim,above)
+        hallway(frame('fitops'+team),team)
+        instruments+=station_views(frame,team)
+    assert instruments==33
+    print('48 views verified. Both EXIT partitions, gallery edges, hallway lighting and 33 readouts')
+
 
 def spawn_views(root):
     """Check all six rooms, including the view above the oil drums at mid."""
-    for key,lo,hi in (('home',0.,.01),('spawnwin',.075,.15),
-                      ('second',.025,.075),('advin',.024,.065)):
+    screens(root,spawn=True)
+    for key,lo,hi in (('home',0.,.01),('spawnwin',0.,.022),
+                      ('second',.025,.075),('advin',0.,.01)):
         areas=[]
         for side in ('red','blu'):
             with Image.open(root/(key+side+'.png')) as im:
@@ -80,41 +231,192 @@ def spawn_views(root):
             assert lo<=sky<hi,(key,side,'window coverage',sky)
             areas.append(sky)
         assert abs(areas[0]-areas[1])<.01,(key,'uneven window visibility',areas)
-    print('Both briefing rooms, pool gardens and four forward spawn views verified')
+    print('Both briefing rooms, growing rooms and four forward spawn views verified')
 
 def pine_views(root):
     """Test the opening from the aisle, under the sill and beside the door."""
-    for label in ('brookred','brookblu','brooklow','bankred','bankblu','yardred','yardblu','brookarch'):
+    # Sample inside each pane. The adjacent exit still has real outdoor sky
+    # and a painted team wall that should not count as part of the courtyard.
+    panes={'brookred':(.32,.36,.78,.65),'brookblu':(.32,.36,.78,.65),
+           'brooklow':(.21,.32,.78,.69),'bankred':(.46,.42,.77,.61),
+           'bankblu':(.46,.42,.77,.61),'yardred':(.27,.44,.49,.59),
+           'yardblu':(.06,.43,.29,.62),'brookarch':(.61,.51,.76,.67)}
+    for label,(a,b,c,d) in panes.items():
         with Image.open(root/(label+'.png')) as im:
             rgb=np.asarray(im.convert('RGB'),dtype=np.int16)
-        red,green,blue=np.moveaxis(rgb,2,0)
+        h,w=rgb.shape[:2]
+        pane=rgb[round(h*b):round(h*d),round(w*a):round(w*c)]
+        red,green,blue=np.moveaxis(pane,2,0)
         sky=(blue-red>70).mean()
         water=((green-red>45)&(blue-red>42)).mean()
-        floor=.035 if label.startswith('brook') and label!='brookarch' else .004
-        assert sky>floor and water>floor,(label,'check visibility through glass',sky,water)
+        leaves=((green>red+6)&(green>blue+10)&(green<120)).mean()
+        warm=((red>blue+22)&(red>green+5)&(green>blue+6)).mean()
+        assert sky<.005 and water<.005,(label,'old sky or pool behind pane',sky,water)
+        assert leaves>.008 and warm>.02,(label,'check visibility through glass',leaves,warm)
         if label!='brooklow':continue
         # Two buried end caps used to flicker through the wall above the
         # frame when viewed from below. The wall is in blue shade here.
-        h,w=red.shape
+        red,_,blue=np.moveaxis(rgb,2,0)
         for a,b,c,d in ((.133,.176,.16,.227),(.81,.228,.84,.285)):
             patch=(red-blue)[round(h*b):round(h*d),round(w*a):round(w*c)]
             assert (patch>3).mean()<.001,('beam cap over glazing',a,patch.max())
     print('Pine court visible from eight angles, both corners clear above the frame')
 
+def supply_window(root):
+    """Check that the skylight casts a shadow on the cabinet behind the glass."""
+    with Image.open(root/'stockroom.png') as im:
+        rgb=np.asarray(im.convert('RGB'),dtype=np.int16)
+    h,w=rgb.shape[:2]
+    r,g,b=rgb[round(.335*h):round(.42*h),round(.37*w):round(.47*w)].transpose(2,0,1)
+    wood=(r>b+22)&(r>g+5)&(g>b+6)
+    sun=wood&(r>202)
+    shade=wood&(r<160)
+    assert wood.mean()>.80 and min(sun.mean(),shade.mean())>.16,(
+        'storeroom cabinet or skylight',wood.mean(),sun.mean(),shade.mean())
+    r,g,b=rgb[round(.453*h):round(.585*h),round(.50*w):round(.583*w)].transpose(2,0,1)
+    leaves=(g>r+6)&(g>b+10)&(g<120)
+    assert leaves.mean()>.06,('plant behind the right pane',leaves.mean())
+    print('Storeroom cabinet, cast shadow and plant verified through the window')
+
+
+def wall_samples(rgb,pose,points):
+    """Sample world points in a 90 degree TF2 photograph using its recorded eye."""
+    h,w=rgb.shape[:2]
+    eye=pose[:3]
+    pitch,yaw=np.radians(pose[3:5])
+    x,y,z=(points-eye).T
+    front=x*np.cos(yaw)+y*np.sin(yaw)
+    right=x*np.sin(yaw)-y*np.cos(yaw)
+    up=z*np.cos(pitch)+front*np.sin(pitch)
+    depth=front*np.cos(pitch)-z*np.sin(pitch)
+    scale=.375*w/np.maximum(1.,depth)
+    i=np.rint(h/2-scale*up).astype(int)
+    j=np.rint(w/2+scale*right).astype(int)
+    visible=(i>=8)&(j>=8)&(i<h-8)&(j<w-8)&(depth>12)
+    return rgb[i[visible],j[visible]].T
+
+
+def rollout_views(root,poses):
+    """Trace both horizontal edges of the repainted band across the old gaps."""
+    count=0
+    # From the doorway only part of the near wall is on screen. The
+    # opposite view covers the full length, including the cut into Last.
+    for key,sign,x0,x1,y in (('rollout',1,2616,2872,2112),
+                            ('uppersill',-1,2616,2872,2112),
+                            ('split',1,2624,2928,1452)):
+        with Image.open(root/(key+'.png')) as im:
+            rgb=np.asarray(im.convert('RGB'),dtype=np.int16)
+        def band(start,end,inside,outside):
+            nonlocal count
+            x=np.arange(start+3,end-2)*sign
+            for z in (*inside,*outside):
+                points=np.column_stack((x,np.full(len(x),y*sign),np.full(len(x),z)))
+                r,g,b=wall_samples(rgb,poses[key],points)
+                green=(g-b>42)&(g>65)&(g>=r-5)
+                white=(r>90)&(np.ptp([r,g,b],axis=0)<35)
+                hit=green if z in inside else white
+                assert len(hit)>50 and hit.mean()>.99,(key,z,len(hit),hit.mean())
+                count+=len(hit)
+        band(x0,x1,(776,794,809,824),(767,833))
+        if key=='split':
+            # The stair rail hides the foot of the lower return.
+            band(x0,2704,(647,668),(677,))
+    print(f'{count} wall samples along the two rollout turns and both stair bands')
+
+
+def perimeter_views(root,poses):
+    """Project the actual folded strips into the 90-degree Soldier captures.
+
+    For each unobstructed stretch, check two rows. One runs through the
+    green wall and the other through the bright edge just beneath the lip.
+    Exclude parts behind the vent, the pillar, the storage units or the
+    corner itself. Work from getpos to catch a shifted mesh or lamp.
+    """
+    from passcove.layout import RUNS
+    runs={r.name:r for r in RUNS}
+    checks=[
+        ('flankacross',1,{'flank_in':(4,5,6,7),'flank_out':(0,1,2,3)}),
+        ('flankhead',1,{'flank_in':(0,2,3,4,5,6)}),
+        ('pumpturn',1,{'pump':(0,1,2)}),
+        ('courtturn',1,{'court':(0,1,2)}),
+        ('bedscorner',1,{'beds':(0,1)}),
+        ('returnstep',-1,{'beds':(2,3),'lobby':(0,1)}),
+        ('loftturn',1,{'landing':(2,),'lobby':(0,1)}),
+        ('stepsaround',1,{'steps':(0,1)}),
+        ('stairsout',-1,{'steps':(1,2,3,4,7)}),
+        ('underpipes',1,{'steps':(3,4,5,6,7)}),
+        ('turnwell',1,{'upper':(3,4,5,6)}),
+        ('turnlast',-1,{'upper':(0,6,7)}),
+        ('itstart',1,{'gallery':(0,1)}),
+        ('itspan',1,{'gallery':(0,1)}),
+        ('itend',-1,{'gallery':(1,2)}),
+        ('itwrap',1,{'it':(0,1,2)}),
+        ('itpipes',-1,{'it':(1,2,3)}),
+        ('briefangle',1,{'brief_l':(0,1,2)}),
+        ('briefreverse',-1,{'brief_r':(0,1,2)}),
+        ('lockerhead',1,{'lockers':(0,1,2)}),
+        ('fwout',-1,{'forward':(2,3,4,5)}),
+        ('storeturn',1,{'supply':(1,2,3)}),
+        ('storeexit',-1,{'supply':(0,1,2,4,5)}),
+    ]
+    tested=0
+    for label,sign,sections in checks:
+        with Image.open(root/(label+'.png')) as im:
+            rgb=np.asarray(im.convert('RGB'),dtype=np.int16)
+        for name,ids in sections.items():
+            for ix in ids:
+                leg=runs[name].legs[ix].mounted(name,sign)
+                # The white pipe covers the glass on the back wall. The
+                # diffuser above it is visible across the entire span.
+                pipes=label=='underpipes' and ix in (5,6)
+                for drop in ((3.2,) if pipes else (10.,3.2)):
+                    a,b=(leg.edge(end,.65,drop)*[sign,sign,1] for end in (0,1))
+                    points=np.linspace(a,b,round(leg.length*1.25)+2)[2:-2]
+                    if label=='itend' and ix==2:
+                        # The door post at (1408,1112) hides the far end of
+                        # this return. Intersect rays with its front plane.
+                        turn=np.array([sign,sign,1.])
+                        eye=poses[label][:3]*turn
+                        rays=points*turn-eye
+                        x=eye[0]+(1112.-eye[1])*rays[:,0]/rays[:,1]
+                        covered=x>1408.5
+                        rr,gg,bb=wall_samples(rgb,poses[label],points[covered])
+                        assert len(gg)>30 and (gg-bb<35).mean()>.95,(label,'door post')
+                        points=points[x<1407.5]
+                    r,g,b=wall_samples(rgb,poses[label],points)
+                    green=(g-b>56)&(g>88)
+                    bright=(g-b>61)&(r>148)&(g>195)
+                    mask=green if drop>4. else bright
+                    assert len(mask)>12 and mask.mean()>.94,(label,name,ix,drop,len(mask),mask.mean())
+                    tested+=len(mask)
+    print(f'{len(checks)} registered views, {tested} samples along the glass and light strips')
+
+
 def cameras(run):
     from mid.registration import poses
     for label,route in ((run,'passages'),(run+'c','passgarden'),
-                        (run+'d','passspawn'),(run+'e','passbrook'),(run+'b','passlight')):
+                        (run+'d','passspawn'),(run+'e','passbrook'),(run+'f','roomglass'),
+                        (run+'g','passcove'),(run+'b','passlight')):
         root,log=capture(label)
         assert 'Server shutting down' in log
         assert 'lighthud' in log and 'mastercomfig' in log
         assert '"mat_hdr_level" = "2"' in log and '"mat_fullbright" = "0"' in log
         assert '"mat_specular" = "1"' in log
-        frames=[*poses(label,route),'play','wideview','mirror']
+        registered=poses(label,route)
+        frames=[*registered,'play','wideview','mirror']
         images(root,frames)
+        if route=='passages':
+            assert '"fov_desired" = "90"' in log
+            screens(root)
+            rollout_views(root,registered)
         if route=='passgarden':daylight(root)
         if route=='passspawn':spawn_views(root)
         if route=='passbrook':pine_views(root)
+        if route=='roomglass':interior_views(root)
+        if route=='passcove':
+            assert '"fov_desired" = "90"' in log
+            perimeter_views(root,registered)
+            supply_window(root)
         print(label,len(frames),'frames verified')
     # Compare cuts on the same shaded plane at the crown of the ramp.
     # The window excludes the scored tile lines and the actual sun edge.
@@ -154,7 +456,9 @@ def practice(run):
     from passages.gallery import cameras
     cmds=cameras()
     full=positions(log)[3:]
-    for key,shot in (('pinephoto','brookblu'),('glassphoto','glasshouse'),('wallphoto','patch')):
+    routes=(('pinephoto','brookblu'),('glassphoto','glasshouse'),('wallphoto','patch'),
+            ('stockroom','stockroom'),('lobbylink','lobbylink'),('flankband','flankacross'))
+    for key,shot in routes:
         fields=cmds[shot].replace('setpos_exact ','').replace('; setang ',' ')
         target=np.fromstring(fields,sep=' ')
         target[2]+=68.
@@ -162,7 +466,8 @@ def practice(run):
         delta[3:]=(delta[3:]+180.)%360.-180.
         assert abs(delta).max()<.02,(key,delta)
     assert np.linalg.norm(pos['cleared'][:2]-[-710.,88.])<1.,pos['cleared']
-    print('Three gallery cameras verified in photo mode. Returned to mid in walk mode.')
+    supply_window(root)
+    print(f'{len(routes)} gallery cameras verified in photo mode. Returned to mid in walk mode.')
 
 def climb(run):
     """Test actual walk mode beside the new gardens and on the stair treads."""
@@ -229,6 +534,39 @@ def home(run):
         assert a[0]>4400 and b[0]<4200 and abs(b[1]-y)<4,(key,a,b)
     print(name,'both cabinets healed 155 to 200 HP. Walked through both exits to Last.')
 
+def rollout(run):
+    """Trace both upper doors in one walk, then descend and climb each stair."""
+    root,log=capture(run)
+    assert 'Server shutting down' in log and 'class=3' in log
+    assert log.rfind('noclip OFF')>log.rfind('noclip ON')>=0,'walk mode required'
+    keys=[line.partition(':')[0] for line in (ROOT/'qa/lastwalk.txt').read_text().splitlines()
+          if line.strip() and not line.startswith('#')]
+    images(root,keys)
+    xyz=positions(log)[3:,:3]-[0.,0.,68.]
+    at=dict(zip(keys,xyz,strict=True))
+    for team,sign in (('red',1),('blu',-1)):
+        def route(stem):
+            return np.array([point for key,point in at.items()
+                             if key.startswith(stem+team)])*[sign,sign,1.]
+        entry=route('entry')
+        x,y,z=entry.T
+        assert np.ptp(x[:4])<2. and y[0]<1950. and y[1]>2024.,entry
+        assert np.min(y[2:])>2128. and np.max(y[2:])<2288.,entry
+        assert (abs(z[:5]-704.)<1.).all() and x[4]>2640. and x[5]>2888.,entry
+        assert x[-1]>3072. and z[-1]<640.,entry
+        court=route('court')
+        x,y,z=court.T
+        assert np.ptp(x)<2. and y[0]>1472. and (np.diff(y)<-50.).all(),court
+        assert z[0]>703. and z[-1]<577. and 342.<y[-1]<445.,court
+        climb=route('up')
+        x,y,z=climb.T
+        assert np.ptp(x)<2. and (np.diff(y)>60.).all() and y[-1]>1430.,climb
+        assert z[0]<577. and (np.diff(z)>=-1.).all() and abs(z[-1]-704.)<1.,climb
+        print(team,'upper door to last',entry[-1].round(1),'maple court',
+              court[-1].round(1),'stair landing',climb[-1].round(1))
+    assert np.linalg.norm(at['endhome'][:2]-[-710.,88.])<1.
+    print('Both rollout turns and both directions on each lobby staircase verified in walk mode.')
+
 def demo(run):
     root,log=capture(run)
     assert 'Playing demo from' in log and 'GREENLINE_DEMO_READY' in log
@@ -256,13 +594,17 @@ if __name__=='__main__':
     mode=args.add_mutually_exclusive_group()
     mode.add_argument('--demo',action='store_true')
     mode.add_argument('--cameras',action='store_true')
+    mode.add_argument('--interiors',action='store_true')
     mode.add_argument('--roof',action='store_true')
     mode.add_argument('--climb',action='store_true')
+    mode.add_argument('--rollout',action='store_true')
     mode.add_argument('--home',action='store_true')
     ns=args.parse_args()
     if ns.demo:demo(ns.run)
     elif ns.cameras:cameras(ns.run)
+    elif ns.interiors:interiors(ns.run)
     elif ns.roof:roof(ns.run)
     elif ns.climb:climb(ns.run)
+    elif ns.rollout:rollout(ns.run)
     elif ns.home:home(ns.run)
     else:practice(ns.run)

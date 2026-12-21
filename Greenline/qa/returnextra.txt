@@ -1,0 +1,38 @@
+# Upper rollout turn and the two levels of the lobby return.
+redstep:r_shadows 0;setpos_exact 2445 1414 680;setang 0 34 0
+blustep:setpos_exact -2445 -1414 680;setang 0 -146 0
+redrail:setpos_exact 2375 1494 704.03;setang 5 -34 0
+blurail:setpos_exact -2375 -1494 704.03;setang 5 146 0
+redloft:setpos_exact 2504 1167 656;setang 0 38 0
+bluloft:setpos_exact -2504 -1167 656;setang 0 -142 0
+reddoors:setpos_exact 2538 1180 576.03;setang -8 30 0
+bludoors:setpos_exact -2538 -1180 576.03;setang -8 -150 0
+redsouth:setpos_exact 2794 1141 576.03;setang -9 93 0
+blusouth:setpos_exact -2794 -1141 576.03;setang -9 -87 0
+rednorth:setpos_exact 2798 1410 576.03;setang -5 -89 0
+blunorth:setpos_exact -2798 -1410 576.03;setang -5 91 0
+redtank:setpos_exact 2669 1245 576.03;setang -6 22 0
+blutank:setpos_exact -2669 -1245 576.03;setang -6 -158 0
+redlobby:setpos_exact 2801 1288 576.03;setang 3 163 0
+blulobby:setpos_exact -2801 -1288 576.03;setang 3 -17 0
+redfoot:setpos_exact 2552 1308 576.03;setang -7 -28 0
+blufoot:setpos_exact -2552 -1308 576.03;setang -7 152 0
+redexit:setpos_exact 2872 1340 576.03;setang -15 146 0
+bluexit:setpos_exact -2872 -1340 576.03;setang -15 -34 0
+redhigh:setpos_exact 2476 1449 704.03;setang 3 -68 0
+bluhigh:setpos_exact -2476 -1449 704.03;setang 3 112 0
+redrise:setpos_exact 2304 1076 592;setang -4 37 0
+blurise:setpos_exact -2304 -1076 592;setang -4 -143 0
+redbridge:setpos_exact 2488 914 586;setang -8 53 0
+blubridge:setpos_exact -2488 -914 586;setang -8 -127 0
+# Side approaches and high and low close views.
+redskim:setpos_exact 2477 563 576.03;setang -1 -92 0
+bluskim:setpos_exact -2477 -563 576.03;setang -1 88 0
+redframe:setpos_exact 2456 357 624;setang 2 -90 0
+bluframe:setpos_exact -2456 -357 624;setang 2 90 0
+redglance:setpos_exact 2571 482 576.03;setang -12 -126 0
+bluglance:setpos_exact -2571 -482 576.03;setang -12 54 0
+redbough:setpos_exact 2461 318 624;setang -11 -90 0
+blubough:setpos_exact -2461 -318 624;setang -11 90 0
+redgravel:setpos_exact 2457 317 638;setang 28 -90 0
+blugravel:setpos_exact -2457 -317 638;setang 28 90 0

@@ -1,7 +1,6 @@
-"""Fitted service panels and the embossed pair of blades on the IT pier."""
+"""Fitted service panels and the plain infill of the IT pier."""
 import numpy as np
-from PIL import Image,ImageDraw
-from scipy.ndimage import gaussian_filter,distance_transform_edt
+from scipy.ndimage import gaussian_filter
 
 def hatch():
     # Physical dimensions match the existing 56x112 service cover. The
@@ -52,35 +51,12 @@ def hatch():
     img+=np.random.default_rng(99).normal(0,.84,(h,w,1))
     return img
 
-def emblem():
-    # Same proportions as the two blades on the cargo. Draw in world
-    # units so the raised pieces remain undistorted on a 224 x 184 wall.
+def it_panel():
+    """Unmarked porcelain within the original 224 by 184 frame."""
     size=1024
-    labels=Image.new('L',(2*size,2*size))
-    draw=ImageDraw.Draw(labels)
-    t=np.linspace(0,1,128)[:,None]
-    def curve(a,b,c,d):
-        return (1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d
-    for ink,a,b,c,d,e,f in [
-        (1,(.37,.05),(-.02,.08),(-.02,.43),(.015,.68),(.29,.64),(.49,.43)),
-        (2,(.425,.04),(.43,.58),(.6,.9),(.994,.99),(.993,.59),(.91,.17))]:
-        path=np.vstack((curve(a,b,c,d),curve(d,e,f,a)))
-        uv=((path-.5)*[78.,-78.]+[112.,89.])*[2*size/224,2*size/184]
-        draw.polygon([tuple(pt) for pt in uv],fill=ink)
-    labels=np.asarray(labels)
-    cov=np.stack([(labels==i).reshape(size,2,size,2).mean((1,3),dtype='f') for i in (0,1,2)],axis=2)
-    a=1.-cov[...,0]
-    # The upper wings are clear of the masonry. Use a short contact
-    # shadow at the fasteners and a larger soft one from the lightwell.
-    blurred=gaussian_filter(np.roll(a,(13,-6),axis=(0,1)),7.)
-    contact=gaussian_filter(a,4.2)
     y=(np.arange(size,dtype='f')+.5)[:,None]*184/size
     x=(np.arange(size,dtype='f')+.5)[None,:]*224/size
     edge=np.minimum(np.minimum(x,224-x),np.minimum(y,184-y))
-    wall=1.-.30*blurred-.18*contact-.065*np.exp(-edge/5.)-.38*np.exp(-edge/.42)
-    rgb=cov[...,0,None]*wall[...,None]*[226,230,229]
-    height=np.clip(distance_transform_edt(a>.5)/5.,0.,1.)
-    dy,dx=np.gradient(gaussian_filter(height,1.6))
-    blade=1.+1.8*dy-1.28*dx+.15*(.5-y/184.)
-    rgb+=blade[...,None]*(cov[...,1,None]*[155,208,19]+cov[...,2,None]*[51,125,68])
+    wall=1.-.065*np.exp(-edge/5.)-.38*np.exp(-edge/.42)
+    rgb=wall[...,None]*[226,230,229]
     return rgb+np.random.default_rng(893).normal(0,.73,(size,size,1))

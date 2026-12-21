@@ -77,11 +77,11 @@ def bench(short):
     return m
 
 
-def display(m,x,cy,cz,w,row):
+def display(m,x,cy,cz,w):
     h=w*.25
     p=[[(x,y,z) for y in (cy-w/2,cy+w/2)] for z in (cz+h/2,cz-h/2)]
-    uv=[[(u,(row+v)/4.) for u in (.004,.996)] for v in (.01,.99)]
-    m.grid('sp_telemetry',smd(p),uv)
+    uv=[[(u,v) for u in (.004,.996)] for v in (.01,.99)]
+    m.grid('psx_standby',smd(p),uv)
 
 
 def terminal():
@@ -89,7 +89,7 @@ def terminal():
     m.name='psx_monitor'
     block(m,2.67,3.31,-19.2,19.2,70.5,83.,151,.22)
     block(m,3.17,3.57,-18.48,18.48,71.5,82.,80,.1)
-    display(m,3.72,0.,76.75,35.,1)
+    display(m,3.72,0.,76.75,35.)
     m.shadow=[]
     return m
 
@@ -121,7 +121,7 @@ def uniform():
     m.box(PEARL,[16.54,88.4,78.57],[18.2,94.28,87.24])
     block(m,23.41,30.43,18.02,69.85,61.78,79.8,198,.56)
     block(m,30.33,30.89,20.36,67.51,63.98,77.59,75,.22)
-    display(m,31.04,43.93,70.78,45.3,2)
+    display(m,31.04,43.93,70.78,45.3)
     return m
 
 
@@ -239,10 +239,16 @@ def plan(rec,names):
 
 
 def build():
-    scene=VMap(ROOT/'build/passages/cp_process_f12.bsp')
+    # Read the unchanged Mid input every time. A previous corridor output
+    # already contains our replacement slots, including the hidden beams.
+    scene=VMap(ROOT/'build/cp_process_f12.bsp')
     ver,names,_,count,original=scene.parse_props()
     assert ver==10
     rec=list(PROP.iter_unpack(original))
+    from passages import screens
+    import textiles
+    textiles.MATROOT=HERE/'tf/materials'
+    textiles.write_model_texture('psx_standby',screens.status(512,128),clamp=True,plus=screens.GAIN)
     entries=plan(rec,names)
     (HERE/'tf').mkdir(exist_ok=True)
     shutil.copyfile(ROOT/'kit/gameinfo.txt',HERE/'tf/gameinfo.txt')
@@ -251,10 +257,12 @@ def build():
     unique=[]
     shadow=[]
     def get(f):
-        path=HERE/'tf'/f
-        return path.read_bytes() if path.is_file() else scene.zip.read(f)
+        for folder in (HERE,ROOT/'passprops'):
+            path=folder/'tf'/f
+            if path.is_file():return path.read_bytes()
+        return scene.zip.read(f)
     def present(f):
-        return (HERE/'tf'/f).is_file() or f in scene.zip.NameToInfo
+        return (HERE/'tf'/f).is_file() or (ROOT/'passprops/tf'/f).is_file() or f in scene.zip.NameToInfo
     for i,(name,body) in entries.items():
         p=rec[i]
         if name=='hide':
@@ -289,9 +297,15 @@ def build():
     assert np.min(np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1))>1.e-5
     np.save('casters.npy',tri)
     from assemble import prop_edits
-    scene.gl,_=prop_edits(scene,['spawnprops'],swaps)
+    # Include the parent pack in this in-memory check for the shared
+    # conduits and drums. Its decorations are also appended to this table.
+    parents=ROOT/'passprops'
+    parent_count=len(json.loads((parents/'unique.json').read_text()))
+    if (parents/'props.json').exists():
+        parent_count+=2*len(json.loads((parents/'props.json').read_text()))
+    scene.gl,_=prop_edits(scene,['passprops','spawnprops'],swaps)
     _,newnames,_,total,data=scene.parse_props()
-    assert count+len(unique)==total
+    assert count+parent_count+len(unique)==total
     for i,p in enumerate(PROP.iter_unpack(data)):
         if i>=count:
             assert p[9]==0

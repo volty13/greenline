@@ -228,7 +228,7 @@ def build(args):
     print('Mid surfaces',len(keys),'Skyline',sky,flush=True)
     stamp=hashlib.sha256()
     for path in [Path(__file__),ROOT/'mid/daylight.py',ROOT/'mid/sunprint.py',ROOT/'midsurface/surfaces.py',
-                 ROOT/'midground/ground.py',ROOT/'occlusion/trace.rs',ROOT/'stitch.py',ROOT/'mid/detail.py',ROOT/'mid/field.py',
+                 ROOT/'midground/ground.py',ROOT/'occlusion/trace.rs',ROOT/'stitch.py',ROOT/'mid/detail.py',ROOT/'mid/field.py',ROOT/'mid/contacts.py',
                  *sorted(ROOT.glob('mid*/casters.npy')),*sorted(ROOT.glob('mid*/extras.npy'))]:
         stamp.update(path.read_bytes())
     stamp.update(repr((keys,args.quick,hashlib.sha256(base.raw).hexdigest())).encode())

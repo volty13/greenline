@@ -13,14 +13,41 @@ from ship import OUT,sha,deliver
 from ship_mid import publish_file
 
 SHOTS=[
+    ('Lighting','flankacross','Flank recess'),
+    ('Lighting','underpipes','Pipe gallery'),
+    ('Lighting','stockroom','Storeroom window'),
+    ('Lighting','courtturn','Lobby skylight'),
+    ('Lighting','lobbylink','Planter to stairs'),
+    ('Lighting','loftturn','Stair landing'),
+    ('Lighting','turnwell','Upper hallway'),
+    ('Lighting','flankhead','Shutter roof'),
+    ('Lighting','stepsaround','Stairwell'),
+    ('Lighting','pumpturn','Exit alcove'),
+    ('Lighting','itspan','IT transom'),
+    ('Lighting','itpipes','IT doorway'),
+    ('Lighting','briefreverse','Sloped skylight'),
+    ('Lighting','lockerhead','Equipment room'),
+    ('Lighting','fwout','Forward spawn'),
+    ('Lighting','storeturn','Storeroom corner'),
+    ('Rooms','flankview','Seating bay'),
+    ('Rooms','pinenear','Under the pine'),
+    ('Rooms','opsnear','Side hallway'),
+    ('Rooms','labnear','Plant bench'),
+    ('Rooms','storeedge','Storeroom'),
+    ('Rooms','courtred','Maple court'),
+    ('Rooms','nichenear','Bamboo case'),
+    ('Rooms','beds','Raised planter'),
+    ('Rooms','lobbyband','Stair lighting'),
+    ('Rooms','homeband','Painted joints'),
+    ('Rooms','itband','Upper gallery'),
     ('Daylight','glasshouse','IT gardens'),
     ('Daylight','stairgarden','Stair garden'),
     ('Daylight','brookblu','Pine court'),
     ('Daylight','lobbywide','Lobby garden'),
     ('Daylight','bridgeglass','Sky bridge'),
-    ('Daylight','flankgarden','Skyline garden'),
+    ('Daylight','flankgarden','Flank lounge'),
     ('Daylight','medbay','Upper landing'),
-    ('Daylight','skywindow','Control room window'),
+    ('Daylight','skywindow','IT window'),
     ('Daylight','patch','MID wall repair'),
     ('IT','console','Control room'),
     ('IT','readouts','Instrument panels'),
@@ -54,13 +81,13 @@ SHOTS=[
     ('Lobby','lobbyteam','From the alcove'),
     ('Lobby','office','Bamboo alcove'),
     ('Lobby','relay','Pump bay'),
-    ('Lobby','courtyard','Garden window'),
+    ('Lobby','courtyard','Maple from the hall'),
     ('Lobby','lowguide','Lower exit'),
     ('Lobby','lobby','From last'),
     ('Upper','underpass','Lower stairs'),
     ('Upper','upperturn','Catwalk entrance'),
     ('Upper','exittop','Upper landing'),
-    ('Upper','uppersill','Upper passage'),
+    ('Upper','uppersill','Rollout turn'),
     ('Upper','upperwell','Slatted roof'),
     ('Upper','cross','Balcony to last'),
     ('Flank','flank','Side shutter'),
@@ -71,18 +98,25 @@ SHOTS=[
     ('Spawns','briefblu','Process route map'),
     ('Spawns','supplyred','Supply hall'),
     ('Spawns','lockersblu','Equipment bay'),
-    ('Spawns','spawnwinred','Pool garden'),
+    ('Spawns','spawnwinred','Growing room'),
     ('Spawns','exitlred','Garden exit'),
     ('Spawns','exitrblu','Second exit'),
     ('Spawns','secondred','Forward spawn'),
     ('Spawns','secinblu','Utility cabinets'),
-    ('Spawns','advinred','Mid store room'),
+    ('Spawns','advinred','Mid storeroom'),
     ('Points','mid','Mid courtyard'),
     ('Points','freight','Freight containers'),
     ('Points','lastcheck','Last point'),
 ]
+JUNCTIONS={}
+DETAIL_REFERENCES={}
+AREA='passages'
 BASELINE='passoriginal'
-PREVIOUS='pass09'
+
+def baseline(suffix):
+    return JUNCTIONS[suffix][0] if suffix in JUNCTIONS else BASELINE+suffix
+
+PREVIOUS='garden09'
 DETAILS={'cables','slip','castblu','walkred','relay','exittop'}
 def labels(route):
     return {line.split(':',1)[0] for line in (ROOT/'qa'/(route+'.txt')).read_text().splitlines()
@@ -91,8 +125,20 @@ def labels(route):
 GARDEN=labels('passgarden')
 SPAWN=labels('passspawn')
 BROOK=labels('passbrook')
+ROOMS=labels('roomglass')
+LIGHTING=labels('passcove')
+
+def previous(suffix):
+    # The lighting sweep compares the actual wall panels that were replaced.
+    # Other sections keep the published v1.2.0 reference.
+    if suffix in JUNCTIONS:return JUNCTIONS[suffix][1]
+    return 'lightsprior' if suffix=='g' else PREVIOUS+suffix
 
 def suffix_for(key):
+    for suffix,(_,_,keys) in JUNCTIONS.items():
+        if key in keys:return suffix
+    if key in LIGHTING:return 'g'
+    if key in ROOMS:return 'f'
     if key in BROOK:return 'e'
     if key in SPAWN:return 'd'
     if key in GARDEN:return 'c'
@@ -114,36 +160,60 @@ def cameras():
     return {key:commands[key] for _,key,_ in SHOTS}
 
 ROUTES={'':('passages',36),'b':('passlight',25),'c':('passgarden',26),
-        'd':('passspawn',30),'e':('passbrook',8)}
+        'd':('passspawn',30),'e':('passbrook',8),'f':('roomglass',28),'g':('passcove',38)}
+
+def include_yards():
+    global AREA
+    if AREA=='second':return
+    from second.gallery import GALLERY,SESSIONS,REVISIONS
+    DETAIL_REFERENCES.update(REVISIONS)
+    AREA='second'
+    for suffix,(route,count,stock,prior) in SESSIONS.items():
+        ROUTES[suffix]=(route,count)
+        JUNCTIONS[suffix]=(stock,prior,labels(route))
+    SHOTS[:0]=[shot for shot in GALLERY if shot[0]!='Rooms']
+    at=next(i for i,shot in enumerate(SHOTS) if shot[0]=='Rooms')
+    SHOTS[at:at]=[shot for shot in GALLERY if shot[0]=='Rooms']
 
 def page():
     data=json.dumps(SHOTS,ensure_ascii=False,separators=(',',':'))
     html=Path(__file__).with_name('gallery.html').read_text(encoding='utf8')
+    if AREA=='second':
+        html=html.replace('>Corridors</b>','>Second &amp; corridors</b>')
+    html=html.replace('>Flank recess</h1>','>'+SHOTS[0][2]+'</h1>')
+    html=html.replace('/*__REVISIONS__*/[]',json.dumps(sorted(DETAIL_REFERENCES)))
     return html.replace('/*__SHOTS__*/[]',data).replace('/*__CAMERAS__*/{}',json.dumps(cameras()))
 
 def stage(run):
     assert re.fullmatch('[a-z0-9_]+',run)
     count=0
     delta=0.
+    assert DETAIL_REFERENCES.keys()<={key for _,key,_ in SHOTS}
     for suffix,(route,n) in ROUTES.items():
-        old=poses(BASELINE+suffix,route)
-        prior=poses(PREVIOUS+suffix,route)
+        old=poses(baseline(suffix),route)
+        prior=poses(previous(suffix),route)
         new=poses(run+suffix,route)
         assert old.keys()==prior.keys()==new.keys() and len(old)==n
         count+=len(old)
         delta=max([delta]+[float(abs(old[k]-new[k]).max()) for k in old])
         delta=max([delta]+[float(abs(prior[k]-new[k]).max()) for k in old])
         for _,k,_ in SHOTS:
-            if suffix==suffix_for(k):assert k in old,k
+            if suffix!=suffix_for(k):continue
+            assert k in old,k
+            if k in DETAIL_REFERENCES:
+                detail=poses(DETAIL_REFERENCES[k],route)
+                delta=max(delta,float(abs(detail[k]-new[k]).max()))
     assert delta<.002,delta
-    root=ROOT/'build/passages/review'/run
+    root=ROOT/'build'/AREA/'review'/run
     photos=root/'passages'
     photos.mkdir(parents=True,exist_ok=True)
     assert len({key for _,key,_ in SHOTS})==len(SHOTS)
     for group,key,name in SHOTS:
         assert re.fullmatch('[a-z0-9]+',key)
-        for src,suffix in ((BASELINE,'_stock'),(PREVIOUS,'_before'),(run,'')):
-            src+=suffix_for(key)
+        group_suffix=suffix_for(key)
+        reference=DETAIL_REFERENCES.get(key,previous(group_suffix))
+        for src,suffix in ((baseline(group_suffix),'_stock'),
+                           (reference,'_before'),(run+group_suffix,'')):
             png=ROOT/'qa'/src/(key+'.png')
             dst=photos/(key+suffix+'.png')
             with Image.open(png) as image:
@@ -160,7 +230,7 @@ def publish(root):
     # The playable package and its earlier mid viewer retain their own files.
     profile=OUT/'Greenline Mid'
     assert profile.resolve()==profile and (profile/'Compare.html').is_file()
-    assert sha(profile/'tf/maps/cp_process_f12.bsp')==sha(ROOT/'build/passages/packed/cp_process_f12.bsp')
+    assert sha(profile/'tf/maps/cp_process_f12.bsp')==sha(ROOT/'build'/AREA/'packed/cp_process_f12.bsp')
     target=profile/'passages'
     assert target.resolve()==target
     target.mkdir(exist_ok=True)
@@ -177,6 +247,8 @@ if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('run')
     args.add_argument('--install',action='store_true')
+    args.add_argument('--second',action='store_true')
     ns=args.parse_args()
+    if ns.second:include_yards()
     root=stage(ns.run)
     if ns.install:publish(root)

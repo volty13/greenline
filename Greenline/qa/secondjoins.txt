@@ -1,0 +1,25 @@
+# Approach and departure, taken at eye height and above the stock landing.
+redwestlead:r_shadows 0;setpos_exact 1054 1950 470;setang 1 45 0
+redwestfoot:setpos_exact 1145 2041 478;setang 13 45 0
+redwestfall:setpos_exact 1329 2225 574;setang 28 -135 0
+redwestplan:setpos_exact 1188 2084 981;setang 87 45 0
+redeastlead:setpos_exact 1822 1950 470;setang 1 45 0
+redeastfoot:setpos_exact 1913 2041 478;setang 13 45 0
+redeastfall:setpos_exact 2097 2225 574;setang 28 -135 0
+redeastplan:setpos_exact 1956 2084 981;setang 87 45 0
+redpier:setpos_exact 1402 612 544.03;setang 4 77 0
+redpierup:setpos_exact 1514 688 544.03;setang -20 137 0
+redtower:setpos_exact 1454 2242 724;setang -22 -9 0
+redmarker:setpos_exact 1120 1984 630;setang -10 20 0
+bluwestlead:setpos_exact -1054 -1950 470;setang 1 -135 0
+bluwestfoot:setpos_exact -1145 -2041 478;setang 13 -135 0
+bluwestfall:setpos_exact -1329 -2225 574;setang 28 45 0
+bluwestplan:setpos_exact -1188 -2084 981;setang 87 -135 0
+blueastlead:setpos_exact -1822 -1950 470;setang 1 -135 0
+blueastfoot:setpos_exact -1913 -2041 478;setang 13 -135 0
+blueastfall:setpos_exact -2097 -2225 574;setang 28 45 0
+blueastplan:setpos_exact -1956 -2084 981;setang 87 -135 0
+blupier:setpos_exact -1402 -612 544.03;setang 4 -103 0
+blupierup:setpos_exact -1514 -688 544.03;setang -20 -43 0
+blutower:setpos_exact -1454 -2242 724;setang -22 171 0
+blumarker:setpos_exact -1120 -1984 630;setang -10 -160 0

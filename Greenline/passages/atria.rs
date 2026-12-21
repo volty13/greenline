@@ -9,6 +9,7 @@ struct Window {
     power:f32,
     tint:f32,
     ambient:f32,
+    warm:f32,
     area:f32,
     samples:Vec<V>,
     disk:Vec<Ray>,
@@ -20,7 +21,7 @@ pub struct Garden {
 }
 
 impl Window {
-    fn new(raw:&[f32;13])->Window {
+    fn new(raw:&[f32;14])->Window {
         let c=[raw[0],raw[1],raw[2]];
         let r=[raw[3],raw[4],raw[5]];
         let d=unit([raw[6],raw[7],raw[8]]);
@@ -44,10 +45,10 @@ impl Window {
             p
         }).collect();
         Window{center:c,radius:r,axis:k,sun:d,depth:raw[9],power:raw[10],
-            ambient:raw[11],tint:raw[12],area:4.*r[u]*r[v],samples,disk}
+            ambient:raw[11],tint:raw[12],warm:raw[13],area:4.*r[u]*r[v],samples,disk}
     }
 
-    fn contribution(&self,scene:&Scene,p:V,n:V,ns:usize,na:usize,result:&mut V){
+    fn contribution(&self,scene:&Scene,p:V,n:V,ns:usize,na:usize,result:&mut [f32;4]){
         let k=self.axis;
         let delta=sub(self.center,p);
         let rise=delta[k];
@@ -56,7 +57,7 @@ impl Window {
         let u=(k+1)%3;
         let v=(k+2)%3;
         let cosine=dot(self.sun,n);
-        if cosine>0.015{
+        if self.power>0. && cosine>0.015{
             let margin=t*0.018+0.2;
             if (t*self.sun[u]-delta[u]).abs()<self.radius[u]+margin &&
                (t*self.sun[v]-delta[v]).abs()<self.radius[v]+margin {
@@ -87,14 +88,15 @@ impl Window {
             if scene.nearest(p,ray,len-0.6)<len-0.6 {continue;}
             sky+=(0.12+0.88*cos)*ray.d[k].abs()/(d2+pad);
         }
-        sky*=self.ambient*self.area/(na as f32);
-        result[0]+=sky;
-        result[1]+=sky*self.tint;
+        let flux=sky*self.area/(na as f32);
+        result[0]+=flux*self.ambient;
+        result[1]+=flux*self.ambient*self.tint;
+        result[3]+=flux*self.warm;
     }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn gp_openings(tri:*const Triangle, ntri:usize, ports:*const [f32;13], nw:usize)->*mut Garden {
+pub unsafe extern "C" fn gp_openings(tri:*const Triangle, ntri:usize, ports:*const [f32;14], nw:usize)->*mut Garden {
     let scene=Scene::new(std::slice::from_raw_parts(tri,ntri));
     let windows=std::slice::from_raw_parts(ports,nw).iter().map(Window::new).collect();
     Box::into_raw(Box::new(Garden{scene,windows}))
@@ -114,7 +116,7 @@ pub unsafe extern "C" fn gp_through(
         || ns==0 || ns>64 || na>64 {return 1;}
     let model=&*garden;
     let points=std::slice::from_raw_parts(pts,n);
-    let slice=if na==0 {1} else {3};
+    let slice=if na==0 {1} else {4};
     let normals=std::slice::from_raw_parts(normals,if na==0 {1} else {n});
     let results=std::slice::from_raw_parts_mut(out,n*slice);
     let chunk=n.div_ceil(threads.clamp(1,8)).max(4096);
@@ -124,7 +126,7 @@ pub unsafe extern "C" fn gp_through(
                 for (j,(&p,r)) in src.iter().zip(dst.chunks_mut(slice)).enumerate() {
                     let normal=normals[if na==0 {0} else {index*chunk+j}];
                     let eye=add(p,mul(normal,0.29));
-                    let mut value=[0.;3];
+                    let mut value=[0.;4];
                     for window in &model.windows {
                         window.contribution(&model.scene,eye,normal,ns,na,&mut value);
                     }

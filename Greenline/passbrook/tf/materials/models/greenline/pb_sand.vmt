@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/pb_sand"
+	"$model" "1"
+	"$nocull" "1"
+	"$color2" "[1.16 1.17 1.17]"
+}

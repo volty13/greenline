@@ -21,10 +21,10 @@ medroof:setpos_exact -241 -1706 654;setang -5 -20 0
 lobbyteam:setpos_exact 2430 436 584;setang 2 96 0
 lobbybeam:setpos_exact -2396 -933 647;setang -7 87 0
 lobbywide:setpos_exact 2288 1082 611;setang 5 -72 0
-# The planted end of the long flank and its turn toward last.
+# The seating bay at the end of flank and its turn toward last.
 flankgarden:setpos_exact 3040 2405 619;setang -1 7 0
 flankbay:setpos_exact -3228 -2502 590;setang -2 163 0
-# Full skyline window, including the left mullion, from both sides of IT.
+# Adjoining hall and window mullions from both sides of IT.
 skywindow:setpos_exact 1292 86 556;setang 1 23 0
 cityframe:setpos_exact -1341 -340 564;setang 2 143 0
 # Upper connector light well, with the floor and the exit to last.

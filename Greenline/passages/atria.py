@@ -48,12 +48,12 @@ def cut(i,verts):
 
 @lru_cache(None)
 def openings():
-    """Center, half extents, sun direction, ray depth, sun, sky and green bounce."""
+    """Center, half extents, direction, depth, sun, sky, foliage and warm fill."""
     rows=[]
-    def add(a,b,d,depth,energy,sky,green):
+    def add(a,b,d,depth,energy,sky,green,warm=0.):
         a,b,d=map(lambda x:np.asarray(x,float),(a,b,d))
         assert np.all(b>=a) and np.count_nonzero(a==b)==1
-        rows.append([*((a+b)/2.),*((b-a)/2.),*(d/np.linalg.norm(d)),depth,energy,sky,green])
+        rows.append([*((a+b)/2.),*((b-a)/2.),*(d/np.linalg.norm(d)),depth,energy,sky,green,warm])
     for x0,y0,x1,y1,z in (*manifest('passcanopy','apertures'),*manifest('spawnroof','apertures')):
         sign=1 if y0>0 else -1
         if z==912:dx,dy=(-.39,.44) if abs(x0+x1)>200 else (-.34,.31)
@@ -72,27 +72,32 @@ def openings():
         for folder in GLASS:
             for spec in manifest(folder,'panes'):
                 if np.sign(spec['min'][0])!=sign:continue
+                # Sun can reach the plant bench and the pine through the
+                # high openings. The repair bench and shelving are indoors.
+                # Their warm ceiling light is diffuse through both panes.
                 if folder=='spawngarden':
-                    add(spec['min'],spec['max'],(sign,-.29*sign,.49),118.,.92,1.,.36)
+                    add(spec['min'],spec['max'],(sign,-.29*sign,.49),118.,.34,.54,.24,.53)
                     continue
                 if folder=='spawnview':
-                    add(spec['min'],spec['max'],(sign,.38*sign,.49),116.,.96,1.,.04)
+                    add(spec['min'],spec['max'],(sign,.38*sign,.49),116.,0.,.24,0.,.44)
+                    continue
+                if folder=='passvista':
+                    add(spec['min'],spec['max'],(sign,-.38*sign,.49),116.,0.,.43,0.,.18)
                     continue
                 if folder=='passbrook':
                     # The pine grows 92 units into the recess. Include the
                     # far crown and stop the sunlight before the rear wall.
-                    add(spec['min'],spec['max'],(sign,.32*sign,.44),139.,.93,1.,.33)
+                    add(spec['min'],spec['max'],(sign,.32*sign,.44),139.,.60,.69,.18,.44)
                     continue
-                vista=folder=='passvista'
-                add(spec['min'],spec['max'],(sign,-(.38 if vista else .28)*sign,.49),
-                    116.,.96 if vista else .82,1.,.04 if vista else .52)
-        def pair(a,b,d,depth,energy,sky,green):
+                assert folder=='passit'
+                add(spec['min'],spec['max'],(sign,-.28*sign,.49),116.,.82,1.,.52)
+        def pair(a,b,d,depth,energy,sky,green,warm=0.):
             m=np.array([sign,sign,1])
-            add(np.minimum(a*m,b*m),np.maximum(a*m,b*m),d*m,depth,energy,sky,green)
+            add(np.minimum(a*m,b*m),np.maximum(a*m,b*m),d*m,depth,energy,sky,green,warm)
         z=776 if sign>0 else 772
         pair([1344,688,z],[1728,688,z+64],[-.32,-1.,.66],91.,.55,.65,.78)
         pair([352,1112,642],[352,1560,825],[1.,-.28,.60],124.,.67,.88,.84)
-        pair([3458,2338,602],[3458,2558,738],[1.,-.28,.48],96.,.92,1.,.4)
+        pair([3458,2338,602],[3458,2558,738],[1.,-.28,.48],96.,.47,.60,.06,.47)
     return np.ascontiguousarray(rows,'f')
 
 def exterior(scene):
@@ -150,7 +155,7 @@ class Windows:
         self.fn.argtypes=[ptr,ptr,ptr,z,ptr,z,z,z]
         self.fn.restype=ct.c_int
         ports=openings()
-        assert tri.flags.c_contiguous and tri.dtype==np.float32 and ports.shape[1]==13
+        assert tri.flags.c_contiguous and tri.dtype==np.float32 and ports.shape[1]==14
         self.ref=create(tri.ctypes.data,len(tri),ports.ctypes.data,len(ports))
         assert self.ref
 
@@ -166,7 +171,7 @@ class Windows:
         n=np.ascontiguousarray(n,'f')
         assert p.ndim==2 and p.shape[1]==3 and self.ref
         assert n.shape==(3,) if fine else p.shape==n.shape
-        out=np.zeros(len(p) if fine else p.shape,'f')
+        out=np.zeros(len(p) if fine else (len(p),4),'f')
         a=4 if self.quick else (16 if fine else 26)
         b=0 if fine else (8 if self.quick else 48)
         assert self.fn(self.ref,p.ctypes.data,n.ctypes.data,len(p),out.ctypes.data,

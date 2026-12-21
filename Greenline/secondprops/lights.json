@@ -1,0 +1,50 @@
+[
+  {
+    "prop": 830,
+    "model": "sy_gate",
+    "entity": 777,
+    "hammerid": 1066227,
+    "origin": [
+      87.0,
+      2346.6,
+      789.644
+    ],
+    "fixture": "Horizontal 31 by 23 ivory LED behind original glow"
+  },
+  {
+    "prop": 831,
+    "model": "sy_gate",
+    "entity": 774,
+    "hammerid": 1065955,
+    "origin": [
+      -87.0,
+      -2342.6,
+      790.406
+    ],
+    "fixture": "Horizontal 31 by 23 ivory LED behind original glow"
+  },
+  {
+    "prop": 834,
+    "model": "sy_gate",
+    "entity": 770,
+    "hammerid": 1065529,
+    "origin": [
+      -491.43,
+      -1857.0,
+      798.627
+    ],
+    "fixture": "Horizontal 31 by 23 ivory LED behind original glow"
+  },
+  {
+    "prop": 836,
+    "model": "sy_gate",
+    "entity": 763,
+    "hammerid": 1065122,
+    "origin": [
+      476.951,
+      1855.95,
+      792.834
+    ],
+    "fixture": "Horizontal 31 by 23 ivory LED behind original glow"
+  }
+]

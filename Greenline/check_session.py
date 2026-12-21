@@ -38,13 +38,16 @@ def test(args):
     folder=HERE/'qa'/args.name
     folder.mkdir(exist_ok=True,parents=True)
     dst=install(HERE/'build/tf',3 if args.blue else 2,args.player,mid=args.mid_profile)
-    if args.passages:
+    second=getattr(args,'second',False)
+    if args.passages or second:
         assert not args.previous_mid and not args.baseline and args.mid_profile
-        orig=HERE/'build/passages'
+        assert not (args.passages and second)
+        root=HERE/'build'/('second' if second else 'passages')
+        orig=root
         if args.iteration:
             assert re.fullmatch('[a-z0-9_]+',args.iteration)
             orig=orig/args.iteration
-            assert orig.resolve().is_relative_to(HERE/'build/passages')
+            assert orig.resolve().is_relative_to(root)
         if args.packed:orig=orig/'packed'
         orig=orig/'cp_process_f12.bsp'
     elif args.previous_mid:
@@ -161,10 +164,10 @@ if __name__=='__main__':
     source=a.add_mutually_exclusive_group()
     for flag in ('baseline','packed'):source.add_argument('--'+flag,action='store_true')
     source.add_argument('--previous-mid',metavar='BACKUP',help='Compare with a saved private build')
-    for flag in ('blue','exercise','launcher','mid-profile','passages'):a.add_argument('--'+flag,action='store_true')
+    for flag in ('blue','exercise','launcher','mid-profile','passages','second'):a.add_argument('--'+flag,action='store_true')
     a.add_argument('--player',default='soldier')
     a.add_argument('--width',type=int,default=1440)
     a.add_argument('--route')
-    a.add_argument('--iteration',help='Use a staged folder below build/passages with --passages')
+    a.add_argument('--iteration',help='Use a staged folder below build/passages or build/second')
     test(a.parse_args())
 

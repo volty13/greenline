@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/greenline/yg_soil"
+	"$model" "1"
+	"$nocull" "1"
+}

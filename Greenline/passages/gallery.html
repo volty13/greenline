@@ -91,11 +91,11 @@ nav button[aria-pressed=true]:after{content:"";height:2px;background:var(--lime)
  main{display:grid;grid-template-columns:1fr 250px;column-gap:28px;align-items:start}
  .controls{grid-column:1/-1}
  #viewer{grid-column:1;grid-row:2}
- #browse{grid-column:2;grid-row:2}
- nav{border-top:none;gap:6px 16px;margin-bottom:19px}
+ #browse{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;contain:size}
+ nav{border-top:none;gap:6px 16px;margin-bottom:15px;flex-shrink:0}
  nav button{padding:0 0 7px;font-size:13px}
- #choices{display:flex;flex-direction:column;gap:10px}
- #choices button{flex-direction:row;align-items:center;gap:14px;width:100%;min-height:51px}
+ #choices{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;padding:4px 9px 5px 4px;scrollbar-width:thin;scrollbar-color:#58645d transparent;overscroll-behavior:contain}
+ #choices button{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:51px;flex-shrink:0}
  #choices img{width:clamp(86px,10.6vh,120px)}
 }
 @media(max-width:960px){#choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -133,7 +133,7 @@ nav button[aria-pressed=true]:after{content:"";height:2px;background:var(--lime)
 </header>
 <main>
 <div class="controls">
-  <h1 id="title" aria-live="polite">IT gardens</h1>
+  <h1 id="title" aria-live="polite">Flank recess</h1>
   <div id="tools">
     <div class="switch" aria-label="View" role="group">
       <button data-view="stock">Before</button><button data-view="mix">Compare</button><button data-view="now">Greenline</button>
@@ -191,6 +191,7 @@ nav button[aria-pressed=true]:after{content:"";height:2px;background:var(--lime)
 <script>
 "use strict";
 const shots=/*__SHOTS__*/[];
+const revisions=new Set(/*__REVISIONS__*/[]);
 const cameras=/*__CAMERAS__*/{};
 const $=id=>document.getElementById(id);
 const groups=[...new Set(shots.map(row=>row[0]))];
@@ -207,10 +208,10 @@ function addButton(container,label,handler) {
 }
 function divide() {
   if(!customSplit){
-    // On the opening view, put the handle just before the first garden.
+    // Leave more room around narrow window views.
     // Retain room for the reference label on smaller screens.
     const minSplit=Math.ceil(11400/Math.max(1,$('box').clientWidth));
-    range.value=Math.min(45,Math.max(minSplit,shots[current][1]==='glasshouse'?15:38));
+    range.value=Math.min(45,Math.max(minSplit,['flankview','glasshouse','stockroom','storeedge','drumred','drumroom','terracered','terraceblu'].includes(shots[current][1])?15:38));
   }
   const v=Number(range.value);
   stage.style.setProperty('--split',v+'%');
@@ -225,6 +226,19 @@ function view(m) {
   $('open').href=imagePath(current,m==='stock');
   divide();
 }
+// Scroll the list independently so that the comparison stays in place
+// while stepping through long sections with the arrow keys.
+function showThumbnail(){
+  const list=$('choices'),button=list.querySelector('[aria-pressed=true]');
+  if(!button||list.scrollHeight<=list.clientHeight||document.fullscreenElement)return;
+  const item=button.getBoundingClientRect(),box=list.getBoundingClientRect();
+  if(item.top<box.top+4)list.scrollTop+=Math.floor(item.top-box.top-4);
+  else if(item.bottom>box.bottom-4)list.scrollTop+=Math.ceil(item.bottom-box.bottom+4);
+}
+function choose(index){
+  select(index);
+  if($('title').getBoundingClientRect().top<0)$('title').scrollIntoView({block:'start'});
+}
 function select(index,write=true) {
   if($('pose').open)$('pose').close();
   current=(index+shots.length)%shots.length;
@@ -235,14 +249,17 @@ function select(index,write=true) {
   $('fresh').src=imagePath(current);
   $('fresh').alt='Greenline · '+label;
   $('old').src=imagePath(current,true);
-  $('old').alt=(source==='stock'?'Stock Process':'Previous Greenline')+' · '+label;
+  const previous=['Lighting','Second','Approaches'].includes(group)||key.startsWith('drum')||revisions.has(key)?'Previous':'v1.2.0';
+  document.querySelector('[data-source=before]').textContent=previous;
+  document.querySelector('.before').textContent=source==='stock'?'Stock TF2':previous;
+  $('old').alt=(source==='stock'?'Stock Process':previous+' Greenline')+' · '+label;
   if(area!==group){
     area=group;
     Array.from($('areas').children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
     $('choices').replaceChildren();
     shots.forEach(([g,id,name],i)=>{
       if(g!==group)return;
-      const b=addButton('choices',name,()=>select(i));
+      const b=addButton('choices',name,()=>choose(i));
       b.dataset.index=i;
       const img=new Image();
       img.src=imagePath(i);
@@ -252,6 +269,7 @@ function select(index,write=true) {
   }
   Array.from($('choices').children).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===current)));
   view(mode);
+  showThumbnail();
   if(write&&location.hash!=='#'+key) {
     try{history.replaceState(null,'','#'+key)}catch{location.hash=key}
   }
@@ -265,12 +283,11 @@ function full(){
   else if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>$('open').click());
   else $('open').click();
 }
-groups.forEach(g=>addButton('areas',g,()=>select(shots.findIndex(row=>row[0]===g))));
+groups.forEach(g=>addButton('areas',g,()=>choose(shots.findIndex(row=>row[0]===g))));
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
 document.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{
   source=b.dataset.source;
   document.querySelectorAll('[data-source]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
-  document.querySelector('.before').textContent=b.textContent;
   if(mode==='now')mode='mix';
   select(current,false);
 });
@@ -308,7 +325,8 @@ addEventListener('keydown',e=>{
     select(current+(e.key==='ArrowRight'?1:-1));
   }
 });
-addEventListener('resize',divide);
+addEventListener('resize',()=>{divide();showThumbnail()});
+addEventListener('fullscreenchange',()=>{divide();showThumbnail()});
 addEventListener('hashchange',deepLink);
 deepLink();
 </script>

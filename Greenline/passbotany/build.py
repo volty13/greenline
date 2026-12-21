@@ -29,6 +29,28 @@ DAIS=[2156.,688.,592.]
 BAY=[2648.,936.,576.]
 Z=np.array([0.,0.,1.])
 
+# Three loose groups. The combined roots sit at the exact center of the bed
+# in both axes. Taller shoots, short fans and stones alternate along the walk.
+COURT_CANES=(
+    (-10,-99,77,1.95,(-4,-5),[92,-52,25]),
+    (6,-86,96,2.25,(-1,-9),[-12,124,-53,43]),
+    (-7,-69,86,1.68,(2,6),[74,-65,42]),
+    (3,-12,71,1.62,(4,-8),[-120,57]),
+    (-8,2,108,2.3,(-2,3),[-27,80,-103,26]),
+    (11,11,81,1.8,(2,10),[110,0,-94]),
+    (-7,66,103,2.1,(1,-5),[-46,76,-88,0]),
+    (3,81,87,2.04,(4,9),[-62,98,19]),
+    (9,106,58,1.35,(1,1),[32,115]))
+DESK_CANES=((-2,-6,45.,1.55,(1.,-.7),[119,163],.59),
+            (5,0,54.,1.62,(-1.,.6),[-119,-32,149],.58),
+            (-3,6,37.,1.06,(-1.,.2),[60,216],.49))
+COURT_ROCKS=((-9,-40,17,18,24,5),(10,-32,10,9,10,4),(16,-48,8,7,9,6),
+             (-12,33,8,14,10,7),(9,42,13,12,16,5),(-12,103,10,9,9,6))
+DESK_ROCKS=((8,-6,3.,4.,4.,5),(-10,6,3.,4.,5.,5),(3,10,3.,4.,3.,5))
+COURT_FERNS=((8,-111,.93),(15,-74,.77),(-22,-58,.81),(-21,-14,.73),
+             (17,2,.75),(1,29,.76),(15,59,1.07),(-10,112,.81),(20,92,.61))
+DESK_FERNS=((-7,-6,.57),)
+
 
 def materials():
     from textiles import write_model_texture, uv, gauss, sm, fbm
@@ -54,11 +76,17 @@ def materials():
         side=p[...,0]-sites[idx[...,0],0]
         tone=.2+amp*light*(.70+.22*gauss(d/1.1)+.14*side)
         tone+=.055*fbm(x,y,42,60,4)
+        # Derive contact shadows from the same layout as the model.
+        canes,rocks,ferns=(DESK_CANES,DESK_ROCKS,DESK_FERNS) if little else (COURT_CANES,COURT_ROCKS,COURT_FERNS)
+        assert np.allclose(np.mean([row[:2] for row in canes],axis=0),[0.,0.])
         shade=1.
-        for a,b,w,h in ([(0,0,11,12)] if little else
-                        [(-7,-72,23,37),(-4,-30,20,19),(11,-13,15,12),
-                         (-17,21,14,21),(5,78,23,34),(3,103,16,18)]):
-            shade*=1.-.7*gauss((p[...,0]-a)/w)*gauss((p[...,1]-b)/h)
+        for a,b,w,h,*_ in rocks:
+            shade*=1.-.82*gauss((p[...,0]-a)/(1.31*w))*gauss((p[...,1]-b)/(1.31*h))
+        for a,b,_,r,*_ in canes:
+            d=np.hypot(p[...,0]-a,p[...,1]-b)
+            shade*=1.-.58*gauss(d/(r*1.63))-.28*gauss(d/(r*4.8))
+        for a,b,s in ferns:
+            shade*=1.-.72*gauss(np.hypot(p[...,0]-a,p[...,1]-b)/(s*8.))
         rgb=(tone*shade)[...,None]*[65,68,61]
         write_model_texture('pb_grit'+str(int(little)),rgb,clamp=True,plus={'$noshadow':1})
 
@@ -206,39 +234,27 @@ def fern(m,foot,size):
 
 def garden(m):
     z=shell(m,False)
-    for x,y,w,h,t,c in [(-9,-32,17,21,28,5),(8,-16,13,16,14,4),(16,-32,9,7,9,6),
-                        (-16,18,8,16,10,7),(9,105,14,12,18,5),(-8,100,10,9,9,6)]:
+    for x,y,w,h,t,c in COURT_ROCKS:
         outcrop(m,[x,y,z],[w,h,t],c)
     for _ in range(39):
         x,y=m.rng.uniform([-29,-109],[29,109])
         d=m.rng.uniform(1.75,4.4)
         outcrop(m,[x,y,z],[d,1.25*d,.62*d],int(m.rng.choice([3,6,7])))
-    # Group the tallest and most widely flaring canes toward the rail.
-    for x,y,h,r,tilt,branches in [
-            (-9,-96,78,1.95,(-4,-5),[92,-52,25]),
-            (4,-82,96,2.25,(-1,-9),[-12,124,-53,43]),
-            (-15,-66,86,1.68,(2,6),[74,-65,42]),
-            (12,-57,61,1.62,(3,6),[-120,57]),
-            (-14,49,84,1.87,(4,-13),[-27,80,-103]),
-            (4,61,104,2.35,(2,-4),[110,0,-94,56]),
-            (-10,74,111,2.1,(1,4),[-46,76,-88,0]),
-            (11,89,80,2.04,(4,9),[-62,98,19]),
-            (-14,93,58,1.35,(1,12),[32,115])]:
+    for x,y,h,r,tilt,branches in COURT_CANES:
         bamboo(m,[x,y,z],h,r,tilt,branches)
-    for x,y,size in [(8,-111,.93),(15,-74,.77),(-22,-55,.81),(17,-1,1.02),
-                     (-5,27,.76),(15,53,1.07),(-13,110,.9),(24,94,.6)]:
+    for x,y,size in COURT_FERNS:
         fern(m,[x,y,z-.32],size)
 
 
 def desktop(m):
     z=shell(m,True)
-    for x,y,w,h in [(6,-7,4.,5.),(-6,4,5.,7.),(3,10,3.,4.)]:
-        outcrop(m,[x,y,z],[w,h,w*1.12],5)
+    for x,y,w,h,t,c in DESK_ROCKS:
+        outcrop(m,[x,y,z],[w,h,t],c)
     # A shorter counterpart in the clipped end of the equipment recess.
-    bamboo(m,[3,-6,z],48.,1.55,(1.,-1.),[119,163],.59)
-    bamboo(m,[4,4,z],58.,1.62,(1.,2.),[-119,-32,149],.58)
-    bamboo(m,[-4,3,z],39.,1.06,(-3.,.5),[60,216],.49)
-    fern(m,[-7,-6,z-.25],.57)
+    for x,y,h,r,tilt,branches,scale in DESK_CANES:
+        bamboo(m,[x,y,z],h,r,tilt,branches,scale)
+    for x,y,size in DESK_FERNS:
+        fern(m,[x,y,z-.25],size)
 
 
 def build():

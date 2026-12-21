@@ -53,7 +53,7 @@ def inspect(s,keys,bsp,channel):
     # Stripe height changes have their own textures. Where two versions
     # meet on a flat wall the actual colours should still agree, including
     # at the short returns above the lobby staircase on either team.
-    wall=set(inlays.RIBBONS)|{'wall','band'}
+    wall=set(inlays.COURSES)|{'wall','band'}
     pairs=[]
     for a,b,p,q in zip(*shared_segments(np.array(ids),s.xyz)):
         length=np.linalg.norm(q-p)

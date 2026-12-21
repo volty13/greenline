@@ -5,6 +5,7 @@ import hashlib
 import re
 import struct
 import sys
+from collections import Counter
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ from room import Atlas,VMap
 from validation import check
 from validation.assets import check_assets,require
 from validation.edges import shared_segments
-from passages import finish,thresholds,replay,probes
+from passages import finish,foliage,thresholds,replay,probes,screens,inlays
 from midcargo import verify as freight
 from passmarks import wayfind
 from sun import decode
@@ -128,23 +129,58 @@ def materials(s,base,new,keys,stats):
 def stripe_corners(s,keys,sampler,stats,mode):
     """Compare the stripe on each side of a bend in the actual lit BSP."""
     from passages import inlays
-    paint=set(inlays.RIBBONS)|{'wall','band'}
+    paint=set(inlays.COURSES)|{'wall','band'}
     walls=[i for i in keys if keys[i] in paint and not s.model[i] and abs(s.nrm[i,2])<.03]
-    # Stripe ends at the lobby jambs, the inset upper doors and the short
-    # garden wall. On every other turn both sides must meet at the same Z.
-    stops={(6887,7002),(6987,7161),(9941,10063),(9868,10066),
-           (6885,6987),(9863,10063),(6228,6244),(10210,10213),
-           (7208,7322),(9296,9324)}
-    checked=wrapped=0
+    # The only free ends are the two short garden walls.
+    stops={(7208,7322),(9296,9324)}
+    # The long inside wall has an 8-unit starter, a short mid section
+    # and a long Last face. Verify the whole plane, both bends and the
+    # short return to the jamb even if the source route boundary moves.
+    rollout=set()
+    for turn in finish.ROLLOUT:
+        require(all(keys.get(i)=='landing' for i in turn),f'Unpainted rollout wall {turn}')
+        for i,j in ((0,1),(3,4)):
+            rollout.add(tuple(sorted((turn[i],turn[j]))))
+    require(all(keys.get(i)==k for i,k in finish.STAIR_FINISH.items()),'Lobby door paint')
+    rollout.update({(6887,7002),(6987,7161),(9941,10063),(9868,10066),
+                    (6885,6987),(9863,10063),(6971,6986),(10060,10061)})
+    checked=wrapped=grooves=0
     seen=set()
-    def green(rgb):
-        return (rgb[:,1]>rgb[:,2]*1.65)&(rgb[:,1]>40)
+    def green(i,p,q,points):
+        nonlocal grooves
+        rgb=sampler.at(i,points)
+        # A shaded vertical groove through the paint can fall to 39/255
+        # at the sewer gate. Identify it by hue and check the absolute
+        # elevation too, even when both adjoining faces are equally dark.
+        paint=(rgb[:,1]>rgb[:,2]*1.65)&(rgb[:,1]>32)
+        if keys[i] not in inlays.COURSES:return paint
+        shift=96 if i in finish.BROOK_BANK else 0
+        z_world=points[:,2]+shift
+        expected=np.zeros(len(points),bool)
+        for bottom,top in inlays.COURSES[keys[i]]:
+            expected|=(z_world>=bottom)&(z_world<top)
+            joint=(bottom+top)/2+2-shift
+            if min(p[2],q[2])+2<=joint<=max(p[2],q[2])-2:
+                # The physical highlight is one texel below the panel edge.
+                # Check its position in the actual lit atlas, independently of
+                # the two boundary heights. A flat painted strip fails here.
+                z=joint+np.array([-2.,-.125,2.])
+                sample=sampler.at(i,p+((z-p[2])/(q[2]-p[2]))[:,None]*(q-p))
+                colour=(sample[:,2]+1)/(sample[:,1]+1)
+                require(colour[1]-max(colour[0],colour[2])>.34,f'Missing bevel on {i} at {joint}')
+                grooves+=1
+                # Filtering the bright joint can make the single sample at
+                # the crossing look neutral. Only bridge that isolated pixel.
+                gap=abs(points[1:-1,2]-joint)<.65
+                paint[1:-1]|=gap&paint[:-2]&paint[2:]
+        require(np.array_equal(paint,expected),f'Unexpected stripe coverage at {i}')
+        return paint
     for a,b,p,q in zip(*shared_segments(np.array(walls),s.xyz)):
         if abs(p[2]-q[2])<4 or s.v.norm[a]@s.v.norm[b]>.9999:continue
         n=max(8,int(np.ceil(np.linalg.norm(q-p))))
         points=p+((np.arange(n)+.5)/n)[:,None]*(q-p)
-        left=green(sampler.at(a,points))
-        right=green(sampler.at(b,points))
+        left=green(a,p,q,points)
+        right=green(b,p,q,points)
         checked+=1
         pair=tuple(sorted((int(a),int(b))))
         if left.any()!=right.any():
@@ -152,26 +188,40 @@ def stripe_corners(s,keys,sampler,stats,mode):
             seen.add(pair)
         elif left.any():
             require(np.array_equal(left,right),f'Stripe height changes at {pair}')
+            rollout.discard(pair)
             wrapped+=1
-    require(seen==stops and wrapped>=290,'Missing painted turns or stripe ends')
-    stats.append(f'{mode} {checked} corners, {wrapped} matching stripe turns, {len(seen)} intentional ends')
+    require(not rollout,f'Unverified rollout corners {rollout}')
+    require(seen==stops and wrapped>=304,'Missing painted turns or stripe ends')
+    require(grooves==506,'Missing or misplaced painted panel joints')
+    stats.append(f'{mode} {checked} corners, {wrapped} matching turns, {grooves} bevels, {len(seen)} intended ends')
 
 def daylight(s,new,keys,stats):
     """Check the compiled images at their actual BSP positions on each team."""
     from passages import atria,inlays,joints
     require(all(keys[i]=='band' for i in finish.approach(s)),'Truss patch at the mid sign')
-    for k,(bottom,top) in inlays.RIBBONS.items():
+    last=new.zip.read('materials/greenline/gl_band.vtf')
+    ceramic=np.frombuffer(last,'u1')[-1024*2048*3:].reshape(2048,1024,3)[1408:1680]
+    for k,bands in inlays.COURSES.items():
         raw=new.zip.read('materials/greenline/gp_'+k+'.vtf')
         image=np.frombuffer(raw,'u1')[-1024*2048*3:].reshape(2048,1024,3)
-        green=image[:,:,1].astype(int)-image[:,:,2]>65
         z=1024-(np.arange(2048)+.5)/4
-        require(np.all(green==((z>bottom)&(z<top))[:,None]),f'Interrupted {k} stripe')
-        for line in range(512,1025,128):
-            if bottom-42<=line<=top+42 and (line<=bottom-4 or line>=top+4):
-                row=(1024-line)*4
-                strip=image[np.arange(row-12,row+13)%2048]
-                gradient=np.linspace(*strip[[0,-1]].astype(float),len(strip))
-                require(np.abs(strip-gradient).max()<=1.,f'Double score next to {k} stripe')
+        marked=np.zeros(len(image),bool)
+        for bottom,top in bands:
+            inside=(z>bottom)&(z<top)
+            marked|=inside
+            trim=(len(ceramic)-inside.sum())//2
+            # Include the bright joint and both vertical recesses in this comparison.
+            require(trim>=0 and np.array_equal(image[inside],ceramic[trim:len(ceramic)-trim]),
+                    f'Interrupted panel joints or paint in {k} stripe')
+            for line in range(512,1025,128):
+                if bottom-42<=line<=top+42 and (line<=bottom-4 or line>=top+4):
+                    row=(1024-line)*4
+                    strip=image[np.arange(row-12,row+13)%2048]
+                    gradient=np.linspace(*strip[[0,-1]].astype(float),len(strip))
+                    require(np.abs(strip-gradient).max()<=1.,f'Double score next to {k} stripe')
+        outside=image[~marked].astype(int)
+        require((outside[:,:,1]-outside[:,:,2]).max()<=65,f'Excess paint outside {k} stripe')
+    stats.append(f'{len(inlays.COURSES)} corridor finishes have Last’s recessed panel joints')
     require(inlays.RIBBONS['wing']==(776,840) and inlays.RIBBONS['loft']==(772,836),
             'IT band does not meet the two glass sills')
 
@@ -179,7 +229,7 @@ def daylight(s,new,keys,stats):
     stripe_corners(s,keys,sampler,stats,'HDR')
     panes=atria.panes()
     require(set(panes)=={7485,7486,8778,8779,7473,8710,5958,9857,8506,8341,7285,9403},
-            'Missing garden or city pane')
+            'Missing interior or courtyard pane')
     require(len(atria.openings())==34,'Missing opening in an indoor route')
     for i,sign in ((7285,1),(9403,-1)):
         target=np.sort(np.array([[1664,1320,508],[1664,1560,602]])*[sign,sign,1],axis=0)
@@ -224,6 +274,67 @@ def daylight(s,new,keys,stats):
         stats.append(f'{len(pairs)} lit joins on channel {channel}, worst median colour jump '
                      f'{pairs[0][0]:.2f}/255, worst 95th percentile {tail:.2f}/255')
 
+def desk_clearance(s,new,stats):
+    """Test compiled case vertices against the actual partitions on both teams."""
+    from scipy.spatial.transform import Rotation
+    from passages.inlays import RIBBONS
+    _,names,_,_,records=new.parse_props()
+    gaps=[]
+    sides=set()
+    for row in check.PROP.iter_unpack(records):
+        key=Path(names[row[6]]).stem
+        if key not in ('pc_instrument_0','pc_instrument_2','pcv_gallery'):continue
+        model='models/greenline/'+key
+        charts=freight.charts(new.zip.read(model+'.mdl'),new.zip.read(model+'.vvd'))
+        pts=np.concatenate([verts[:3].T for _,verts in charts])
+        x,y,z=Rotation.from_euler('ZYX',[row[4],row[3],row[5]],degrees=True).apply(pts).T
+        x,y,z=x+row[0],y+row[1],z+row[2]
+        red=row[0]>0
+        if key=='pcv_gallery':
+            lo,hi=RIBBONS['wing' if red else 'loft']
+            require(abs(z.min()-lo)<.1 and abs(z.max()-hi)<.1,
+                    f'IT diffuser exposes lower stripe at {row[:3]}')
+            require(row[14:17]==row[:3],'Lighting origin missing from mounted run')
+            sides.add(red)
+            continue
+        # At Last the template desk sits partly within a 16-unit partition.
+        # Check its far face, then the backwalls of the spawn and IT consoles.
+        if abs(row[0])>4000:face=5892 if red else 10835
+        elif abs(row[0])>2000:face=7340 if red else 9562
+        else:face=7550 if red else 8765
+        wall=s.xyz[face]
+        require(np.ptp(wall[:,0])<.001 and wall[:,1].min()<=y.min()<=y.max()<=wall[:,1].max(),
+                f'Unexpected wall behind {key} at {row[:3]}')
+        dist=(x-wall[0,0])*np.sign(row[0]-wall[0,0])
+        require(dist.min()>=1.,f'{key} too close to wall {face} at {row[:3]}')
+        gaps.append(dist.min())
+    require(len(gaps)==14 and len(sides)==2,'Missing wall desks or IT gallery')
+    stats.append(f'Both IT fixtures match the band. All 14 desks clear the wall by at least {min(gaps):.2f} units')
+
+
+def readouts(new):
+    # A missing readout, the former powered-down texture and a busy full
+    # grid must each fail even if the average brightness looks plausible.
+    for name,w,h,dark in [('pc_scope_2',1024,512,True),('psx_standby',512,128,True),
+                          ('pc_scope_0',1024,512,False),('psd_meter',1024,512,False),
+                          ('sp_telemetry',1024,1024,True)]:
+        image=freight.paint(new.zip,name,w,h)
+        for panel in np.split(image,4 if name=='sp_telemetry' else 1):
+            level=panel.mean(axis=2)
+            content=(level>145) if dark else (level<140)
+            lo,hi=(45.,75.) if dark else (197.,227.)
+            require(lo<np.median(level)<hi and .018<content.mean()<.075 and level.std()>18.,
+                    f'Blank, noisy or dim readout on {name}')
+            require((panel[:,:,1].astype(int)-panel[:,:,2]>45).sum()>60,
+                    f'Missing level marker on {name}')
+        vmt=new.zip.read('materials/models/greenline/'+name+'.vmt').lower()
+        require(b'$selfillum' not in vmt and b'$additive' not in vmt,f'Unexpected glow on {name}')
+    art=new.zip.read('materials/greenline/gp_telemetry.vtf')
+    rgb=np.frombuffer(art,'u1')[-2048*1024*3:].reshape(1024,2048,3).astype(int)
+    highlight=rgb[:,:,1]-rgb[:,:,2]>45
+    require(.005<highlight.mean()<.025,'Unexpected coverage of the IT link marker')
+
+
 def panels(s,new,stats):
     for i in (4451,4658):
         a=new.tinfo[new.faces[i]['tx'],:8].reshape(2,4)
@@ -235,14 +346,31 @@ def panels(s,new,stats):
         mesh=f'models/greenline/pc_instrument_{style}'
         material=f'pc_scope_{style}'
         charts=dict(freight.charts(new.zip.read(mesh+'.mdl'),new.zip.read(mesh+'.vvd')))
-        require('sp_telemetry' not in charts and material in charts,'Old dark screen')
+        require('sp_telemetry' not in charts and material in charts,'Wrong instrument glass')
         x,y,z,u,v=charts[material]
         width=np.linalg.norm(np.ptp(np.stack((x,y),axis=1)[v==0],axis=0))
         height=np.linalg.norm(np.ptp(np.stack((x,y,z),axis=1)[u==0],axis=0))
         require(np.isclose(width/height,2.,atol=.0002),f'Stretched display on {style}')
-        image=freight.paint(new.zip,material,1024,512)
-        require(181.<image.mean()<235. and image.std()>24.,'Instrument contrast')
-    stats.append('Two full-width wall displays, 2:1 angled screens and light instrument faces')
+    for model,material in [('pc_service_idle','pc_scope_2'),('psx_monitor','psx_standby'),
+                           ('psx_uniform','psx_standby')]:
+        stem='models/greenline/'+model
+        charts=dict(freight.charts(new.zip.read(stem+'.mdl'),new.zip.read(stem+'.vvd')))
+        require('sp_telemetry' not in charts and material in charts,f'Original screen still on {model}')
+    desk_clearance(s,new,stats)
+    readouts(new)
+    _,names,_,_,records=new.parse_props()
+    counts=Counter(Path(names[row[6]]).stem for row in check.PROP.iter_unpack(records))
+    slate={'pc_instrument_2':8,'pc_service_idle':3,'psx_monitor':2,'psx_uniform':2}
+    for model,count in {**slate,'psd_meter':2,'psd_route':2,'pc_instrument_0':6}.items():
+        require(counts[model]==count,f'Unexpected number of {model} in final BSP')
+    from passcove.layout import RUNS
+    require(all(counts['pcv_'+name]==2 for name,*_ in RUNS),'Missing upper wall lighting')
+    watch=sum(count for name,count in counts.items() if name.startswith('sp_workstation_'))
+    require(watch==12,'Unexpected observation station count')
+    stats.append(f'{sum(slate.values())} slate readouts, {watch} observation desks, clean instrument faces and both route boards')
+    mitres=sum(run.corners() for run in RUNS)
+    require(mitres>=40,'Missing illuminated wall returns')
+    stats.append(f'{len(RUNS)*2} upper glass runs with {mitres*2} lit corners')
 
 def verify(path):
     orig=VMap(build.REF)
@@ -265,11 +393,17 @@ def verify(path):
     keys=finish.select(s,routes)
     require(set(np.flatnonzero(new.faces!=base.faces))==keys.keys(),'Painted area differs from survey')
     require({i for i in keys if base.faces[i]!=orig.faces[i]}==finish.refinished(s),
-            'Unexpected changes to existing Greenline faces outside the truss and supply rooms')
+            'Unplanned refinishing outside the truss, supply rooms, upper turns and lobby jambs')
     require([(a,b) for a,b,_ in base.gl]==[(a,b) for a,b,_ in new.gl],'Game section order changed')
-    for (name,version,source),(_,_,payload) in zip(base.gl,new.gl):
-        if name!='sprp':require(source==payload,f'Unexpected game section {name}')
     stats=[];notes=[]
+    require(sum(name=='dprp' for name,_,_ in new.gl)==1,'Missing detail sprite table')
+    for (name,version,source),(_,_,payload) in zip(base.gl,new.gl):
+        if name=='dprp':
+            require(version==4,'Unexpected detail sprite version')
+            removed=foliage.verify_details(source,payload)
+            stats.append(f'Removed {removed} grass sprites in the two enclosed lobby courts')
+        elif name!='sprp':
+            require(source==payload,f'Unexpected game section {name}')
     entities(base,new,stats)
     painted=(new.mats!='greenline/gl_void')&(new.faces!=base.faces)
     check.check_corner_normals(base,new,stats,painted=painted)
@@ -292,6 +426,8 @@ def verify(path):
         stats.append(f'{selected.sum()} corridor samples on channel {channel}, mean {intensity.mean():.3f}')
     materials(s,base,new,keys,stats)
     boundaries(s,base,new,keys,stats)
+    from passglass.verify import courtyard
+    courtyard(new,stats)
     daylight(s,new,keys,stats)
     panels(s,new,stats)
     freight.check(new.zip,stats)
@@ -325,6 +461,9 @@ def verify(path):
         if vhv and int(vhv[1]) in changed:
             require(k not in new.zip.NameToInfo,'Stale vertex lighting')
             continue
+        if k==screens.ATLAS:
+            require(new.zip.read(k)==inlays.workstation_atlas(),'Stale observation desk readouts')
+            continue
         out=new.zip.getinfo(k)
         require((entry.file_size,entry.CRC)==(out.file_size,out.CRC),f'Earlier asset {k} changed')
     for name,file in build.files():
@@ -338,7 +477,7 @@ def verify(path):
     for line in stats:print(line)
     for warning in notes:print('REVIEW:',warning)
     print(f'{len(keys)} corridor faces, {len(changed)} prop replacements, {after-before} additions. '
-          'Four truss wall runs and both supply rooms refinished. Stock physics, entity logic and visibility intact.')
+          'Four truss wall runs, two supply rooms and both rollout turns refinished. Stock physics, entity logic and visibility intact.')
     require(not notes,'Unresolved review notes')
     print(f'PASS. SHA-256 {hashlib.sha256(new.raw).hexdigest()}')
 

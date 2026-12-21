@@ -11,7 +11,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/'kit')]
 from room import Atlas,VMap,ORIG
 from assemble import prop_edits,planar_normals,write_map
 from middle import STOCK,OUTPUT as PREVIOUS
-from passages import finish,inlays,light,replay
+from passages import finish,foliage,inlays,light,replay,screens
 from passmarks import wayfind
 
 LOCAL=ROOT/'build/passages'
@@ -100,7 +100,12 @@ def pack(base,repl,assets):
             k=entry.filename
             vhv=re.fullmatch(r'sp_(?:hdr_)?(\d+)\.vhv',k,re.I)
             if vhv and int(vhv[1]) in repl:continue
-            write(z,k,base.zip.read(entry))
+            # Refresh the screen pixels on the observation desks without
+            # touching their collision, model, material or light samples.
+            if k==screens.ATLAS:
+                write(z,k,inlays.workstation_atlas())
+            else:
+                write(z,k,base.zip.read(entry))
         for k,path in files():write(z,k,path.read_bytes())
         for k,v in sorted(assets.items()):write(z,k,v)
         print(len(z.NameToInfo),'packed assets',flush=True)
@@ -126,7 +131,10 @@ def build(quick=False):
     changes.update(planar_normals(base,keys))
     changes[45]=overlays(base,keys,tx)
     changes.update(tx.lumps())
-    changes[35],repl=prop_edits(base,finish.PACKS,replacements(),manifest=finish.manifest)
+    changes[35],repl=prop_edits(base,finish.PACKS,replacements(),manifest=finish.manifest,
+                                 mirror_fn=finish.opposite)
+    changes[35]=[(name,ver,foliage.prune_details(blob) if name=='dprp' else blob)
+                 for name,ver,blob in changes[35]]
     changes[40]=pack(base,repl,inlays.assets(s,base)|tx.daylight|replay.assets())
     for i in range(64):
         if i not in changes and orig.lumps[i]!=base.lumps[i]:changes[i]=base.lumps[i]

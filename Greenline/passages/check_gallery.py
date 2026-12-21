@@ -9,7 +9,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'kit')]
 from mid.check_viewer import BROWSER
-from passages.gallery import page,SHOTS
+from passages.gallery import page,SHOTS,include_yards
 
 TEST=r"""<script>
 window.addEventListener('load',async()=>{
@@ -22,9 +22,17 @@ try{
     test($('old').src.endsWith(shots[current][1]+'_'+source+'.png'),'wrong reference');
     test($('reference').querySelector('[aria-pressed=true]').dataset.source===source,'active baseline');
     test($('fresh').src.endsWith('/'+shots[current][1]+'.png'),'wrong current');
+    const base=source==='stock'?'Stock TF2':['Lighting','Second','Approaches'].includes(shots[current][0])||shots[current][1].startsWith('drum')||revisions.has(shots[current][1])?'Previous':'v1.2.0';
+    test(document.querySelector('.before').textContent===base,'incorrect reference label');
     test($('title').textContent===shots[current][2],'incorrect scene title');
     test(document.documentElement.scrollWidth<=innerWidth+1,'horizontal overflow');
     test($('choices').querySelector('[aria-pressed=true]').textContent===shots[current][2],'active thumbnail');
+    if(innerWidth>=1250){
+      const list=$('choices').getBoundingClientRect();
+      const thumb=$('choices').querySelector('[aria-pressed=true]').getBoundingClientRect();
+      test(thumb.top>=list.top&&thumb.bottom<=list.bottom,'thumbnail out of view '+shots[current][1]);
+      test(list.bottom<=$('viewer').getBoundingClientRect().bottom+1,'gallery taller than photo and controls');
+    }
     test($('areas').querySelector('[aria-pressed=true]').textContent===shots[current][0],'active route');
     const box=$('box').getBoundingClientRect();
     test(Math.abs(box.width*9-box.height*16)<2,'frame proportions');
@@ -137,4 +145,6 @@ def check(path):
 if __name__=='__main__':
     run=sys.argv[1]
     assert re.fullmatch('[a-z0-9_]+',run)
-    check(ROOT/'build/passages/review'/run)
+    area='second' if '--second' in sys.argv else 'passages'
+    if area=='second':include_yards()
+    check(ROOT/'build'/area/'review'/run)
