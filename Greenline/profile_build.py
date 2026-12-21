@@ -66,6 +66,7 @@ alias gl_photo "script ::GLMidPhoto()"
 # The public release contains just the BSP. Prepare a fresh local profile
 # without the development capture folders required by ship_mid.py.
 RELEASES={
+    'd8028969cf507852362c8324c7581d760758380e8a45a5ba7bd40b60579beabe':'v2.0.0',
     '2fa98c2218232af7ab3186bf1c5015f57a7376d71fdadd1a323993352a8b4303':'v1.3.0',
     'fc3ca654d8429f828a75793e8820960d276312930a396dd72d57abadfedde914':'v1.2.0',
     '7a1c2c7bb31163e6096de8112796c30cc05b13b4c94471cabd8fb9a3cc5ffc04':'v1.1.0',

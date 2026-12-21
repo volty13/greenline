@@ -120,7 +120,7 @@ li+li { margin-top: 26px; padding-top: 24px; border-top: 1px solid #ffffff1a }
 li::before { content: counter(step,decimal-leading-zero); font: 500 15px/1.6 var(--mono); color: var(--lime); margin-top: 2px }
 h3 { font-size: 21px; line-height: 1.3; font-weight: 550; letter-spacing: -.026em; margin-bottom: 7px }
 code { font: .9em var(--mono); color: #e7ece8; overflow-wrap: anywhere }
-li p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+.lead a, li p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
 .cmd { background: var(--bg); border: 1px solid #ffffff1a; border-radius: 6px; justify-content: space-between; margin-top: 16px; padding: 0 3px 0 16px; min-height: 48px }
 .cmd button { width: 43px; height: 43px; display: grid; place-items: center; color: var(--muted) }
 #copyResult { color: var(--lime); font-size: 14px }

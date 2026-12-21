@@ -1,14 +1,26 @@
 # Greenline · Process F12
 
-[**Download the BSP**](https://github.com/volty13/greenline/releases/download/v1.3.0/cp_process_f12.bsp) · [In-game showcase](https://volty13.github.io/greenline/) · [Release notes](https://github.com/volty13/greenline/releases/tag/v1.3.0) · [Build guide](Greenline/README.md) · [Launcher](Greenline/launcher/README.md)
+[**Download the BSP**](https://github.com/volty13/greenline/releases/download/v2.0.0/cp_process_f12.bsp) · [In-game showcase](https://volty13.github.io/greenline/) · [Release notes](https://github.com/volty13/greenline/releases/tag/v2.0.0) · [Build guide](Greenline/README.md) · [Launcher](Greenline/launcher/README.md)
 
 Greenline is a playable reskin of **cp_process_f12** for Team Fortress 2. Explore it locally or play back a Process F12 demo with the original routes, collision and camera movement.
 
 [![Greenline mid in TF2, with a white observatory, lime glass and numbered freight containers](site/shots/mid.webp)](https://volty13.github.io/greenline/#view/mid)
 
+## Greenline 2
+
+Light now falls across the pipes, railings and equipment as it does on the walls around them. The roof trim follows the turns from mid to second, and the shutters share the same finish on both sides. Inside, the IT consoles and spawn briefing rooms have new Frutiger Aero graphics.
+
+| Mid walkway | Side gate at second |
+| --- | --- |
+| [![Bamboo behind green glazing along the sunlit walkway at mid](site/v2/walkway.png)](site/v2/walkway.png) | [![Outdoor steps and white roof trim in the shade at second](site/v2/second.png)](site/v2/second.png) |
+| **IT consoles** | **Spawn briefing room** |
+| [![Two consoles beneath a blue and green globe display in IT](site/v2/it.png)](site/v2/it.png) | [![A row of workstations beneath the world chart in spawn](site/v2/briefing.png)](site/v2/briefing.png) |
+
+These four TF2 captures show the lighting pass just before the final update to pipe shadows. Open any image at full resolution.
+
 ## All five points
 
-Both teams now have a finished second point. The asphalt splits around the rocks, follows the ramps up to the capture deck and runs beneath the catwalks. On the way to Last, look through the lobby window for the maple court.
+At second, the asphalt splits around the rocks, follows the ramps up to the capture deck and runs beneath the catwalks. On the way to Last, look through the lobby window for the maple court.
 
 | [Second from the landing](https://volty13.github.io/greenline/#view/spireupper/stock) | [Choke to second](https://volty13.github.io/greenline/#view/spirechoke/stock) |
 | --- | --- |
@@ -18,11 +30,11 @@ Both teams now have a finished second point. The asphalt splits around the rocks
 | **[Plant bench in spawn](https://volty13.github.io/greenline/#view/labnear)** | **[Last atrium](https://volty13.github.io/greenline/#view/lastcheck)** |
 | [![A plant bench lit by the window in spawn](site/thumbs/labnear.webp)](https://volty13.github.io/greenline/#view/labnear) | [![The capture point beneath the skylight at Last](site/thumbs/lastcheck.webp)](https://volty13.github.io/greenline/#view/lastcheck) |
 
-[Open the showcase](https://volty13.github.io/greenline/) to drag between stock TF2 and Greenline, browse by area or copy a camera position. All 149 views were captured in TF2. The same gallery runs offline from [site/index.html](site/index.html) after downloading the source.
+[Open the showcase](https://volty13.github.io/greenline/) to drag between stock TF2 and Greenline, browse by area or copy a camera position. All 149 matched views were captured in TF2 for v1.3.0. The same gallery runs offline from [site/index.html](site/index.html) after downloading the source.
 
 ## Play or film
 
-1. Download [`cp_process_f12.bsp`](https://github.com/volty13/greenline/releases/download/v1.3.0/cp_process_f12.bsp). Keep the original filename for demo playback.
+1. Download [`cp_process_f12.bsp`](https://github.com/volty13/greenline/releases/download/v2.0.0/cp_process_f12.bsp). Keep the original filename for demo playback.
 2. Place the file in `tf/maps/` inside a **separate local TF2 profile**. Keep the original map in your normal game installation for online matches.
 3. Start that profile and enter `map cp_process_f12` in the console, or load a Process F12 recording.
 
@@ -30,8 +42,9 @@ Custom models, materials and baked lighting are packed into the BSP. You need Te
 
 ## Downloads
 
-| Release | Areas included | BSP size |
+| Release | Highlights | BSP size |
 | --- | --- | ---: |
+| [v2.0.0](https://github.com/volty13/greenline/releases/tag/v2.0.0) | Local lighting, continuous roof trim and Frutiger Aero displays | 269.3 MB |
 | [v1.3.0](https://github.com/volty13/greenline/releases/tag/v1.3.0) | All five points, connecting routes and spawns | 242.1 MB |
 | [v1.2.0](https://github.com/volty13/greenline/releases/tag/v1.2.0) | Mid, Last, corridors and spawns | 166.5 MB |
 | [v1.1.0](https://github.com/volty13/greenline/releases/tag/v1.1.0) | Mid and both last points | 118.6 MB |

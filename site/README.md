@@ -11,6 +11,8 @@
 
 ## Files
 
+The download buttons point to v2.0.0. The four images in [v2/](v2/) show the new walkway, stair, IT and briefing room lighting in TF2 before the last pipe shadow adjustment. The [project README](https://github.com/volty13/greenline#greenline-2) displays them together.
+
 All 149 camera positions pair the playable v1.3.0 map with stock Process F12 at 2560 × 1440. For 135 of those views you can also compare an earlier development build. The gallery preserves the full 16∶9 frame.
 
 `photos.js` lists the camera ID, area, title, position, angles and availability of an earlier build. The viewer reads it as a local script so the gallery works offline. `shots/` holds the full images and `thumbs/` holds the 768 × 432 previews. No account data or demo files are required.
