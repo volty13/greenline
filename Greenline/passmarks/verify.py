@@ -106,6 +106,12 @@ def verify(base,source,sheet):
             span=[struct.unpack_from('<2f',layer,off+280+12*k) for k in range(4)]
             assert np.allclose(np.ptp(span,axis=0),route.span)
             corners=center+((SHAPE*.5)*route.span)@np.stack([u,v])
+            if route.key=='pw_lobby':
+                from passcove.layout import RUNS
+                header=next(r for r in RUNS if r.name=='court').legs[0]
+                opening=source.lo[face,2]
+                gaps=[corners[:,2].min()-opening,header.a[3]-corners[:,2].max()]
+                assert np.allclose(gaps,16,atol=.1),('LAST placard clearance',gaps)
             samples=np.vstack([corners,center,(corners+np.roll(corners,1,axis=0))*.5])
             check_view(source,eye,samples,face)
             if sheet is not None:

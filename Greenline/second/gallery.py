@@ -4,6 +4,7 @@ SESSIONS={
     'j':('secondjoins',24,'joins_orig','joins_prior'),
     'h':('spirehero',10,'hero_orig','hero_prior'),
     'i':('itfix',48,'fitstock08','fitbefore08'),
+    'k':('yardfinish',64,'yardstock09','yardbefore09'),
 }
 
 # These angles show both iterations of the 02 marker and the high sign.
@@ -12,16 +13,19 @@ REVISIONS={'courtentry':'spire02h','axisred':'spire04h','axisblu':'spire04h',
            # Compare the planted court, both rollout turns and the stair
            # doorway to their matching views in the prior playable build.
            'courtred':'spire06f','courtyard':'spire06','glassred':'spire06',
-           'lobbywide':'spire06c','lobbybeam':'spire06c','split':'spire06',
+           'lobbywide':'spire06c','lobbybeam':'spire06c','split':'spire08',
            'uppersill':'spire06','upperwell':'spire06c','turnwell':'spire06g',
-           'relay':'spire06b',
+           'relay':'spire08b','dayroom':'spire08h',
+           'stockroom':'spire08g','storeturn':'spire08g','storeedge':'spire08f',
+           'advinred':'spire08d','homered':'spire08d','drumroom':'spire08s',
+           'spireplate':'spire08s','spiresouth':'spire08s',
            'opsnear':'spire07f','skywindow':'spire07c',
            'console':'spire07','readouts':'spire07','itturn':'spire07',
-           'lowguide':'spire07','briefblu':'spire07d','lockersblu':'spire07d',
+           'lowguide':'spire07','briefblu':'spire08d','lockersblu':'spire07d',
            'secinblu':'spire07d',
            'fitexitred':'fitbefore08','fitendblu':'fitbefore08',
            'fitwatchred':'fitbefore08','fitlobbyblu':'fitbefore08',
-           'fitforwardred':'fitbefore08','fitbriefred':'fitbefore08'}
+           'fitforwardred':'fitbefore08','fitbriefred':'spire08i'}
 
 GALLERY=[
     ('Second','terracered','RED second'),
@@ -58,7 +62,19 @@ GALLERY=[
     ('Approaches','spirerail','High ground'),
     ('Approaches','spiresewer','Sewer entrance'),
     ('Approaches','spirespawn','Forward spawn'),
-    ('Rooms','drumroom','Store window'),
+    ('Details','boilerred','RED boiler stairs'),
+    ('Details','boilernearblu','BLU boiler bay'),
+    ('Details','boilerturnred','Lobby corner'),
+    ('Details','eaveblu','Choke ledge'),
+    ('Details','eavehighred','Roof returns'),
+    ('Details','sashred','High windows'),
+    ('Details','ashheadblu','Day room slats'),
+    ('Details','wallred','Above the drums'),
+    ('Details','pumpred','Pump cabinets'),
+    ('Details','itboxblu','IT cabinet'),
+    ('Details','wallmapred','World chart'),
+    ('Details','roommapblu','BLU briefing room'),
+    ('Rooms','drumroom','Mid resupply'),
     ('Rooms','drumred','Barrel lid'),
     ('Rooms','fitexitred','Last exit'),
     ('Rooms','fitlobbyblu','Lobby controls'),

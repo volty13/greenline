@@ -12,12 +12,12 @@ from sun import encode,decode
 from occlusion import trace
 from stitch import stitch
 from passages.finish import manifest,ROOT,PACKS
-from passages import atria,cove,finish
+from passages import atria,cove,finish,inlays
 
 CACHE=ROOT/'build/passages/shade'
 JOBS=max(1,min(6,int(os.environ.get('GL_BAKE_THREADS',3))))
 
-def scene(s,base,keys):
+def scene(s,base,keys,*,omit=()):
     tris=[]
     # These are the physical walls, including those outside the selected
     # corridors. Upper walls of second must occlude the light at the exits.
@@ -41,7 +41,8 @@ def scene(s,base,keys):
         for part in atria.cut(i,verts):
             for j in range(1,len(part)-1):tris.append(part[[0,j,j+1]])
     groups=[np.array(tris,'f')]
-    for folder in ('midprops','midcargo','midforest','midtrim','midwindows','midatrium',*PACKS):
+    for folder in ('midprops','midcargo','midforest','midtrim','midrim','midwindows','midatrium',*PACKS):
+        if folder in omit:continue
         for name in ('casters','extras'):
             path=ROOT/folder/(name+'.npy')
             if path.exists():groups.append(np.load(path,allow_pickle=False))
@@ -142,7 +143,7 @@ def penumbra(p,n):
         glow[ids]+=proximity*np.clip(-n[ids,2]+.2,.2,1.)*np.sqrt(power)
     return glow
 
-def field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,fine):
+def field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,fine,contact):
     # Cool ambient shade and a warm, raking shaft of light on the floors.
     from passages import sunprint
     sky,room,lamps=smooth(records,faces,taps,.82).T
@@ -192,7 +193,15 @@ def field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,fine):
     factor[street]=1.-np.minimum(ao[street,None],.91)*[.56,.54,.54]
     factor[kinds=='white']*=.965
     factor[kinds=='trim']*=1.08
-    factor[kinds=='gate']*=1.06
+    factor[kinds=='shutter']*=1.06
+    factor*=1.-contact[:,None]
+    # The planted court is recessed 64 units behind the lobby. Carry the
+    # soft contact shade from each return onto the rear wall, across the
+    # split at sill height. Keep paint height and floor lighting unchanged.
+    recess=(np.abs(np.abs(y)-320.)<.01)&(np.abs(x)>=2287.99)&(np.abs(x)<=2624.01)
+    recess&=(z>=575.99)&(z<=832.01)&(n[:,1]*np.sign(y)>.999)
+    distance=np.minimum(abs(abs(x[recess])-2288.),abs(abs(x[recess])-2624.))
+    factor[recess]*=1.-np.exp(-(distance[:,None]/38.)**2)*[.146,.132,.096]
     def expose(visible):
         value=(shell+(full-shell)*visible[:,None])*factor
         return (np.clip(value,.252,1.52)**2.2 * [316.,314.,323.]).astype('f')
@@ -213,9 +222,13 @@ def bake(s,base,keys,tx,quick=False):
     tri=scene(s,base,keys)
     exterior=atria.exterior(tri)
     with atria.Windows(tri,quick) as windows:
-        solar,ao,taps,glass=measurements(exterior,p,n,quick,windows)
-        lighting=field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,tx.highres)
-        stitch(s,faces,tx,records,lighting,continuous=True,finishes=keys)
+        rays,contact=cove.receivers(p,n)
+        solar,ao,taps,glass=measurements(exterior,rays,n,quick,windows)
+        lighting=field(s,keys,faces,p,n,f,records,solar,ao,taps,glass,tx.highres,contact)
+        # A painted course changes the albedo, never the light arriving
+        # at a joint. Solve the common lighting across all ceramic sheets.
+        glaze={i:('wall' if k in inlays.COURSES else k) for i,k in keys.items()}
+        stitch(s,faces,tx,records,lighting,continuous=True,finishes=glaze)
         tint=lighting[:,:3]
         # Match the diffuse floor at the room thresholds before applying
         # the sharp window shadows. The older ramp chart is pre-exposed.

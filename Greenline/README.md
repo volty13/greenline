@@ -50,6 +50,8 @@ To rebuild Last yourself instead, run `assemble.py` and `packsize/pack.py` with 
 
 ### 2. Add mid
 
+The [Mid roof models](midrim/build.py) and [Second roof models](secondtrim/build.py) are already compiled. If you change their profiles, prepare the stock BSP from step 3 first. Then run `& $py -B .\midrim\build.py` and `& $py -B .\secondtrim\build.py` before rebuilding the map so the baked shadows match the new trim.
+
 ```powershell
 & $py -B .\middle.py
 & $py -B .\mid\verify.py
@@ -78,6 +80,7 @@ The [interior notes](passages/README.md) cover lighting, room boundaries, panel 
 & $py -B .\yards.py
 & $py -B .\second\verify.py
 & $py -B .\packsize\pack.py --second
+& $py -B .\validation\polish.py
 ```
 
 The [second-point build](second/README.md) adds both yards, approaches and exterior catwalks. The final local output is **`build/second/packed/cp_process_f12.bsp`**. Use this BSP for local play, or use the v1.3.0 download above.

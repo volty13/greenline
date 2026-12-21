@@ -26,7 +26,6 @@ os.chdir(TEMP)
 from mesh import Mesh,SRC
 from textiles import uv,sm,gauss,mix,fbm,sat,write_model_texture,MATROOT
 from passglass.build import panel,solid,rim,planting,CASE_STEMS
-from passglass.court import GROUPS
 assert MATROOT==TEMP/'tf/materials' and SRC==TEMP/'stems'
 
 class Insert(Mesh):
@@ -44,7 +43,7 @@ def materials():
     x,y=uv(256,64)
     paint=x[...,None]*np.ones(3)*255+(y[...,None]-.5)*[30.,6.,-52.]
     write_model_texture('yg_alloy',paint,clamp=True,plus={'$color2':'[1.14 1.14 1.14]'})
-    for label,alpha in (('yg_crystal',26.),('yg_seaglass',65.),('yg_frost',115.)):
+    for label,alpha in (('yg_crystal',26.),('yg_seaglass',65.)):
         u,v=uv(256,256)
         edge=np.minimum.reduce([u,1.-u,v,1.-v])
         seal=gauss(edge/.052)
@@ -74,7 +73,7 @@ def materials():
 def glazing(m,pane):
     r=m.r
     wide=r.name=='trio'
-    finish='yg_crystal' if wide else ('yg_frost' if r.name=='upper' else 'yg_seaglass')
+    finish='yg_crystal' if wide else 'yg_seaglass'
     border=3.45 if wide else 2.67
     for a,b,n in r.slots:
         class At:
@@ -101,6 +100,15 @@ def glazing(m,pane):
 
 # Between side planters there is a continuous oiled ash seat on a recessed
 # ceramic plinth. The center bay stays open all the way to the back wall.
+# The day room keeps its original three-stem clump independently of
+# the maple that replaced the old bamboo planting in the lobby court.
+DAYROOM_CLUMP=(
+    (((18.,28.,-4.1,73.,.92,5),(24.,33.,2.7,85.,1.14,6),
+      (31.5,26.,2.8,51.,.74,4)),
+     ((0,3,-4.,-4.,3.,5),(0,4,9.,-3.,3.,6),(0,5,-4.,1.,5.,5),
+      (1,3,7.,-4.,2.,5),(1,4,13.,1.,4.,5),(1,5,-6.,-3.,-4.,4),
+      (1,6,6.,2.,3.,5),(2,3,6.,1.,-2.,5),(2,4,5.,-4.,4.,4)))
+)
 POTS=((34.,47.,58.,39.,17.,1.07),(317.,41.,58.,39.,16.,1.03))
 # Integrated bench near the gorge and a ceramic upstand behind the western
 # clerestory. Keep enough room between the returns to read the depth.
@@ -128,7 +136,7 @@ def furniture(m):
         solid(m,(a,l,2.84),(b,q,rise-.68),214,.55)
         solid(m,(a-.26,l-.26,rise-.78),(b+.26,q+.26,rise),236,.55)
         panel(m,'yg_soil',[[(x,y,rise+.07) for x in (a+1.4,b-1.4)] for y in (l+1.4,q-1.4)])
-        group=GROUPS[0] if idx==0 else (CASE_STEMS,None)
+        group=DAYROOM_CLUMP if idx==0 else (CASE_STEMS,None)
         center=np.mean([p[:2] for p in group[0]],axis=0)
         def place_plant(p):
             return (np.asarray(p)-[*center,16.])*scale+[cx,cy,rise-.31]
@@ -145,12 +153,13 @@ def furniture(m):
     solid(m,(77.,58.,16.6),(275.,89.,18.7),150,.94)
     panel(m,'yg_ash',[[(x,y,18.75) for x in (77.,275.)] for y in (58.,89.)])
     panel(m,'yg_ash',[[(x,57.94,z) for x in (77.,275.)] for z in (16.6,18.75)])
-    # A short run of timber ribs at the end of the seat. The low-relief
-    # section and shadowed returns remain in view from an oblique angle.
+    # The wall lining is inset .09 units at both ends. Tuck each rib and
+    # its veneer .05 units into it so an upward view never sees an end cap.
+    bottom,top=.04,m.r.h-.04
     for i in range(7):
         x=102.+7.*i
-        solid(m,(x,119.,.18),(x+5.,123.98,119.),86,.92)
-        panel(m,'yg_ash',[[(x+p,118.94,z) for z in (.18,119.)] for p in (0.,5.)],
+        solid(m,(x,119.,bottom),(x+5.,123.98,top),86,.92)
+        panel(m,'yg_ash',[[(x+p,118.94,z) for z in (bottom,top)] for p in (0.,5.)],
               us=(.03,.96),vs=(.13*i+.086,.13*i+.004))
 
 def lights(m):
@@ -163,11 +172,6 @@ def lights(m):
         solid(m,(x0-1.35,y0-1.35,lower),(x1+1.35,y1+1.35,r.h-.03),189,.52)
         solid(m,(x0-.61,y0-.61,lower-.31),(x1+.61,y1+.61,lower+.09),238,.54)
         panel(m,'yg_opal',[[(x,y,lower-.39) for x in (x0,x1)] for y in (y0,y1)])
-    if r.name=='upper':
-        # High frosted opening. Broad ceramic sunshades are legible in
-        # silhouette from the spire even when only the soffit can be seen.
-        for x in (35.,112.,189.):
-            solid(m,(x,13.,.11),(x+6.,r.depth-.1,r.h-.11),199,.34)
 
 def foliage(m,face,w,h):
     image=Image.new('L',(2*w,2*h))
@@ -241,19 +245,22 @@ def surface(m,face):
         light*=.77+.23*sm(0.,r.h*.52,z)
         if side:
             light*=.42 if face=='left' else .71
-        if r.name in ('bench','upper'):
+        if r.name=='bench':
             light*=.56
         base=mix((132.,155.,159.),(252.,240.,204.),light)
         lime=mix((93.,133.,28.),(190.,222.,34.),light)
         low,high={'trio':(.59,.87),'west':(.4,.96),'gallery':(.57,.84),
-                  'upper':(.09,.33),'bench':(.1,.81)}[r.name]
+                  'upper':(.57,.84),'bench':(.1,.81)}[r.name]
         stripe=sm(low-.01,low,z/r.h)*sm(high+.01,high,z/r.h)
         base=mix(base,lime,stripe)
         for l,b in r.wells:
             wash=gauss((x-(l+b)*.5)/((b-l)*(.57+.6*v)))*gauss((v-.12)/.58)
             base+=wash[...,None]*[28.,25.,16.]
-        if face=='back' and main:
-            ao*=1.-.56*sm(100.,102.,x)*sm(151.,149.,x)*sm(121.,118.,z)
+    if main and not side:
+        # Keep the contact shade continuous behind the slats, with a
+        # small soft return onto the ceiling and the floor.
+        ribs=sm(100.,102.,x)*sm(151.,149.,x)
+        ao*=1.-ribs*(.19*gauss((r.depth-y)/6.) if flat else .56)
     if main and face in ('floor','back'):
         ao*=1.-foliage(m,face,w,h)
     # The cladding grid turns the corners without offsetting the lime line.
@@ -322,6 +329,7 @@ def build():
             props.append([piece.name,r.origin.tolist(),[0,r.yaw,0],
                          (x0-r.origin).tolist(),(x1-r.origin).tolist()])
     for file in (TEMP/'tf').rglob('yg_*'):
+        if file.stem=='yg_frost':continue  # Obsolete in older staging directories.
         if file.suffix not in ('.vmt','.vtf','.mdl','.vvd','.vtx'):continue
         if file.suffix=='.vtf':check_vtf(file.read_bytes(),file.name)
         target=HERE/file.relative_to(TEMP)

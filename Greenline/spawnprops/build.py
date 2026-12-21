@@ -113,15 +113,15 @@ def uniform():
         block(m,25.76,26.38,y-1.67,y+1.67,40.,53.,92,.17)
         block(m,26.27,26.94,y-.85,y+.85,40.9,49.57,172,.17)
         m.box(LEAF,[26.24,y-.76,50.69],[26.54,y+.76,52.18],1.22)
-    # The stock rack has two side hooks, plus a raised area across the last
-    # two doors. Follow those projections rather than thickening the bank.
+    # Keep the end hooks and the raised stock profile. Carry the display
+    # housing across the matching door pairs, centred on the six-door bank.
     m.box(ALLOY,[-3.47,-103.56,69.76],[22.08,-89.37,87.89],.93,True)
     m.box(WHITE,[21.6,-103.87,70.62],[23.25,-89.68,86.99])
     m.box(ALLOY,[-3.6,89.17,78.33],[17.74,94.08,87.95])
     m.box(PEARL,[16.54,88.4,78.57],[18.2,94.28,87.24])
-    block(m,23.41,30.43,18.02,69.85,61.78,79.8,198,.56)
-    block(m,30.33,30.89,20.36,67.51,63.98,77.59,75,.22)
-    display(m,31.04,43.93,70.78,45.3)
+    block(m,23.41,30.43,-69.85,69.85,61.94,79.94,198,.56)
+    block(m,30.33,30.89,-23.58,23.58,64.14,77.74,75,.22)
+    display(m,31.04,0.,70.94,45.3)
     return m
 
 

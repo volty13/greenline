@@ -36,7 +36,9 @@ ROUTES=(
           (2,'arrow_lt_red',7780),(162,'arrow_lt_blue',9157)),
     Route('pw_divider','MID','<>',(1536,1120,780),(120,32),
           (108,'sign090',506),(107,'sign090',1528)),
-    Route('pw_lobby','LAST','>',(2624,800,764),(128,36),
+    # Center above the console opening with a 16-unit margin below the
+    # court glazing. Its old centre put the top 10 units behind the sill.
+    Route('pw_lobby','LAST','>',(2624,800,738),(128,36),
           (130,'sign073',7335),(85,'sign074',9509)),
 )
 

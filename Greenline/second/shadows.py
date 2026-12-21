@@ -83,7 +83,9 @@ def charts(s,keys,tx,records,sun):
         # on two landings at height 576. The ray origin sits 0.42 above.
         assert np.max(abs(coords@normal-dist))<.26
         z=coords[:,2].min()
-        if k=='floor' and z>1030:continue
+        # Keep exposed roof plates in the same chart as their chamfers.
+        # Per-brush interpolation leaves a dark seam across upper landings
+        # and a stair-step where a narrow parapet shadows the next panel.
         remote=(abs(coords[:,0]).min()>2660 or abs(coords[:,1]).min()>2940
                 or abs(coords[:,0]).max()<580 or z>=930)
         thin=sum(s.v.faces[j]['area'] for j in faces)<.15*np.prod(np.ptp(

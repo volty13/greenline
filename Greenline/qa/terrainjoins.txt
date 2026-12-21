@@ -28,8 +28,8 @@ redpadcorner:setpos_exact 257 320 500;setang 33 -135 0
 redpadtoe:setpos_exact 380 265 468;setang 40 -90 0
 redpadwest:setpos_exact 189 66 480.03;setang 32 55 0
 redpadeast:setpos_exact 464 47 480.03;setang 24 106 0
-redpickup:setpos_exact -460 351 459;setang 10 -161 0
-redpickupnear:setpos_exact -464 257 481;setang 23 -173 0
+redpickup:setpos_exact -632 512 500;setang 18 -59 0
+redpickupnear:setpos_exact -764 342 548;setang 30 -19 0
 rednearrock:setpos_exact -556 441 481;setang 11 45 0
 redfarrock:setpos_exact 588 451 532;setang 21 109 0
 reddrain:setpos_exact -54 765 473;setang 10 90 0
@@ -39,8 +39,8 @@ redlow:setpos_exact 35 865 555;setang 32 -77 0
 redpath:setpos_exact -440 940 556;setang 22 -91 0
 redouter:setpos_exact -748 725 554;setang 20 20 0
 redfence:setpos_exact -681 557 544.03;setang 14 9 0
-redcistern:setpos_exact 464 648 548;setang 30 -159 0
-redseam:setpos_exact 462 843 573;setang 38 -58 0
+redcistern:setpos_exact 228 798 544;setang 18 -24 0
+redseam:setpos_exact 593 1048 618;setang 25 -105 0
 redhigh:setpos_exact -668 836 780;setang 35 -28 0
 redoverview:setpos_exact -970.57 376.59 792.32;setang 6.31 -17.18 0
 bluchoke:setpos_exact -954 -1908 514;setang 7 68 0
@@ -72,8 +72,8 @@ blupadcorner:setpos_exact -257 -320 500;setang 33 45 0
 blupadtoe:setpos_exact -380 -265 468;setang 40 90 0
 blupadwest:setpos_exact -189 -66 480.03;setang 32 -125 0
 blupadeast:setpos_exact -464 -47 480.03;setang 24 -74 0
-blupickup:setpos_exact 460 -351 459;setang 10 19 0
-blupickupnear:setpos_exact 464 -257 481;setang 23 7 0
+blupickup:setpos_exact 632 -512 500;setang 18 121 0
+blupickupnear:setpos_exact 764 -342 548;setang 30 161 0
 blunearrock:setpos_exact 556 -441 481;setang 11 -135 0
 blufarrock:setpos_exact -588 -451 532;setang 21 -71 0
 bludrain:setpos_exact 54 -765 473;setang 10 -90 0
@@ -83,7 +83,7 @@ blulow:setpos_exact -35 -865 555;setang 32 103 0
 blupath:setpos_exact 440 -940 556;setang 22 89 0
 bluouter:setpos_exact 748 -725 554;setang 20 -160 0
 blufence:setpos_exact 681 -557 544.03;setang 14 -171 0
-blucistern:setpos_exact -464 -648 548;setang 30 21 0
-bluseam:setpos_exact -462 -843 573;setang 38 122 0
+blucistern:setpos_exact -228 -798 544;setang 18 156 0
+bluseam:setpos_exact -593 -1048 618;setang 25 75 0
 bluhigh:setpos_exact 668 -836 780;setang 35 152 0
 bluoverview:setpos_exact 970.57 -376.59 792.32;setang 6.31 162.82 0

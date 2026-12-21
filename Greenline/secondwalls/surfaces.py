@@ -41,6 +41,24 @@ def _untouched(s):
     return (faces['tx'] == s.v.faces['tx']) & (faces['lofs'] == s.v.faces['lofs'])
 
 
+# Previous cuts through a continuous ledge split the sun exposure between
+# Mid and Second. Re-light only the four white corners at the truss and
+# the split BLU tower, together with the other half of the same plane.
+RETURNS={7810:(7812,'white'),7868:(7869,'white'),9164:(9162,'white'),
+         9240:(9239,'white'),8798:(9015,'trim'),8799:(9016,'wall')}
+
+
+# Both complete choke cheeks from the Mid entrance to the first outside
+# corner. The old steel-door fragments are cladding here. A full-height
+# strip crosses their heads, with the same white tile phase down to grade.
+CHOKE_BAND=frozenset((
+    7759,7764,7765,7775,7778,7779,7780,7781,7784,7789,7799,7804,7805,7806,
+    7807,7808,7841,7893,9136,9143,9144,9154,9155,9156,9157,9158,9189,9196,
+    9202,9212,9213,9214,9215,9216,9217,9270))
+CHOKE_BASE=frozenset((7777,7798,7840,9137,9197,9271))
+REPROJECT=RETURNS.keys() | CHOKE_BASE | CHOKE_BAND
+
+
 def _walls(s):
     # RED's sewer return and the antenna compound cross x=0. Fold on Y.
     x, y, z = s.c.T

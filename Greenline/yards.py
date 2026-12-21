@@ -90,6 +90,18 @@ def select(s,base):
         keys[i]='hidden'
     ids=sorted(keys)
     assert np.array_equal(base.faces[ids],s.v.faces[ids]),'Overlapping earlier work'
+    for i,(other,finish) in surfaces.RETURNS.items():
+        assert i not in keys and keys[other]==finish and s.skins[i]==s.skins[other]
+        assert s.model[i]==s.model[other]==0 and base.mats[i]=='greenline/gl_'+finish
+        assert np.dot(s.v.norm[i],s.v.norm[other])>.99999
+        assert abs((s.c[i]-s.c[other])@s.v.norm[i])<.01
+        keys[i]=finish
+    for i in surfaces.CHOKE_BASE | surfaces.CHOKE_BAND:
+        assert i not in keys and s.model[i]==0 and abs(s.nrm[i,2])<.001
+        assert base.mats[i] in ('greenline/gm_spandrel','greenline/gp_sun_wall')
+        assert 559.97<=s.low[i,0] and s.high[i,0]<=912.03
+        assert 1071.97<=s.low[i,1] and s.high[i,1]<=1680.03
+        keys[i]='wall' if i in surfaces.CHOKE_BASE else 'band'
     assert all(s.v.faces[i]['lofs']>=0 or k=='hidden' for i,k in keys.items())
     return dict(sorted(keys.items()))
 
@@ -162,10 +174,11 @@ def pack(base,repl,assets):
     data=memoryview(base.lumps[40])
     src=base.zip.infolist()
     seen=set()
+    road_sheets=choke.pages(base)
     with zipfile.ZipFile(stream,'w',allowZip64=False) as out:
         for index,entry in enumerate(src):
             name=entry.filename
-            if name in assets and (name==IT_PANEL or name in choke.PAGES):continue
+            if name in assets and (name==IT_PANEL or name in road_sheets):continue
             vhv=VHV.fullmatch(name)
             if vhv and int(vhv[1]) in repl:continue
             end=src[index+1].header_offset if index+1<len(src) else base.zip.start_dir
@@ -227,6 +240,11 @@ def build(quick=False):
     if not quick:
         assets.update(choke.recast(s,base,tx,keys,packs,daylight.CACHE/'approaches'))
     assets[IT_PANEL]=it_panel(base)
+    if not quick:
+        from second import hardware
+        changes[35],lit=hardware.bake(s,base,changes[35],keys,assets)
+        assert not lit.keys() & (assets.keys() | tx.art.keys())
+        assets.update(lit)
     changes[40]=pack(base,edits,assets|tx.art)
     for i in range(64):
         if i not in changes and orig.lumps[i]!=base.lumps[i]:changes[i]=base.lumps[i]

@@ -7,20 +7,23 @@ from passages import screens
 
 
 def materials():
-    write_model_texture('pc_scope_0',screens.signal(),clamp=True,plus={'$color2':'[1.46 1.48 1.43]'})
+    write_model_texture('pc_scope_0',screens.signal(),clamp=True,plus=screens.LIGHT)
     write_model_texture('pc_scope_2',screens.status(),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_chart',screens.cabinet(),clamp=True,plus=screens.LIGHT)
+    write_model_texture('pc_water',screens.boiler(),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_level',screens.level(),clamp=True,plus=screens.GAIN)
 
 
-def service_panel():
+def service():
+    # Match the metered panel on Last down to its original silver sill.
+    # A single front plane replaces fourteen raised bars and two labels.
     from fittings import panel,block,smd
     m=panel(False)
-    m.name='pc_service_idle'
-    # Keep the original display casing and its shadow line against the
-    # cabinet. Keep the readout flush with the glass.
+    m.name='pc_service_glass'
     block(m,2.58,3.13,-16.8,16.8,72.,89.,151)
     block(m,3.05,3.24,-16.,16.,72.75,88.25,59)
-    p=[[(3.29,y,z) for y in (-15.1,15.1)] for z in (88.,73.)]
-    m.grid('pc_scope_2',smd(p),[[(0.,0.),(1.,0.)],[(0.,1.),(1.,1.)]])
+    p=[[(3.29,y,z) for y in (-15.96,15.96)] for z in (88.21,72.79)]
+    m.grid('pc_chart',smd(p),[[(0.,0.),(1.,0.)],[(0.,1.),(1.,1.)]],reverse=True)
     return m
 
 

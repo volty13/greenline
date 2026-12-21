@@ -211,7 +211,7 @@ function divide() {
     // Leave more room around narrow window views.
     // Retain room for the reference label on smaller screens.
     const minSplit=Math.ceil(11400/Math.max(1,$('box').clientWidth));
-    range.value=Math.min(45,Math.max(minSplit,['flankview','glasshouse','stockroom','storeedge','drumred','drumroom','terracered','terraceblu'].includes(shots[current][1])?15:38));
+    range.value=Math.min(45,Math.max(minSplit,['flankview','glasshouse','stockroom','storeedge','boilerred','boilerturnred','drumred','drumroom','terracered','terraceblu'].includes(shots[current][1])?15:38));
   }
   const v=Number(range.value);
   stage.style.setProperty('--split',v+'%');
@@ -249,7 +249,7 @@ function select(index,write=true) {
   $('fresh').src=imagePath(current);
   $('fresh').alt='Greenline · '+label;
   $('old').src=imagePath(current,true);
-  const previous=['Lighting','Second','Approaches'].includes(group)||key.startsWith('drum')||revisions.has(key)?'Previous':'v1.2.0';
+  const previous=['Lighting','Second','Approaches','Details'].includes(group)||key.startsWith('drum')||revisions.has(key)?'Previous':'v1.2.0';
   document.querySelector('[data-source=before]').textContent=previous;
   document.querySelector('.before').textContent=source==='stock'?'Stock TF2':previous;
   $('old').alt=(source==='stock'?'Stock Process':previous+' Greenline')+' · '+label;

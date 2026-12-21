@@ -76,7 +76,7 @@ def interior_views(root):
             r,g,b=tile.transpose(2,0,1)
             assert (b-r>70).mean()<.015,(key,'skyline or missing wall')
             assert (tile.min(axis=2)>249).mean()<.04,(key,'clipped exposure')
-            if name in ('flank','pine','lab','store'):
+            if name in ('flank','pine','lab'):
                 leafy=(g>r+6)&(g>b+10)&(g<120)
                 wood=(r>b+22)&(r>g+5)&(g>b+6)
                 assert leafy.mean()>.016 and wood.mean()>.05,(key,'obscured planting or wood')
@@ -104,7 +104,7 @@ def interior_views(root):
     offset=(left+right+2-w)/2
     assert edges[left]>4 and edges[right]<-4 and .10*w<right-left<.13*w,'Planter is obscured'
     assert abs(offset)<.002*w,('Off-centre niche planter',offset)
-    print(f'15 window views, two planted maple courts and a planter offset of {offset:.1f} pixels at {w}px')
+    print(f'12 window views, three storage walls, two planted maple courts and a planter offset of {offset:.1f} pixels at {w}px')
 
 def readout(rgb,u,v,dx,dy,pale,label):
     """Sample an interior rectangle so the frame cannot pass as a lit trace."""
@@ -112,10 +112,16 @@ def readout(rgb,u,v,dx,dy,pale,label):
     panel=rgb[round((v-dy)*h):round((v+dy)*h),round((u-dx)*w):round((u+dx)*w)]
     value=panel.mean(axis=2)
     lo,mid,hi=np.percentile(value,[3,50,97])
+    if label[0].startswith(('fitpump','fitcabinet')):
+        assert 26.<mid<98. and hi-mid>50.,(label,'blank or overlit dial',lo,mid,hi)
+        return
+    r,g,b=panel.astype(np.int16).transpose(2,0,1)
+    assert (g>r+15.).mean()>.55 and (b>g+43.).mean()<.04,(label,'wrong glass tint')
+    assert hi-lo>54. and hi>138.,(label,'blank glass or lost highlight',lo,hi)
     if pale:
-        assert mid>135. and mid-lo>17.,(label,'missing dark trace',lo,mid,hi)
+        assert 150.<mid<219. and mid-lo>42.,(label,'missing leaf or globe',lo,mid)
     else:
-        assert 26.<mid<98. and hi-mid>23.,(label,'blank or overlit',lo,mid,hi)
+        assert 79.<mid<166. and hi-mid>28.,(label,'missing water or reflection',mid,hi)
 
 
 def screens(root,spawn=False):
@@ -131,7 +137,7 @@ def screens(root,spawn=False):
         with Image.open(root/(key+'.png')) as im:
             rgb=np.asarray(im.convert('RGB'))
         for point in points:readout(rgb,*point,(key,point[0]))
-    print('Instrument levels and traces verified at','both spawn boards' if spawn else 'IT and lobby')
+    print('Instrument colours and highlights verified at','both spawn boards' if spawn else 'IT and lobby')
 
 
 def hallway(rgb,label):
@@ -149,8 +155,27 @@ def hallway(rgb,label):
     assert door[0]-door[2]>15. and door.mean()<inside.mean(),(label,'missing timber door')
 
 
+def locker_alignment(rgb,key):
+    """Locate the bezel and both handles in the middle pair of doors."""
+    h,w=rgb.shape[:2]
+    luma=rgb.mean(axis=2)
+    x=np.arange(w)/w
+    def edges(top,bottom,limit,coverage,lo,hi):
+        strip=luma[round(top*h):round(bottom*h)]
+        hit=np.flatnonzero(((strip<limit).mean(axis=0)>coverage)&(x>lo)&(x<hi))
+        assert hit.size>3,(key,'missing frame or central locker handles')
+        return hit[0],hit[-1]
+    left,right=edges(.469,.51,90.,.78,.36,.67)
+    a,b=edges(.566,.607,125.,.52,.47,.54)
+    assert .10<(right-left)/w<.12 and .023<(b-a)/w<.032,(key,'incorrect frame width')
+    offset=(left+right-a-b)/2
+    assert abs(offset)<.0015*w,(key,'display offset from door pair',offset)
+    print(f'{key} screen offset from center handles {offset:.1f} pixels at {w}px')
+    return (left+right+1)/(2*w)
+
+
 def station_views(frame,team):
-    """Cover every visible console once. The pump cabinets differ by team."""
+    """Cover every visible console once. Check both pump banks, including the solid BLU cabinets."""
     # Centers and internal half-extents in 16:9 photos at the itfix poses.
     tests={
         'station':[(.274,.691,.043,.033,True),(.641,.670,.026,.023,False)],
@@ -160,15 +185,34 @@ def station_views(frame,team):
         'watch':[(u,.522,.054,.027,False) for u in (.234,.411,.589,.766)],
         'rear':[(u,.532,.076,.040,False) for u in (.298,.702)],
         'forward':[(.5,.514,.040,.016,False)],
-        'locker':[(.605,.489,.040,.016,False)],
+        'locker':[(locker_alignment(frame('fitlocker'+team),'fitlocker'+team),.489,.040,.016,False)],
         'cabinet':[(.435,.452,.031,.026,False)],
     }
-    if team=='red':
-        tests['pump']=[(.577,.499,.023,.020,False)]
+    tests['pump']=[(u,.499,.023,.020,False) for u in (.423,.577)]
     for label,boxes in tests.items():
         key='fit'+label+team
         rgb=frame(key)
-        for area in boxes:readout(rgb,*area,(key,area[0]))
+        for area in boxes:
+            readout(rgb,*area,(key,area[0]))
+            if label in ('pump','cabinet'):
+                u,v,dx,dy,_=area
+                h,w=rgb.shape[:2]
+                chart=rgb[round((v-dy)*h):round((v+dy)*h),round((u-dx)*w):round((u+dx)*w)]
+                assert np.percentile(np.ptp(chart,axis=2),97)<28.,(key,'coloured dial on service box')
+                assert .12<(chart.mean(axis=2)>110).mean()<.45,(key,'missing service graph')
+        if label=='brief':
+            h,w=rgb.shape[:2]
+            # Separate the pale land, tinted ocean and small point lights
+            # within the projection, avoiding the rolled frame and consoles.
+            board=rgb[round(.055*h):round(.45*h),round(.34*w):round(.66*w)].astype(np.int16)
+            r,g,b=board.transpose(2,0,1)
+            land=(g>b+30.)
+            sea=(b>r+30.)
+            assert .21<land.mean()<.39 and .55<sea.mean()<.76,(key,'missing land or sea')
+            low,high=np.percentile(board.mean(axis=2),[5,95])
+            assert low>74. and high-low>50.,(key,'low map contrast',low,high)
+            lights=(b>195)&(g>195)&(r>187)
+            assert .0004<lights.mean()<.025,(key,'missing lights or clipped screen')
     return sum(map(len,tests.values()))
 
 
@@ -211,8 +255,8 @@ def interiors(run):
                 k,'exposed paint or missing glass',below,rim,above)
         hallway(frame('fitops'+team),team)
         instruments+=station_views(frame,team)
-    assert instruments==33
-    print('48 views verified. Both EXIT partitions, gallery edges, hallway lighting and 33 readouts')
+    assert instruments==36
+    print('48 views verified. Both EXIT partitions, gallery edges, hallway lighting, two world maps and 36 readouts')
 
 
 def spawn_views(root):
@@ -227,7 +271,9 @@ def spawn_views(root):
             assert 125<rgb.mean()<195,(key,side,'room brightness',rgb.mean())
             band=(rgb[:,:,1]-rgb[:,:,2]>65).mean()
             assert .055<band<.25,(key,side,'green band or garden',band)
-            sky=(rgb[:,:,2]-rgb[:,:,0]>70).mean()
+            # Exclude the teal map and lockers from the skylight mask.
+            r,g,b=rgb.transpose(2,0,1)
+            sky=((b-r>70)&(b-g>25)).mean()
             assert lo<=sky<hi,(key,side,'window coverage',sky)
             areas.append(sky)
         assert abs(areas[0]-areas[1])<.01,(key,'uneven window visibility',areas)
@@ -262,21 +308,19 @@ def pine_views(root):
             assert (patch>3).mean()<.001,('beam cap over glazing',a,patch.max())
     print('Pine court visible from eight angles, both corners clear above the frame')
 
-def supply_window(root):
-    """Check that the skylight casts a shadow on the cabinet behind the glass."""
+def storage_wall(root):
+    """Check the painted course, upper return and the two former window jambs."""
     with Image.open(root/'stockroom.png') as im:
         rgb=np.asarray(im.convert('RGB'),dtype=np.int16)
     h,w=rgb.shape[:2]
-    r,g,b=rgb[round(.335*h):round(.42*h),round(.37*w):round(.47*w)].transpose(2,0,1)
-    wood=(r>b+22)&(r>g+5)&(g>b+6)
-    sun=wood&(r>202)
-    shade=wood&(r<160)
-    assert wood.mean()>.80 and min(sun.mean(),shade.mean())>.16,(
-        'storeroom cabinet or skylight',wood.mean(),sun.mean(),shade.mean())
-    r,g,b=rgb[round(.453*h):round(.585*h),round(.50*w):round(.583*w)].transpose(2,0,1)
-    leaves=(g>r+6)&(g>b+10)&(g<120)
-    assert leaves.mean()>.06,('plant behind the right pane',leaves.mean())
-    print('Storeroom cabinet, cast shadow and plant verified through the window')
+    def panel(top,bottom):
+        return rgb[round(top*h):round(bottom*h),round(.29*w):round(.69*w)]
+    r,g,b=panel(.49,.74).transpose(2,0,1)
+    covered=(g-b>50)&(g>r+5)
+    assert covered.mean()>.98 and covered.mean(0).min()>.92,'Missing paint across former opening'
+    top=panel(.28,.413)
+    assert (np.ptp(top,axis=2)<42).mean()>.995 and np.median(top)>120,'Old window or light leak'
+    print('Continuous white panels and lime course over the storage drums')
 
 
 def wall_samples(rgb,pose,points):
@@ -416,7 +460,7 @@ def cameras(run):
         if route=='passcove':
             assert '"fov_desired" = "90"' in log
             perimeter_views(root,registered)
-            supply_window(root)
+            storage_wall(root)
         print(label,len(frames),'frames verified')
     # Compare cuts on the same shaded plane at the crown of the ramp.
     # The window excludes the scored tile lines and the actual sun edge.
@@ -466,7 +510,7 @@ def practice(run):
         delta[3:]=(delta[3:]+180.)%360.-180.
         assert abs(delta).max()<.02,(key,delta)
     assert np.linalg.norm(pos['cleared'][:2]-[-710.,88.])<1.,pos['cleared']
-    supply_window(root)
+    storage_wall(root)
     print(f'{len(routes)} gallery cameras verified in photo mode. Returned to mid in walk mode.')
 
 def climb(run):

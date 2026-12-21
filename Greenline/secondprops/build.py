@@ -109,6 +109,11 @@ def compile_all(parts,prior):
                 if p.returncode or 'ERROR:' in log:raise RuntimeError(log[-1700:])
             tri=model(game/key)
             assert len(tri)>0 and np.isfinite(tri).all()
+            if getattr(m,'mesh_shadow',False):
+                # Already in model space. The regular placement step transforms
+                # these opaque faces for each instance in the offline bake.
+                assert not m.rods and not m.shadow,stem
+                m.shadow=tri
             print(stem,len(tri),'triangles',flush=True)
             compiled.append(stem)
         _,b=check_mdl(key,read,present)

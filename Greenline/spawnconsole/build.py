@@ -1,4 +1,4 @@
-"""Rebuild the Greenline map board and instruments with the kit Python.
+"""Rebuild the Greenline world map and instruments with the kit Python.
 
 The original model slots, collision hulls, chair origins and wiring stay
 intact. Each end uses the actual desk and display orientations from F12.
@@ -20,22 +20,23 @@ from room import Atlas
 from props import PROP,prop_leaves
 from validation.assets import check_mdl,check_vtf
 from occlusion.fittings import model,place
-from plot import diagram
 
 STOCK=ROOT/'build/passages/stock.bsp'
-POWER='[1.46 1.48 1.43]'
+POWER='[1.26 1.27 1.28]'
 ANCHORS=[1110,1111,1112,1113]
 TWINS=[1128,1129,1130,1127]
 TURN=np.array([-1.,-1.,1.])
 
 
-def assets(s):
+def assets():
     import textiles
+    from plot import diagram
+    assert textiles.MATROOT == TEMP/'tf/materials'
     from passages import screens
     import booth
     from mesh import Mesh
     from fittings import smd
-    sheet=diagram(s)
+    sheet=diagram()
     sheet.save(TEMP/'plot.png')
     textiles.write_model_texture('psd_route',sheet.resize((2048,1024),Image.Resampling.LANCZOS),
                                  clamp=True,plus={'$color2':POWER})
@@ -153,11 +154,11 @@ def build():
     s=Atlas(base)
     _,names,_,_,raw=base.parse_props()
     slots=list(PROP.iter_unpack(raw))
-    for piece in assets(s):compile_mesh(piece)
+    for piece in assets():compile_mesh(piece)
     items=[]
     occlusion=[]
     models={}
-    # The middle desk has the two-needle meter. The flanking consoles keep
+    # The middle desk has the small globe panel. The flanking consoles keep
     # their original orientation and the same 32 x 16 glass cutout.
     desk=('pc_instrument_2','pc_instrument_0','pc_instrument_2','psd_route')
     for name in set(desk)|{'psd_meter'}:models[name]=validate(name)

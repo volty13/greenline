@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import hashlib
+import json
 import struct
 import tempfile
 import sys
@@ -14,7 +15,7 @@ from room import Atlas,VMap
 from validation import check
 from validation.assets import check_assets,require
 from passages import probes,replay
-from second import daylight,shadows,choke
+from second import daylight,shadows,choke,hardware
 from secondpoint import point
 from secondground import ground
 
@@ -37,6 +38,51 @@ def overlays(base,new):
     require({86,88}<=point.retired() and len(point.repainted())==6,
             'High logo panels are still visible')
     return changes
+
+
+def check_hardware(game,new,rows,stats):
+    # Derive eligible slots independently from the pre-lighting models.
+    # A missing replacement and an accidental change to a solid both fail.
+    read=new.zip.read
+    shapes,batches,_,_=hardware.layout(read,game)
+    slots={i:spec['source'] for spec in rows.values() for i in spec['slots']}
+    require(slots=={i:name for i,(name,_) in batches.items()} and len(slots)==747,
+            'Incomplete metalwork lighting')
+    for key,path in hardware.extras(rows).items():
+        require(read(key)==path.read_bytes(),f'Stale model lighting asset {key}')
+    spread=[]
+    for key,row in rows.items():
+        name=row['source']
+        original=shapes[name]
+        old_points=np.concatenate([a.vertices[:,:3] for a in original])
+        new_points,blocks=hardware.unpack(read,key)
+        def extent(verts):
+            return np.stack((verts[:,:3].min(0),verts[:,:3].max(0)))
+        require(np.max(abs(extent(old_points)-extent(new_points)))<.035,
+                f'Hardware bounds or placement drifted on {key}')
+        require({a.material for a in original}-hardware.BANDS.keys()==
+                {label for label,_ in blocks}-{hardware.SHADER},f'Lost cutout or display on {key}')
+        def area(vertices,indices):
+            a,b,c=vertices[indices,:3].astype(float).transpose(1,0,2)
+            return np.linalg.norm(np.cross(b-a,c-a),axis=1).sum()
+        a=sum(area(part.vertices,part.indices) for part in original)
+        b=sum(area(new_points,cells) for _,cells in blocks)
+        require(abs(a-b)<max(.05,a*.001),f'Changed surface area on {key}')
+        tone=[]
+        for mat,idx in blocks:
+            if mat!=hardware.SHADER:continue
+            u,v=new_points[idx,6:].transpose(2,0,1)
+            band=np.floor(v*32)
+            require((np.ptp(band,axis=1)==0).all() and (band<30).all() and (band>=0).all(),
+                    f'Colour bleeding on {key}')
+            light=(v*32.-band)*64.
+            require(light.min()>1.95 and light.max()<62.05 and u.min()>0 and u.max()<1.,
+                    f'Invalid lighting coordinates on {key}')
+            tone.append(light)
+        spread.append(np.ptp(np.concatenate(tone))/60.)
+    require(np.median(spread)>.1,'Static finishes have lost their shading')
+    stats.append(f'{len(slots)} lit fittings, {len(rows)} lighting variants, dimensions and materials checked')
+    return set(slots)
 
 
 def check_tables(orig,base,new,s,keys,packs,stats,notes):
@@ -64,7 +110,16 @@ def check_tables(orig,base,new,s,keys,packs,stats,notes):
                     f'Quarry lighting changes on visibility switch {i}')
     changed=new.faces!=base.faces
     require(set(np.flatnonzero(changed))==keys.keys(),'Painted area differs from survey')
-    require(len(keys)==2366 and set(np.flatnonzero(new.mats=='greenline/gp_emblem'))=={2711,2716},
+    touched={i for i in keys if orig.faces[i]!=base.faces[i]}
+    cheeks={i for i in np.flatnonzero((s.low[:,0]>=559.97)&(s.high[:,0]<=912.03)&
+            (s.low[:,1]>=1071.97)&(s.high[:,1]<=1680.03)&(s.low[:,2]>=540)&(s.high[:,2]<=880.03)&
+            (s.model==0)&(abs(s.nrm[:,2])<.001))
+            if base.mats[i] in ('greenline/gm_spandrel','greenline/gp_sun_wall')}
+    require(len(cheeks)==42 and touched=={7810,7868,9164,9240,8798,8799}|cheeks,
+            'Unexpected re-lighting outside the shared returns')
+    for i in cheeks:
+        require(keys[i]==('wall' if s.high[i,2]<=624.01 else 'band'),f'Choke panel coverage {i}')
+    require(len(keys)-len(touched)==2366 and set(np.flatnonzero(new.mats=='greenline/gp_emblem'))=={2711,2716},
             'Unexpected number of second yard or IT receivers')
     require(np.all(new.mats[sorted(build.BILLBOARDS)]=='greenline/gl_void'),
             'Visible frame or backing at the upper billboard')
@@ -74,6 +129,9 @@ def check_tables(orig,base,new,s,keys,packs,stats,notes):
     require(len(base.gl)==len(new.gl),'Game section count')
     repl=build.replacements(packs)
     game,_=build.prop_edits(base,packs,repl)
+    rows=json.loads((hardware.CACHE/'manifest.json').read_text(encoding='utf-8'))
+    lit=check_hardware(game,new,rows,stats)
+    game=hardware.attach(game,rows)
     for (name,version,source),(tag,v,payload) in zip(game,new.gl):
         require((name,version)==(tag,v),'Game section order changed')
         if name=='dprp':
@@ -83,15 +141,15 @@ def check_tables(orig,base,new,s,keys,packs,stats,notes):
     _,_,_,start,old=base.parse_props()
     _,_,_,end,records=new.parse_props()
     edited={i for i in range(start) if old[72*i:72*i+72]!=records[72*i:72*i+72]}
-    require(edited==set(repl),'Unplanned static prop edit')
+    require(edited==set(repl)|{i for i in lit if i<start},'Unplanned static prop edit')
     for i in edited:
         a,b=[check.PROP.unpack_from(block,i*72) for block in (old,records)]
         require(a[:6]==b[:6] and a[7:10]==b[7:10] and a[9]==0,f'Prop {i} moved or became solid')
-    stats.append(f'{len(edited)} decorative replacements, {end-start} additions, 4988 detail sprites retired')
+    stats.append(f'{len(repl)} decorative replacements, {end-start} additions, 4988 detail sprites retired')
     painted=changed&(new.faces['disp']==-1)&(new.mats!='greenline/gl_void')
     check.check_corner_normals(base,new,stats,painted=painted)
     check.material_table(base,new,stats,extra_overlays=overlays(base,new))
-    def inside(p):return np.isin(probes.floor_below(s,keys,p),list(keys))
+    def inside(p):return np.isin(probes.floor_below(s,keys,p),sorted(keys.keys()-touched))
     check.lighting(base,new,stats,notes.append,ambient_area=inside)
     for channel in (55,56):
         before,xyz=probes.samples(base,channel)
@@ -134,7 +192,7 @@ def check_paint(s,base,new,keys,packs,stats):
     # BSP. This checks all texels, including the untouched charts and mips.
     with tempfile.TemporaryDirectory(dir=daylight.CACHE) as private:
         paths=choke.recast(s,base,tx,keys,packs,Path(private))
-        require(paths.keys()==choke.PAGES.keys(),'Missing choke sheet')
+        require(paths.keys()==choke.pages(base).keys(),'Missing choke sheet')
         for k,path in paths.items():
             require(new.zip.read(k)==path.read_bytes(),f'Incorrect choke lighting on {k}')
     stats.append('Choke roof shadows verified on both inclines and crowns')
@@ -153,13 +211,14 @@ def verify(path):
     from passglass.verify import courtyard
     courtyard(new,stats)
     check_paint(s,base,new,keys,packs,stats)
+    road_sheets=choke.pages(base)
     for entry in base.zip.infolist():
         k=entry.filename
         vhv=build.VHV.fullmatch(k)
         if vhv and int(vhv[1]) in edited:
             require(k not in new.zip.NameToInfo,'Stale vertex lighting')
             continue
-        if k in choke.PAGES:continue  # Compared in full by check_paint.
+        if k in road_sheets:continue  # Compared in full by check_paint.
         if k==build.IT_PANEL:
             require(new.zip.read(k)==build.it_panel(base).read_bytes(),'Outdated IT wall')
             continue

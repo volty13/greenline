@@ -1,6 +1,7 @@
 """Jacketed ducts, swept elbows and ceramic return grilles for Process."""
 import numpy as np
 from conduit import _path, UP
+from fittings import smd
 from finish import Finish,WHITE,LEAF,STEEL,SEAL,ALLOY,PEARL,LENS,LINER,X,Y,Z
 
 
@@ -178,8 +179,12 @@ def separator():
              (6.7,8.73,1.06),(6.16,8.3,.71),(6.03,.04,.62)],n=32,axis=Y)
     m.turned(LENS,[.11,36.31,73.71],[(0.,8.17,.25),(.33,8.07,.36),
              (.54,.05,.23)],n=32,axis=Y)
-    m.box(LEAF,[-5.25,36.85,73.12],[1.23,37.08,74.54],1.22)
-    m.box(WHITE,[2.1,36.85,73.12],[5.3,37.08,74.54],.94)
+    # A disk under the rolled lip, tangent to the old pressure glass.
+    angle=np.linspace(0,2*np.pi,33)
+    rim=np.column_stack([np.cos(angle),np.zeros_like(angle),np.sin(angle)])
+    wheel=np.array([rim,rim*.001])
+    xy=wheel[:,:,[0,2]]
+    m.grid('pc_level',smd([.11,36.88,73.71]+wheel*7.96),.5-.5*xy,loop=True,reverse=True)
     # Control pedestal with a recessed display, selector and status lights.
     for x in (43.62,71.38):
         for y in (-4.65,4.65):
@@ -189,9 +194,8 @@ def separator():
     m.box(PEARL,[42.71,7.77,23.53],[72.31,9.77,66.84],1.04)
     m.box(STEEL,[45.11,9.61,48.88],[69.91,10.24,63.7])
     m.box(SEAL,[45.76,10.14,49.51],[69.27,10.48,63.07],.88)
-    for n,h in enumerate([3.,3.7,5.4,4.95,6.4,8.03,7.25,8.3]):
-        x=49.12+n*2.35
-        m.box(LEAF if n<6 else PEARL,[x,10.37,51.98],[x+1.33,10.67,51.98+h])
+    face=[[(x,10.54,z) for x in (69.12,45.91)] for z in (62.98,49.60)]
+    m.grid('pc_water',smd(face),[[(0.,0.),(1.,0.)],[(0.,1.),(1.,1.)]],reverse=True)
     for x in (48.4,57.5,66.6):
         m.turned(ALLOY,[x,9.63,39.25],[(0.,2.85,.81),(.78,2.87,1.14),
              (.97,2.36,.63),(1.01,.04,.55)],axis=Y,n=16)

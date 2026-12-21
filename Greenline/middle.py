@@ -15,7 +15,7 @@ from midsurface import surfaces
 BASE=ROOT/'build/inputs/last.bsp'
 if not BASE.is_file():
     BASE=ROOT.parent/'outputs/Greenline/tf/maps/cp_process_f12.bsp'
-PACKS=('midcargo','midprops','midatrium','midwindows','midground','midforest','midsky','midtrim')
+PACKS=('midcargo','midprops','midatrium','midwindows','midground','midforest','midsky','midtrim','midrim')
 OUTPUT=ROOT/'build/cp_process_f12.bsp'
 LOCAL=ROOT/'build/mid'
 STOCK='cebe58a8014d26498b4a7eee49f6ed33372aa115131488d96b2ca8364d2a64f9'

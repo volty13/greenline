@@ -1,4 +1,5 @@
 """Calibrated courtyard daylight, bounced light and the two second-point ramps."""
+from copy import copy
 from pathlib import Path
 import hashlib
 import json
@@ -10,6 +11,7 @@ from passages import probes,light
 from sun import encode,decode
 from stitch import stitch
 from secondground import ground
+from secondwalls import surfaces
 
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'build/second/daylight'
@@ -72,7 +74,13 @@ def crossings(s,i,p,n=None):
 
 
 def project(s,base,keys,tx):
-    faces,records,p,n,f=mid.project(s,base,keys,tx)
+    # Restore the stock projection of the returning faces in a private
+    # table. The packed predecessor and its original luxels stay immutable.
+    src=copy(base)
+    src.faces=base.faces.copy()
+    returns=sorted(surfaces.REPROJECT)
+    src.faces[returns]=s.v.faces[returns]
+    faces,records,p,n,f=mid.project(s,src,keys,tx)
     for i,offset,size in records:
         if faces[i]['disp']<0:continue
         w,h=faces[i]['lsize']+1
@@ -212,7 +220,10 @@ def bake(s,base,keys,tx,packs,assets,quick):
     assert np.isfinite(colors).all()
     if not quick:
         tx.art=shadows.paint(s,base,keys,tx,pages,tri,records,faces,colors,assets)
-    result=ambient(s,keys,base)
+    # The truss caps already received sky fill during the Mid pass.
+    # Updating their surface shadows must not double that ambient term.
+    sky_faces={i:k for i,k in keys.items() if i not in surfaces.REPROJECT}
+    result=ambient(s,sky_faces,base)
     for channel in (53,8):
         out=bytearray(base.lumps[channel])
         rgb=colors[:,:3] if channel==53 else colors[:,:3]*.91

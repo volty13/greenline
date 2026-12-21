@@ -54,7 +54,11 @@ def overlays(base,new,keys):
         if oid in wayfind.ids():
             require(n&0x3fff and before[:4]+before[6:264]==after[:4]+after[6:264],
                     f'Moved direction sign {oid}')
-            require(new.names[new.tid[ti]].startswith('greenline/pw_'),'Wrong guide material')
+            route=next(r for r in wayfind.ROUTES if oid in (r.red[0],r.blue[0]))
+            side=1 if oid==route.red[0] else -1
+            require(new.names[new.tid[ti]]=='greenline/'+route.key,'Wrong guide material')
+            require(np.allclose(struct.unpack_from('<3f',after,328),
+                                np.array(route.center)*[side,side,1]),f'Misaligned sign {oid}')
         else:
             require(n&0x3fff==0 and before[:6]+before[8:]==after[:6]+after[8:],
                     f'Unexpected overlay {oid}')
@@ -144,6 +148,31 @@ def stripe_corners(s,keys,sampler,stats,mode):
     require(all(keys.get(i)==k for i,k in finish.STAIR_FINISH.items()),'Lobby door paint')
     rollout.update({(6887,7002),(6987,7161),(9941,10063),(9868,10066),
                     (6885,6987),(9863,10063),(6971,6986),(10060,10061)})
+    for turn in finish.BOILER_TURNS:
+        for i,j in zip(turn,turn[1:]):
+            if abs(s.nrm[i]@s.nrm[j])<.001:
+                rollout.add(tuple(sorted((i,j))))
+    # At the two right lintels the painted stripe continues under a
+    # mitred luminous sheet. Its final leg lies on the white court wall.
+    # Check that the actual sheet covers the entire transition in height
+    # and turns the corner, then compare the exposed height as elsewhere.
+    from passcove.layout import RUNS
+    from passcove.build import validate
+    from occlusion.fittings import model,place
+    boiler=next(run for run in RUNS if run.name=='boiler')
+    first=boiler.legs[0]
+    require(tuple(first.a[:2])==(2304,1584) and tuple(first.b[:2])==(2624,1584) and
+            np.isclose(first.a[3],772.08) and np.isclose(first.right,-1.) and
+            all(np.allclose(first.edge(1,d),boiler.legs[1].edge(0,d)) for d in (.65,2.35,3.8)),
+            'Open rail at the top of the lobby stairs')
+    leg=boiler.legs[-1]
+    require(tuple(leg.a[:2])==(2624,1108) and tuple(leg.b[:2])==(2624,1088) and
+            np.isclose(leg.a[2],827.92) and np.isclose(leg.a[3],772.08) and
+            np.isclose(leg.left,-1.) and np.allclose(leg.edge(0,.65),boiler.legs[-2].edge(1,.65)),
+            'Missing glazed corner over the boiler door')
+    mesh=model(ROOT/'passcove/tf/models/greenline/pcv_boiler.mdl')
+    validate(place(mesh,boiler.pivot(),[0,-90,0]),boiler)
+    folded={6882,9870}
     checked=wrapped=grooves=0
     seen=set()
     def green(i,p,q,points):
@@ -174,11 +203,25 @@ def stripe_corners(s,keys,sampler,stats,mode):
                 gap=abs(points[1:-1,2]-joint)<.65
                 paint[1:-1]|=gap&paint[:-2]&paint[2:]
         require(np.array_equal(paint,expected),f'Unexpected stripe coverage at {i}')
+        if i in folded and np.allclose(np.abs([p[:2],q[:2]]),leg.a[:2]):
+            paint|=(points[:,2]>=leg.a[3])&(points[:,2]<leg.a[2])
         return paint
     for a,b,p,q in zip(*shared_segments(np.array(walls),s.xyz)):
         if abs(p[2]-q[2])<4 or s.v.norm[a]@s.v.norm[b]>.9999:continue
-        n=max(8,int(np.ceil(np.linalg.norm(q-p))))
-        points=p+((np.arange(n)+.5)/n)[:,None]*(q-p)
+        # Keep a sample at every world half-unit centre even on fractional
+        # piers. Check the first and last quarter-unit paint rows as well.
+        # Avoid blending a wall sample with its neighbour across a boundary.
+        lo,hi=sorted([p[2],q[2]])
+        z=np.arange(np.ceil(lo-.5),np.ceil(hi-.5))+.5
+        borders=[]
+        for i in (a,b):
+            shift=96 if i in finish.BROOK_BANK else 0
+            for course in inlays.COURSES.get(keys[i],()):
+                for edge in course:
+                    borders.extend((edge-shift-.125,edge-shift+.125))
+        z=np.unique(np.r_[z,borders])
+        z=z[(z>lo)&(z<hi)]
+        points=p+((z-p[2])/(q[2]-p[2]))[:,None]*(q-p)
         left=green(a,p,q,points)
         right=green(b,p,q,points)
         checked+=1
@@ -191,8 +234,8 @@ def stripe_corners(s,keys,sampler,stats,mode):
             rollout.discard(pair)
             wrapped+=1
     require(not rollout,f'Unverified rollout corners {rollout}')
-    require(seen==stops and wrapped>=304,'Missing painted turns or stripe ends')
-    require(grooves==506,'Missing or misplaced painted panel joints')
+    require(seen==stops and wrapped>=316,'Missing painted turns or stripe ends')
+    require(grooves==552,'Missing or misplaced painted panel joints')
     stats.append(f'{mode} {checked} corners, {wrapped} matching turns, {grooves} bevels, {len(seen)} intended ends')
 
 def daylight(s,new,keys,stats):
@@ -228,9 +271,32 @@ def daylight(s,new,keys,stats):
     sampler=joints.Sample(s,new,53)
     stripe_corners(s,keys,sampler,stats,'HDR')
     panes=atria.panes()
-    require(set(panes)=={7485,7486,8778,8779,7473,8710,5958,9857,8506,8341,7285,9403},
+    require(set(panes)=={7485,7486,8778,8779,7473,8710,5958,9857,7285,9403},
             'Missing interior or courtyard pane')
-    require(len(atria.openings())==34,'Missing opening in an indoor route')
+    require(len(atria.openings())==32,'Unexpected number of indoor light paths')
+    # The forward spawns at mid use the continuous wall texture again.
+    # An alpha cut or a surviving shared frame would still show at eye height.
+    require(not any('pv_supply' in k or 'pv_stock' in k for k in new.zip.namelist()),
+            'Retired stockroom assets packed')
+    _,names,_,count,records=new.parse_props()
+    for j in range(count):
+        rec=check.PROP.unpack_from(records,j*check.PROP.size)
+        if names[rec[6]].endswith(('/pv_glass.mdl','/pv_sash.mdl')):
+            require(abs(rec[0])!=1212. or abs(rec[1])!=388.,'Stockroom frame at mid spawn')
+    for i,side in ((8506,1),(8341,-1)):
+        require(keys[i]=='store',f'Mid spawn panel finish on {i}')
+        y,z=np.meshgrid(np.arange(-444.,-332.)+.5,np.arange(616.,720.)+.5)
+        points=np.column_stack((np.full(y.size,1216.),y.ravel(),z.ravel()))*[side,side,1]
+        tex=sampler.texture(i)
+        if tex.shape[2]==4:
+            uv=sampler.vectors[i,:2]
+            u,v=np.floor(points@uv[:,:3].T+uv[:,3]).astype(int).T
+            require((tex[v%tex.shape[0],u%tex.shape[1],3]==255).all(),f'Hidden alpha cut at {i}')
+        rgb=sampler.at(i,points)
+        green=rgb[:,1]-rgb[:,2]>45
+        require(green[(z.ravel()>618)&(z.ravel()<674)].all() and
+                not green[z.ravel()>679].any(),f'Interrupted stripe on {i}')
+    stats.append('Both mid spawn walls solid, stripe continuous across the former windows')
     for i,sign in ((7285,1),(9403,-1)):
         target=np.sort(np.array([[1664,1320,508],[1664,1560,602]])*[sign,sign,1],axis=0)
         require(np.array_equal(panes[i],target),f'Low garden frame alignment on {i}')
@@ -313,33 +379,100 @@ def desk_clearance(s,new,stats):
 
 
 def readouts(new):
-    # A missing readout, the former powered-down texture and a busy full
-    # grid must each fail even if the average brightness looks plausible.
-    for name,w,h,dark in [('pc_scope_2',1024,512,True),('psx_standby',512,128,True),
-                          ('pc_scope_0',1024,512,False),('psd_meter',1024,512,False),
-                          ('sp_telemetry',1024,1024,True)]:
-        image=freight.paint(new.zip,name,w,h)
-        for panel in np.split(image,4 if name=='sp_telemetry' else 1):
-            level=panel.mean(axis=2)
-            content=(level>145) if dark else (level<140)
-            lo,hi=(45.,75.) if dark else (197.,227.)
-            require(lo<np.median(level)<hi and .018<content.mean()<.075 and level.std()>18.,
-                    f'Blank, noisy or dim readout on {name}')
-            require((panel[:,:,1].astype(int)-panel[:,:,2]>45).sum()>60,
-                    f'Missing level marker on {name}')
-        vmt=new.zip.read('materials/models/greenline/'+name+'.vmt').lower()
-        require(b'$selfillum' not in vmt and b'$additive' not in vmt,f'Unexpected glow on {name}')
-    art=new.zip.read('materials/greenline/gp_telemetry.vtf')
-    rgb=np.frombuffer(art,'u1')[-2048*1024*3:].reshape(1024,2048,3).astype(int)
-    highlight=rgb[:,:,1]-rgb[:,:,2]>45
-    require(.005<highlight.mean()<.025,'Unexpected coverage of the IT link marker')
+    """Test the actual full-size VTFs, including each strip in the desk atlas."""
+    def image(name,w,h):
+        stem=('materials/greenline/' if name=='gp_telemetry' else 'materials/models/greenline/')+name
+        vmt=new.zip.read(stem+'.vmt').lower()
+        require(stem[10:].encode() in vmt and b'$selfillum' not in vmt and b'$additive' not in vmt,
+                f'Incorrect glass or unexpected glow on {name}')
+        raw=new.zip.read(stem+'.vtf')
+        require(struct.unpack_from('<HH',raw,16)==(w,h) and struct.unpack_from('<I',raw,52)[0]==2
+                and raw[56]==max(w,h).bit_length(),f'Missing levels or incorrect screen on {name}')
+        return np.frombuffer(raw,'u1')[-w*h*3:].reshape(h,w,3).astype('i2')
+
+    # A muted blue-green glass base and a lime highlight should survive
+    # without any full blue panels. Preserve both the quiet and bright sets.
+    for name,w,h in [('pc_scope_2',1024,512),('psx_standby',512,128),('pc_scope_0',1024,512),
+                     ('psd_meter',1024,512),('sp_telemetry',1024,1024),('pc_level',256,256),
+                     ('pc_water',512,256),('psd_route',2048,1024),('gp_telemetry',2048,1024)]:
+        art=image(name,w,h)
+        strips=np.split(art,4 if name=='sp_telemetry' else 1)
+        for k,panel in enumerate(strips):
+            r,g,b=panel.transpose(2,0,1)
+            level=panel.mean(2)
+            lo,mid,hi=np.percentile(level,[3,50,97])
+            pale=name in ('pc_scope_0','psd_meter')
+            require((195<mid<231 if pale else 117<mid<188) and 75<hi-lo<165 and level.std()>21,
+                    f'Blank, noisy or dim readout on {name} row {k}')
+            glass=(b>r+24)&(g>r+22)
+            lime=(g>b+35)&(g>r+15)
+            require(glass.mean()>.28 and (b>g+32).mean()<.003,f'Screen colour drift on {name}')
+            if name!='pc_level':
+                require(.045<lime.mean()<.42,f'Missing or excessive green accent on {name}')
+            if name=='sp_telemetry':
+                for earlier in strips[:k]:
+                    require(np.abs(panel-earlier).mean()>12.,'Duplicated observation desk')
+            if name=='psd_route':
+                # Oceans, mainland and pin lights. Verify west/east orientation.
+                require(.63<glass.mean()<.78 and .16<lime.mean()<.26 and .003<(level>236).mean()<.015
+                        and lime[260:348,1310:1480].mean()>.94 and glass[330:455,168:266].mean()>.97,
+                        'Missing or reversed relief map in spawn')
+            if name=='gp_telemetry':
+                # The IT board rises from z612 to 714. Both ridges touch
+                # the green stripe at z672 to within half a Hammer unit.
+                edges=[8,15,28,w-29,w-16,w-9]
+                rims=(g-b>55)[:,edges]
+                ridge=714.-(np.argmax(rims,axis=0)+.5)*102./h
+                require(np.max(np.abs(ridge-672.))<.5 and .31<lime.mean()<.40
+                        and .39<glass.mean()<.52,'IT landscape is out of register')
+                # The narrow line crossing the low hills continues the
+                # panel bevel. Find its actual peak near z640 at both ends.
+                lo_y,hi_y=[round((714.-z)*h/102.) for z in (643.,637.)]
+                patch=level[lo_y:hi_y,edges]
+                groove=714.-(lo_y+np.argmax(patch,axis=0)+.5)*102./h
+                require(np.max(np.abs(groove-640.))<.25 and
+                        np.min(patch.max(axis=0)-np.median(patch,axis=0))>30.,
+                        'IT highlight misses the groove at the edge of the glass')
+    graph=image('pc_chart',512,256)
+    value=graph.mean(2)
+    bars=value[183]>155
+    require(np.ptp(graph,axis=2).max()<32 and np.sum(bars[1:]&~bars[:-1])==14
+            and 34<np.median(value)<83,'Missing monochrome electrical cabinet chart')
+
+
+def panel_geometry(new):
+    for model,material,aspect in [
+            ('psx_monitor','psx_standby',4.),('psx_uniform','psx_standby',4.),
+            ('psd_meter','psd_meter',32.04/16.04),('psd_route','psd_route',247.44/155.22),
+            ('pc_service_glass','pc_chart',31.92/15.42),('pc_cabinet','pc_chart',31.92/15.42),
+            ('pc_cabinet_return','pc_chart',31.92/15.42),('pc_separator','pc_water',23.21/13.38),
+            ('pc_separator','pc_level',1.)]:
+        stem='models/greenline/'+model
+        charts=dict(freight.charts(new.zip.read(stem+'.mdl'),new.zip.read(stem+'.vvd')))
+        require('sp_telemetry' not in charts and material in charts,f'Original screen still on {model}')
+        x,y,z,u,v=charts[material]
+        require(np.ptp(u)>.97 and np.ptp(v)>.97 and np.isclose(u.min()+u.max(),1.,atol=.0002)
+                and np.isclose(v.min()+v.max(),1.,atol=.0002),f'Clipped glass on {model}')
+        # On the sloped chair screen part of the height lies along Y.
+        if model=='psx_uniform':
+            center=.5*np.array([x.min()+x.max(),y.min()+y.max(),z.min()+z.max()])
+            require(np.max(abs(center-[31.04,0.,70.94]))<.01,
+                    'Status display misses the middle of the six locker doors')
+        width=np.hypot(np.ptp(x),np.ptp(y))
+        height=np.ptp(z)
+        if material=='psd_meter':width,height=np.ptp(x),np.hypot(np.ptp(y),height)
+        require(abs(width/height-aspect)<.002,f'Stretched {material} on {model}')
 
 
 def panels(s,new,stats):
     for i in (4451,4658):
         a=new.tinfo[new.faces[i]['tx'],:8].reshape(2,4)
-        width,height=np.ptp(s.xyz[i]@a[:,:3].T+a[:,3],axis=0)
-        require(abs(width-2048.)<.003 and abs(height-1024.)<.003,'Wall screen clipping')
+        uv=s.xyz[i]@a[:,:3].T+a[:,3]
+        expected=np.column_stack(((s.side[i]*s.xyz[i][:,1]-216.)*(2048./208.),
+                                  (714.-s.xyz[i][:,2])*(1024./102.)))
+        require(np.max(np.abs(uv-expected))<.003 and
+                np.max(np.abs(np.ptp(uv,axis=0)-[2048.,1024.]))<.003,
+                'Cropped or displaced IT landscape at the stripe')
         require(new.mats[i]=='greenline/gp_telemetry' and a[0,1]*s.side[i]>0 and a[1,2]<0,
                 'Misoriented or obsolete IT display')
     for style in (0,2):
@@ -351,23 +484,34 @@ def panels(s,new,stats):
         width=np.linalg.norm(np.ptp(np.stack((x,y),axis=1)[v==0],axis=0))
         height=np.linalg.norm(np.ptp(np.stack((x,y,z),axis=1)[u==0],axis=0))
         require(np.isclose(width/height,2.,atol=.0002),f'Stretched display on {style}')
-    for model,material in [('pc_service_idle','pc_scope_2'),('psx_monitor','psx_standby'),
-                           ('psx_uniform','psx_standby')]:
-        stem='models/greenline/'+model
-        charts=dict(freight.charts(new.zip.read(stem+'.mdl'),new.zip.read(stem+'.vvd')))
-        require('sp_telemetry' not in charts and material in charts,f'Original screen still on {model}')
+    panel_geometry(new)
     desk_clearance(s,new,stats)
     readouts(new)
     _,names,_,_,records=new.parse_props()
     counts=Counter(Path(names[row[6]]).stem for row in check.PROP.iter_unpack(records))
-    slate={'pc_instrument_2':8,'pc_service_idle':3,'psx_monitor':2,'psx_uniform':2}
-    for model,count in {**slate,'psd_meter':2,'psd_route':2,'pc_instrument_0':6}.items():
+    for i in (731,733,968,984,992,1052,1159,1161,1186,1207,1212,1215):
+        prop=check.PROP.unpack_from(records,i*check.PROP.size)
+        require(names[prop[6]]=='models/greenline/pc_service_glass.mdl',
+                f'Expected monochrome cabinet glass at {i}')
+    require(not counts['sp_service_display'] and not counts['pc_service_idle'] and not any('pc_service_idle.' in file for file in new.zip.namelist()),
+            'Obsolete cabinet dial still present')
+    for label,local_y in [('pc_cabinet',0.),('pc_cabinet_return',48.)]:
+        stem='models/greenline/'+label
+        m=dict(freight.charts(new.zip.read(stem+'.mdl'),new.zip.read(stem+'.vvd')))
+        panel=m['pc_chart']
+        require(np.allclose(panel[:3].mean(axis=1),[4.96,local_y,80.5],atol=.01),
+                f'Pump display on the wrong door of {label}')
+        rows=[row for row in check.PROP.iter_unpack(records) if names[row[6]]==stem+'.mdl']
+        require(len(rows)==1 and abs(rows[0][1]-local_y-(-1880. if local_y else -1952.))<.01,
+                f'BLU pump chart misaligned on {label}')
+    desks={'pc_instrument_2':8,'pc_instrument_0':6,'psx_monitor':2,'psx_uniform':2}
+    for model,count in {**desks,'pc_service_glass':12,'psd_meter':2,'psd_route':2,'pc_separator':2}.items():
         require(counts[model]==count,f'Unexpected number of {model} in final BSP')
     from passcove.layout import RUNS
     require(all(counts['pcv_'+name]==2 for name,*_ in RUNS),'Missing upper wall lighting')
     watch=sum(count for name,count in counts.items() if name.startswith('sp_workstation_'))
     require(watch==12,'Unexpected observation station count')
-    stats.append(f'{sum(slate.values())} slate readouts, {watch} observation desks, clean instrument faces and both route boards')
+    stats.append(f'{sum(desks.values())} desk and locker screens, {watch} observation desks, 14 cabinet graphs, 4 boiler readouts and 4 wall displays')
     mitres=sum(run.corners() for run in RUNS)
     require(mitres>=40,'Missing illuminated wall returns')
     stats.append(f'{len(RUNS)*2} upper glass runs with {mitres*2} lit corners')
@@ -477,7 +621,7 @@ def verify(path):
     for line in stats:print(line)
     for warning in notes:print('REVIEW:',warning)
     print(f'{len(keys)} corridor faces, {len(changed)} prop replacements, {after-before} additions. '
-          'Four truss wall runs, two supply rooms and both rollout turns refinished. Stock physics, entity logic and visibility intact.')
+          'Both approaches, supply rooms, boiler bays and rollout turns checked. Stock physics, entity logic and visibility intact.')
     require(not notes,'Unresolved review notes')
     print(f'PASS. SHA-256 {hashlib.sha256(new.raw).hexdigest()}')
 

@@ -1,8 +1,8 @@
 """Procedural enamel, spun aluminium and utility hardware for the second yards.
 
 All meshes are authored in local Source units. Use the existing mid freight
-pigment table, including the bluish skylight and ivory shoulder. Shadow proxies
-are local solids or centre lines expanded perpendicular to the actual sun.
+pigment table, including the bluish skylight and ivory shoulder. The daylight
+bake uses the compiled surfaces for pipework and simpler proxies elsewhere.
 """
 import numpy as np
 from conduit import _path
@@ -15,9 +15,10 @@ O = np.zeros(3)
 
 
 class Metal(Finish):
-    def __init__(self,stem,angles=None):
+    def __init__(self,stem,angles=None,*,mesh_shadow=False):
         super().__init__(stem)
         self.name='sy_'+stem
+        self.mesh_shadow=mesh_shadow
         self.rods=[]
         self.sky=Z
         self.sun=None
@@ -83,7 +84,9 @@ class Metal(Finish):
         p=cen[:,None]+normals*radius
         ao=1.-.21*np.exp(-np.minimum(t,t[-1]-t)[:,None]/2)
         self.panel(WHITE,p,self.shade(normals,ao),True)
-        for a,b in zip(cen,cen[1:]):self.rods.append((a,b,radius))
+        # Separate sun-facing strips leave wedges of light between tangents.
+        # Use the shared rings of the finished tube, including its collars.
+        self.mesh_shadow=True
         if collar:
             for pos,axis in [(cen[0],dirs[0]),(cen[-1],-dirs[-1])]:
                 self.turn(WHITE,[(0,.02,.72),(0,collar-.44,.91),(.4,collar,1.12),
@@ -145,20 +148,20 @@ def shutter_lamp():
 
 
 def downpipe():
-    m=Metal('riser')
+    m=Metal('riser',mesh_shadow=True)
     c=-15.5*Y
     # Solid paired canisters on the angled wall. Preserve the open gap
     # between the upper wall outlets and the cabinet bases.
     m.turn(WHITE,[(-115,32.6,.65),(-112,32.75,.71),(-100,32.6,1.),
                   (27,32.6,1.06),(91,32.6,.99),(103,32.6,.77),
-                  (104,32.6,.70)],c,n=40,cast=True)
+                  (104,32.6,.70)],c,n=40)
     for z in (-111.,-42.,30.):
         m.turn(ALLOY,[(z,32.57,.81),(z+.4,33.42,.9),(z+2.3,33.42,1.1),
                       (z+2.8,32.57,.86)],c,n=40)
     m.turn(LEAF,[(77,32.71,.9),(85,32.71,1.19)],c,n=40)
     m.turn(WHITE,[(101,32.55,.70),(101.5,33.75,1.),(109.66,33.75,1.08),
                   (111.,30.5,1.06),(113.4,14.,1.),(113.68,.04,1.05)],c,n=40)
-    m.turn(WHITE,[(2,24.7,.64),(25,24.7,.92),(50,24.7,.76)],59.5*Z,Y,28,True)
+    m.turn(WHITE,[(2,24.7,.64),(25,24.7,.92),(50,24.7,.76)],59.5*Z,Y,28)
     m.box(ALLOY,[-33.72,44.,26.5],[33.72,49.21,92.35],.99)
     return m
 

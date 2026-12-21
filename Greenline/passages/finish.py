@@ -8,7 +8,7 @@ from middle import Exterior, surfaces_for
 from passages import from_mid, from_last, inlays, reserve
 
 ROOT=Path(__file__).resolve().parents[1]
-WINDOWS=('passit','passwater','passflank','passcanopy','passvista','spawnroof','spawngarden','spawnview','passbrook')
+WINDOWS=('passit','passwater','passflank','passcanopy','passvista','spawnroof','spawngarden','passbrook')
 BROOK_BANK={7208,7209,9295,9296}
 LIGHTS=('passlights','spawnlight')
 PACKS=('passprops',*LIGHTS,'passglass','passmarks','passbotany',*WINDOWS,
@@ -52,13 +52,21 @@ def approach(s):
 # The rollout crosses the original Last cut at x=2688 half way along
 # one plane. Carry its finish onto the two door returns and lintels.
 ROLLOUT=((6244,6228,6226,6227,6230,6229),(10213,10210,10211,10212,10222,10221))
-# Each low ribbon runs to the door frame. The upper one continues over
-# the high door and folds onto the pier framing the white service niche.
-# RED has two 16-unit pieces left by the former x=2688 section boundary.
-STAIR_FINISH={6987:'stair',10063:'stair',7002:'return',10066:'return',
-              6984:'return',7001:'return',6985:'landing',10062:'landing',
-              6986:'landing',10061:'landing',6971:'landing',10060:'landing'}
-STAIR_RETURN=STAIR_FINISH.keys()-{6987,10063,7002,10066}
+# Wrap the upper stripe around both lintels and the three walls of
+# the boiler recess. The lower stripe ends at the original door trims,
+# then resumes at the opposite jamb on both sides of the raised floor.
+# Both ends have an extra 16-unit wall fragment on RED.
+BOILER_TURNS=((6885,6987,6985,6986,6971,6978,6975,6981,6973,6999,7000,7002,6882),
+              (9863,10063,10062,10061,10060,10086,10085,10087,10058,10064,10065,10066,9870))
+# Use one sheet across each door. On the right, the glass folds onto
+# the white court wall and continues to the skylight. Keep that backing
+# uniform on both sides of the short coplanar cut at Y=1088.
+STAIR_FINISH={6984:'stair',7001:'stair'}
+for left,*middle,right in BOILER_TURNS:
+    STAIR_FINISH[left]='landing'
+    STAIR_FINISH.update(dict.fromkeys(middle,'stair'))
+    STAIR_FINISH[right]='return'
+STAIR_RETURN=STAIR_FINISH.keys()-{6987,10063,7002,10066,6885,9863,6882,9870}
 LAST_RETURN={i for run in ROLLOUT for i in run[3:]}
 
 def refinished(s):
@@ -106,7 +114,9 @@ def material(s,i,route):
     if i in (2711,2716):return 'emblem'
     if skin in ('white001','blue003') or skin.startswith('dust_gradient'):return 'hidden'
     if s.typ[i]=='func_door':
-        return 'gate' if s.v.faces[i]['area']>10000 and abs(nz)<.01 else 'trim'
+        # All moving slats use the same world pitch, including the shorter
+        # forward shutters. Local door origins are accounted for in axes().
+        return 'shutter' if s.v.faces[i]['area']>10000 and abs(nz)<.01 else 'trim'
     # The exposed side of each sloping roof girder is only 8 units thick.
     # A horizontal panel bevel cuts a diagonal streak through the flange.
     if route=='flank' and skin=='wall011h' and s.lo[i,2]>=748:return 'white'
@@ -207,7 +217,7 @@ class Finish(Exterior):
 
     def axes(self,s,i,k):
         _,w,h,su,sv=self.meta[k]
-        if k in ('telemetry','gate','hatch','emblem'):
+        if k in ('telemetry','hatch','emblem'):
             # Right and up are defined in the viewing plane, even on BLU.
             # The panels are made in world space, but the door mesh is local.
             n=s.v.norm[i]

@@ -90,8 +90,16 @@ RUNS=[
     course('beds',(2430,436,652),708,768,[
         (2288,384),(2112,384),(2112,928),
         (2096,944,784,712),(2080,960,784,712)]),
-    course('court',(2431,515,670),788,832,[
-        (2624,1108),(2624,320),(2288,320),(2288,752),(2216,824)],end_cut=1.),
+    # Begin at the jamb on the upper landing, mitre into the stair rail,
+    # follow the full depth of the boiler recess, over both doors and
+    # onto the court wall. The soffit rises four units past the beam.
+    # Split the runs on a straight joint at the old ceiling boundary.
+    course('boiler',(2674,1260,644),772,828,[
+        (2304,1584),(2624,1584),(2624,1452),(2928,1452),(2928,1388),
+        (2992,1388),(2992,1172),(2928,1172),(2928,1108),
+        (2624,1108),(2624,1088,832)]),
+    course('court',(2431,515,670),772,832,[
+        (2624,1088),(2624,320),(2288,320),(2288,752),(2216,824)],end_cut=1.),
     # The end of the duct at Y=1152 is a real 48-unit change in headroom.
     # Both sections meet on the same sill and pass behind the pipe mounts.
     course('lobby',(2335,1128,644),712,784,[(2080,960),(2048,992),(2048,1152)]),

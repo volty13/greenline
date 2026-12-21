@@ -22,7 +22,7 @@ try{
     test($('old').src.endsWith(shots[current][1]+'_'+source+'.png'),'wrong reference');
     test($('reference').querySelector('[aria-pressed=true]').dataset.source===source,'active baseline');
     test($('fresh').src.endsWith('/'+shots[current][1]+'.png'),'wrong current');
-    const base=source==='stock'?'Stock TF2':['Lighting','Second','Approaches'].includes(shots[current][0])||shots[current][1].startsWith('drum')||revisions.has(shots[current][1])?'Previous':'v1.2.0';
+    const base=source==='stock'?'Stock TF2':['Lighting','Second','Approaches','Details'].includes(shots[current][0])||shots[current][1].startsWith('drum')||revisions.has(shots[current][1])?'Previous':'v1.2.0';
     test(document.querySelector('.before').textContent===base,'incorrect reference label');
     test($('title').textContent===shots[current][2],'incorrect scene title');
     test(document.documentElement.scrollWidth<=innerWidth+1,'horizontal overflow');

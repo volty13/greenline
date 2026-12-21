@@ -22,7 +22,7 @@ def weights(uv,size,offset):
     w=np.stack([(1-dx)*(1-dy),dx*(1-dy),(1-dx)*dy,dx*dy],axis=1)
     return ids,w
 
-def solve(colors,idx,val,penalty=9.,*,paired=False):
+def solve(colors,idx,val,penalty=9.,*,paired=False,projected=False):
     """Normal equations for ||new - old||^2 + penalty * ||A new||^2."""
     live=abs(val)>1.e-7
     cols,remap=np.unique(idx[live],return_inverse=True)
@@ -38,14 +38,14 @@ def solve(colors,idx,val,penalty=9.,*,paired=False):
     out=spsolve(L,old)
     assert np.isfinite(out).all()
     # Avoid under- or overshoot at the last light sample of a steep gradient.
-    if paired:
+    if paired or projected:
         # A solar chart can store the shaded and exposed values of the
         # same luxel. A thin brush may have no fully lit samples while a
         # neighboring one carries the same shadow in a high-res texture.
         # Constraining each sample to its old exposure leaves a visible
         # border even at a fully shaded edge. Limit by physical range.
         out=np.clip(out,10.,815.)
-        out[:,:3]=np.maximum(out[:,:3],out[:,3:])
+        if paired:out[:,:3]=np.maximum(out[:,:3],out[:,3:])
     else:
         out=np.clip(out,old*.72,old*1.35)
     colors[cols]=out
@@ -68,16 +68,17 @@ def stitch(s,faces,tx,records,colors,*,continuous=False,finishes=None):
     if finishes is not None:
         # Different sheets can carry two portions of one continuous floor.
         # Resolve the original material before testing for a shared finish.
-        assert continuous and colors.shape[1]==6
+        assert continuous and colors.shape[1] in (3,6)
+        aliases=getattr(tx,'alias',{})
         names={}
         for i,k in finishes.items():
-            k=tx.alias.get(k,k)
+            k=aliases.get(k,k)
             keys[i]=names.setdefault(k,len(names))
     axes=info[faces['tx'],8:16].astype(float).reshape(n,2,4)
     for side in ([0] if continuous else [1,-1]):
         ids=world if not side else world[s.side[world]==side]
         i,j,a,b=shared_segments(ids,s.xyz)
-        normals=s.v.norm if finishes is not None else s.nrm
+        normals=s.v.norm if continuous else s.nrm
         good=(keys[i]==keys[j])&((normals[i]*normals[j]).sum(1)>.99999)
         i,j,a,b=i[good],j[good],a[good],b[good]
         length=np.linalg.norm(b-a,axis=1)
@@ -94,6 +95,7 @@ def stitch(s,faces,tx,records,colors,*,continuous=False,finishes=None):
         p,u=taps(i)
         q,v=taps(j)
         total,err,new=solve(colors,np.hstack([p,q]),np.hstack([u,-v]),
-                            penalty=120. if finishes is not None else 9.,paired=finishes is not None)
+                            penalty=120. if finishes is not None else 9.,
+                            paired=finishes is not None and colors.shape[1]==6,
+                            projected=finishes is not None and colors.shape[1]==3)
         print(('RED' if side>0 else 'BLU') if side else 'MID',f'{len(i)} joins, {total} edge samples, radiance RMS {err:.3f} -> {new:.3f}',flush=True)
-

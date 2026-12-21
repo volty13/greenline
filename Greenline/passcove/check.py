@@ -105,7 +105,11 @@ def support(s,shown,leg,rot):
     covered=np.zeros(len(u),bool)
     for i in np.asarray(shown)[wall[shown]]:
         poly=s.xyz[i]-a
-        if abs(poly@n).max()>.03:continue
+        # Test the relevant part of the wall. A T-junction at floor
+        # level on the RED boiler piers is offset by 0.06, well below
+        # the surveyed band. Keep the 0.03 tolerance across the full band.
+        visible=clip(poly,poly[:,2]+a[2]-low[2]+.01)
+        if not len(visible) or abs(visible@n).max()>.03:continue
         x,y=poly@tang,s.xyz[i][:,2]
         du,dv=np.roll(x,-1)-x,np.roll(y,-1)-y
         cross=du*(z[:,None]-y)-dv*(u[:,None]-x)
@@ -233,7 +237,7 @@ def main():
         print(name,len(run.legs),'walls, visible samples RED/BLU',*rays)
     assert start==len(casters)
     assert sorted(sorted(v) for v in endings.values() if len(v)>1)==[
-        ['beds','lobby'],['flank_in','flank_out'],['landing','lobby']]
+        ['beds','lobby'],['boiler','court'],['flank_in','flank_out'],['landing','lobby']]
     assert perimeters==3
     count=0
     for corner,name,leg,end in stops:

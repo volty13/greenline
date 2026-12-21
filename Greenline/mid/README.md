@@ -13,9 +13,9 @@ The [mid release](https://github.com/volty13/greenline/releases/tag/v1.1.0) comb
 
 ## Iterating on the finish
 
-[Trim](../midtrim/build.py) produces the stripe, roof and supports. The window meshes are in [midatrium](../midatrium/build.py) and [midwindows](../midwindows/build.py). [Freight paint](../midcargo/livery.py) wraps the enamel around existing folds and uses the same sunlight as the yard. Run `build.py` from inside `midcargo` after changing those assets.
+[Trim](../midtrim/build.py) produces the stripe, roof and supports. [Roof caps](../midrim/build.py) wrap the flat edges of the galleries and towers with the same folded profile used at Second. Sloping roofs and the dome keep their own trim. The window meshes are in [midatrium](../midatrium/build.py) and [midwindows](../midwindows/build.py). [Freight paint](../midcargo/livery.py) wraps the enamel around existing folds and uses the same sunlight as the yard. Run `build.py` from inside `midcargo` after changing those assets.
 
-[Daylight](daylight.py) bakes both lighting ranges. [Sunprint](sunprint.py) resolves fine shadows on the gallery, landings and capture pad. [Detail](detail.py) packs the fine directional shadows for the ramps, building returns and six roofs into three texture pages. [Field](field.py) samples the actual alternating triangles on the ten terrain grids. Keep the floor markings under the same lighting pass as the paving.
+[Daylight](daylight.py) bakes both lighting ranges. [Sunprint](sunprint.py) resolves fine shadows on the gallery, landings and capture pad. [Detail](detail.py) packs the fine directional shadows for the ramps, sunlit walls, building returns and roofs into texture pages. [Field](field.py) samples the actual alternating triangles on the ten terrain grids. Keep the floor markings under the same lighting pass as the paving.
 
 With the generated assets present, run these from the Greenline source directory. The assembler reads the original map and the last-only BSP, then writes a separate working copy in `build`. The packer writes `packsize/cp_process_f12.bsp`.
 

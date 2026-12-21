@@ -46,7 +46,7 @@ def links(records,names):
                 side/=np.linalg.norm(side,axis=-1,keepdims=True)
                 xyz=curve(t)-radial[...,None]*side+z[...,None]*Z
                 super().grid(key,smd(xyz),uv,**opts)
-        m=Link('link'+str(i))
+        m=Link('link'+str(i),mesh_shadow=True)
         for z,r in ((8.,.96),(15.71,.96),(23.43,.96),(31.3,1.31)):
             profile=[(0.,r,.86),(1.6,r,1.),(1.7,r+.15,.93),(2.6,r+.15,1.),
                      (2.7,r,.99),(.28*length,r,1.),(.41*length,r,1.),
@@ -54,8 +54,6 @@ def links(records,names):
                      (length-2.7,r,.99),(length-2.6,r+.15,1.),
                      (length-1.7,r+.15,.93),(length-1.6,r,1.),(length,r,.86)]
             cylinder(m,z*Z,Y,profile,n=8,strength=1.12)
-            samples=curve(np.linspace(0.,1.,5)[:,None])+z*Z
-            m.rods.extend((u,v,r) for u,v in zip(samples,samples[1:]))
         return m,origin
 
     for i,j,si,sj in ((791,792,1,1),(792,793,-1,-1),(1025,1026,-1,-1),

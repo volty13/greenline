@@ -1,0 +1,71 @@
+# Soldier at 16 by 9. Paired yard and forward spawn views in RED and BLU coordinates.
+# Survey both lips at choke, the two returns into mid and the overhead view.
+eavered:r_shadows 0;setpos_exact 792 1112 584;setang -32 130 0
+eaveblu:setpos_exact -792 -1112 584;setang -32 -50 0
+eavesidered:setpos_exact 817 1312 646;setang -40 178 0
+eavesideblu:setpos_exact -817 -1312 646;setang -40 -2 0
+eavefarred:setpos_exact 755 1545 652;setang -24 -129 0
+eavefarblu:setpos_exact -755 -1545 652;setang -24 51 0
+eavebackred:setpos_exact 666 1276 626;setang -44 7 0
+eavebackblu:setpos_exact -666 -1276 626;setang -44 -173 0
+eavehighred:setpos_exact 735 843 942;setang 22 90 0
+eavehighblu:setpos_exact -735 -843 942;setang 22 -90 0
+eavebendred:setpos_exact 714 910 653;setang -36 129 0
+eavebendblu:setpos_exact -714 -910 653;setang -36 -51 0
+eavereturnred:setpos_exact 750 916 645;setang -33 45 0
+eavereturnblu:setpos_exact -750 -916 645;setang -33 -135 0
+eaveentryred:setpos_exact 732 718 659;setang -17 90 0
+eaveentryblu:setpos_exact -732 -718 659;setang -17 -90 0
+# Look through the upper glazing from the gallery and the point.
+sashred:setpos_exact 1078 1718 1117;setang -1.4 -48.4 0
+sashblu:setpos_exact -1078 -1718 1117;setang -1.4 131.6 0
+sashfrontred:setpos_exact 1216 1760 1106;setang -3.3 -90 0
+sashfrontblu:setpos_exact -1216 -1760 1106;setang -3.3 90 0
+sashsidered:setpos_exact 1398 1738 1132;setang 2 -142 0
+sashsideblu:setpos_exact -1398 -1738 1132;setang 2 38 0
+sashwidered:setpos_exact 1490 2140 1015;setang -4 -90 0
+sashwideblu:setpos_exact -1490 -2140 1015;setang -4 90 0
+sashlowred:setpos_exact 1236 1802 991;setang -31 -95 0
+sashlowblu:setpos_exact -1236 -1802 991;setang -31 85 0
+# Day room from the two ramps, close to the back wall and from the point.
+ashred:setpos_exact 1664 2586 664.03;setang -17 90 0
+ashblu:setpos_exact -1664 -2586 664.03;setang -17 -90 0
+ashheadred:setpos_exact 1659 2634 716;setang -6 90 0
+ashheadblu:setpos_exact -1659 -2634 716;setang -6 -90 0
+ashreturnred:setpos_exact 1750 2638 749;setang -2 119 0
+ashreturnblu:setpos_exact -1750 -2638 749;setang -2 -61 0
+ashplatered:setpos_exact 1664 2114 768.03;setang 4 90 0
+ashplateblu:setpos_exact -1664 -2114 768.03;setang 4 -90 0
+# Check the continuous stripe above the drums, near and far.
+wallred:setpos_exact 1093 -398 577;setang -10 3 0
+wallblu:setpos_exact -1093 398 577;setang -10 -177 0
+walledgered:setpos_exact 1108 -447 595;setang -3 26 0
+walledgeblu:setpos_exact -1108 447 595;setang -3 -154 0
+wallsidered:setpos_exact 926 -395 552.03;setang -4 -29 0
+wallsideblu:setpos_exact -926 395 552.03;setang -4 151 0
+# Inspect the service cabinets and briefing room on each team.
+pumpred:setpos_exact -128 1916 664.03;setang -4 -180 0
+pumpblu:setpos_exact 128 -1916 664.03;setang -4 0 0
+itboxred:setpos_exact 1397 354 544.03;setang -5 9 0
+itboxblu:setpos_exact -1397 -354 544.03;setang -5 -171 0
+wallmapred:setpos_exact 4537 1280 576.03;setang 0 -180 0
+wallmapblu:setpos_exact -4537 -1280 576.03;setang 0 0 0
+roommapred:setpos_exact 4788 1280 576.03;setang -4 -180 0
+roommapblu:setpos_exact -4788 -1280 576.03;setang -4 0 0
+# Boiler. Match the top stair, then check both piers and the skylight joint.
+boilerred:setpos_exact 2387.17 1423.7 680.93;setang 7.84 -28.02 0
+boilerblu:setpos_exact -2387.17 -1423.7 680.93;setang 7.84 151.98 0
+boilerwidered:setpos_exact 2440 1280 608;setang -6 0 0
+boilerwideblu:setpos_exact -2440 -1280 608;setang -6 -180 0
+boilernearred:setpos_exact 2674 1280 576.03;setang -10 0 0
+boilernearblu:setpos_exact -2674 -1280 576.03;setang -10 -180 0
+boilerleftred:setpos_exact 2750 1170 616;setang -22 46 0
+boilerleftblu:setpos_exact -2750 -1170 616;setang -22 -134 0
+boilerrightred:setpos_exact 2750 1390 616;setang -22 -46 0
+boilerrightblu:setpos_exact -2750 -1390 616;setang -22 134 0
+boilerturnred:setpos_exact 2310 1193 600;setang -9 -7 0
+boilerturnblu:setpos_exact -2310 -1193 600;setang -9 173 0
+boilerdoorred:setpos_exact 2828 1464 576.03;setang -10 -89 0
+boilerdoorblu:setpos_exact -2828 -1464 576.03;setang -10 91 0
+boilerarchred:setpos_exact 2828 1116 576.03;setang -10 86 0
+boilerarchblu:setpos_exact -2828 -1116 576.03;setang -10 -94 0

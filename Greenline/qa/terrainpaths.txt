@@ -11,8 +11,8 @@ redcargoedge:setpos_exact -819 525 543;setang 20 -31 0
 redcargolawn:setpos_exact -404 654 541;setang 24 -76 0
 redupper:setpos_exact 583 710 730;setang 44 -126 0
 redsewerbend:setpos_exact 221 777 524;setang 28 153 0
-redammopath:setpos_exact 498 868 550;setang 19 -68 0
-redammohill:setpos_exact 685 731 563;setang 22 161 0
+redammopath:setpos_exact 373 974 575;setang 18 -59 0
+redammohill:setpos_exact 754 476 565;setang 18 142 0
 redeaves:setpos_exact 566 554 582;setang 19 -46 0
 redupperpath:setpos_exact -607 766 611;setang 23 -99 0
 blusmall:setpos_exact -42 -892 534;setang 22 41 0
@@ -27,7 +27,7 @@ blucargoedge:setpos_exact 819 -525 543;setang 20 149 0
 blucargolawn:setpos_exact 404 -654 541;setang 24 104 0
 bluupper:setpos_exact -583 -710 730;setang 44 54 0
 blusewerbend:setpos_exact -221 -777 524;setang 28 -27 0
-bluammopath:setpos_exact -498 -868 550;setang 19 112 0
-bluammohill:setpos_exact -685 -731 563;setang 22 -19 0
+bluammopath:setpos_exact -373 -974 575;setang 18 121 0
+bluammohill:setpos_exact -754 -476 565;setang 18 -38 0
 blueaves:setpos_exact -566 -554 582;setang 19 134 0
 bluupperpath:setpos_exact 607 -766 611;setang 23 81 0

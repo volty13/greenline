@@ -1,7 +1,6 @@
 """Artwork tied to existing Process architecture. No decals on open space."""
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
 import textiles
 from passages import joinery,screens
 
@@ -9,7 +8,6 @@ ROOT=Path(__file__).resolve().parents[1]
 # Width and height in texels, then the two nominal texel densities.
 SPECS={
     'telemetry':(2048,1024,1,1),
-    'gate':(1024,1024,1,1),
     'hatch':(512,1024,1,1),
     'emblem':(1024,1024,1,1),
     'wash':(1024,2048,4,4),
@@ -29,19 +27,10 @@ RIBBONS={'wash':(668,724),'return':(604,672),'wing':(776,840),'loft':(772,836),
 COURSES={k:(v,) for k,v in RIBBONS.items()}
 COURSES['stair']=(RIBBONS['return'],RIBBONS['landing'])
 
-def telemetry():
-    """Abstract backlit transmission plot for the original 208 by 102 screen.
-
-    All curves are constructed in equal-scale panel coordinates. Compensate
-    for the final power-of-two VTF at the last step. No lettering or logos.
-    """
-    w,h=2080,1020
-    im=Image.new('RGB',(w,h),(215,233,219))
-    def ring(x,y,r):
-        return (round(x-r),round(y-r),round(x+r),round(y+r))
+def coastlines():
     # Deliberately abbreviated, original coastlines. Each continent can
     # be recognized across the hall without a wall of fine labels.
-    coasts=(
+    return (
         [(-169,68),(-153,71),(-138,69),(-118,70),(-113,67),(-97,69),(-85,65),
          (-95,56),(-79,52),(-76,62),(-62,56),(-57,50),(-72,47),(-65,45),(-74,41),
          (-81,32),(-80,25),(-86,30),(-95,29),(-97,23),(-92,18),(-87,22),(-89,16),
@@ -72,56 +61,13 @@ def telemetry():
         [(-10,50),(-6,55),(-5,58),(-2,57),(2,51)],[(44,-17),(49,-13),(49,-19),(44,-26)],
         [(130,32),(135,34),(141,40),(143,44),(145,42),(141,36),(135,33)],
         [(95,5),(99,2),(105,-5),(101,-4)],[(109,1),(114,7),(119,1),(114,-5),(110,-3)])
-    def world(lon,lat):
-        return (round(1040+lon*5.53),round(582-lat*5.53))
-    mask=Image.new('L',im.size)
-    land=ImageDraw.Draw(mask)
-    for points in coasts:
-        land.polygon([world(*a) for a in points],fill=255)
-    im.paste((153,189,174),(0,0,w,h),mask)
-    pen=ImageDraw.Draw(im,'RGBA')
-    # One coast-to-coast link. Leave the land and ocean as large quiet
-    # shapes, with a single soft chartreuse halo at the receiving station.
-    nodes=[world(*q) for q in [(-120,37),(-74,40),(0,51),(72,20),(138,36)]]
-    x,y=nodes[-1]
-    pen.ellipse(ring(x,y,104),fill=(191,223,60,78))
-    pen.ellipse(ring(x,y,54),fill=(186,219,54,139))
-    t=np.linspace(0,1,160)[:,None]
-    for a,b,rise in zip(nodes,nodes[1:],(64,105,68,85)):
-        curve=(1.-t)*a+t*b-4*t*(1.-t)*[0,rise]
-        pen.line([tuple(p) for p in curve],fill=(51,108,97,227),width=8)
-    for x,y in nodes:
-        pen.ellipse(ring(x,y,20),fill=(220,239,222),outline=(46,103,91),width=7)
-    pen.ellipse(ring(x,y,11),fill=(124,166,30))
-    y=np.arange(h)[:,None]
-    x=np.arange(w)[None,:]
-    outer=np.minimum(np.minimum(x,w-x-1),np.minimum(y,h-y-1))
-    gain=1.-.12*np.exp(-outer/28.)+.067*np.exp(-((x+.41*y-1780)/127.)**2)
-    pixels=np.clip(np.asarray(im)*gain[...,None],0,255)
-    pixels[outer<12]=(115,143,134)
-    pixels[outer<6]=(175,194,183)
-    return np.asarray(Image.fromarray(pixels.astype('u1')).resize((2048,1024),Image.Resampling.LANCZOS))
 
-def gate():
-    """One white rolling shutter between two brushed tracks. No printed signs."""
-    x,z=(np.arange(1024)+.5)/1024*176.,(np.arange(1024)+.5)/1024*144.
-    x=x[None,:];z=z[:,None]
-    seam=((z+6.)%12.)-6.
-    base=1.-.29*np.exp(-(seam/.42)**2)+.087*np.exp(-((seam-.8)/.47)**2)
-    base*=1.-.065*(seam/6.)**2
-    border=np.minimum(x,176.-x)
-    frame=1.-.15*np.exp(-np.maximum(0.,border-6)/5.)
-    rgb=(base*frame)[...,None]*[214,219,214]
-    # The handles sit below the player sightline, clear of the main panel.
-    for center in (13.,163.):
-        d=np.maximum(abs(x-center)-1.9,abs(z-112.)-10.)
-        rgb[d<1.0]=[236,240,234]
-        rgb[d<.4]=[82,99,97]
-        rgb[d<-.3]=[157,204,11]
-    rgb=np.where((border<5.4)[...,None],np.array([173,184,180]),rgb)
-    rgb=np.where(((border>4.5)&(border<5.4))[...,None],np.array([93,109,112]),rgb)
-    rgb=np.where((z>140.)[...,None],np.array([106,119,119]),rgb)
-    return rgb+np.random.default_rng(712).normal(0,.66,rgb.shape[:2])[...,None]
+
+def telemetry():
+    # The original IT display is 208 by 102 on both sides.
+    from passages.aero import island
+    return island()
+
 
 def paint(base,name):
     """Keep Last's recessed panel joints in the paint at each elevation."""
@@ -175,7 +121,6 @@ def assets(s,base):
         for key,(w,h,_,_) in SPECS.items():
             name='greenline/gp_'+key
             if key=='telemetry':data=telemetry()
-            elif key=='gate':data=gate()
             elif key=='hatch':data=joinery.hatch()
             elif key=='emblem':data=joinery.it_panel()
             else:data=paint(base,key)
@@ -185,7 +130,7 @@ def assets(s,base):
             if single:
                 shader='UnlitGeneric' if key=='telemetry' else 'LightmappedGeneric'
                 settings={'$basetexture':name,'$surfaceprop':'metal'}
-                if key=='telemetry':settings['$color2']='[1.46 1.46 1.45]'
+                if key=='telemetry':settings['$color2']='[1.14 1.14 1.14]'
                 textiles.write_vmt(name,shader,settings)
                 vmt=fn.with_suffix('.vmt').read_bytes()
             else:

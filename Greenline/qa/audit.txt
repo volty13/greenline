@@ -15,11 +15,10 @@ midfield:setpos_exact 2835 1280 576;setang 4 120 0
 backpost:setpos_exact 3135 1228 541;setang 0 -151 0
 postangle:setpos_exact 3157 1099 496;setang -2 -172 0
 postreverse:setpos_exact 3128 1379 516;setang 0 151 0
-ground:setpos_exact 3088 1280 480;setang 6 178 0
+ground:setpos_exact 3200 1280 479;setang 15 179 0
 inramp:setpos_exact 3094 1280 488;setang 16 0 0
 climb:setpos_exact 3452 1259 576;setang 24 171 0
 rightlower:setpos_exact 3656 935 480;setang 1 -76 0
 rightupper:setpos_exact 3656 561 576;setang 21 70 0
 platformedge:setpos_exact 3160 608 576;setang 14 10 0
 supplyfloor:setpos_exact 4056 768 576;setang 26 160 0
-

@@ -9,7 +9,7 @@ from functools import lru_cache
 import numpy as np
 from passages.finish import manifest
 
-GLASS=('passit','passvista','spawngarden','spawnview','passbrook')
+GLASS=('passit','passvista','spawngarden','passbrook')
 
 @lru_cache(None)
 def panes():
@@ -73,13 +73,9 @@ def openings():
             for spec in manifest(folder,'panes'):
                 if np.sign(spec['min'][0])!=sign:continue
                 # Sun can reach the plant bench and the pine through the
-                # high openings. The repair bench and shelving are indoors.
-                # Their warm ceiling light is diffuse through both panes.
+                # high openings. The side hallway uses diffuse light.
                 if folder=='spawngarden':
                     add(spec['min'],spec['max'],(sign,-.29*sign,.49),118.,.34,.54,.24,.53)
-                    continue
-                if folder=='spawnview':
-                    add(spec['min'],spec['max'],(sign,.38*sign,.49),116.,0.,.24,0.,.44)
                     continue
                 if folder=='passvista':
                     add(spec['min'],spec['max'],(sign,-.38*sign,.49),116.,0.,.43,0.,.18)

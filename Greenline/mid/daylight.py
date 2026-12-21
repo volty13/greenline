@@ -104,7 +104,7 @@ def geometry(s,keys):
                 tri.extend(([u,v,u-inset],[u-inset,v,v-inset]))
             tri.extend(([p,q,r],[r,q,t],[p-inset,q-inset,r-inset],[r-inset,q-inset,t-inset]))
     groups=[np.array(tri,'f')]
-    for folder in ('midcargo','midprops','midforest','midatrium','midwindows','midtrim'):
+    for folder in ('midcargo','midprops','midforest','midatrium','midwindows','midtrim','midrim'):
         for file in ('casters.npy','extras.npy'):
             path=ROOT/folder/file
             if path.is_file():groups.append(np.load(path,allow_pickle=False))
@@ -237,7 +237,18 @@ def bake(s,base,keys,tx,quick=False):
     faces,records,P,N,F=project(s,base,keys,tx)
     colors=illuminance(s,P,N,F,keys,quick,set(tx.charts)|set(tx.lawns))
     flat=[r for r in records if faces[r[0]]['disp']==-1]
-    stitch(s,faces,tx,flat,colors,continuous=True)
+    # A solar atlas can contain many finishes, and a single finish can
+    # span several atlases. Reconcile the original supporting surfaces,
+    # never the unrelated rectangles which happen to share an atlas page.
+    # Do not transfer a fully lit value into an unprojected shadow.
+    def backing(i):
+        k=keys[i]
+        projected=i in tx.charts or k in sunprint.SIZES
+        if k in ('wall','band','drumcut','gm_gallery'):k='wall'
+        if k in ('mg_stone','gm_deck_e','gm_deck_w','gm_pad'):k='stone'
+        return k,projected
+    stitch(s,faces,tx,flat,colors,continuous=True,
+           finishes={i:backing(i) for i,_,_ in flat})
     assert np.isfinite(colors).all()
     result={}
     for n in (53,8):

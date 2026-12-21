@@ -255,17 +255,23 @@ def station(low):
     return m
 
 
-def cabinet():
+def cabinet(inner):
     # BLU's wall cabinets are solid, unlike the RED accessories next to
     # the medkit. Encase each bank in one shell, with a precise center joint.
-    m=Finish('cabinet')
+    assert inner in (0.,48.)
+    m=Finish('cabinet_return' if inner else 'cabinet')
     m.box(STEEL,[-.37,-24.39,-.27],[4.12,72.39,112.45],.91,True)
     for y in [0.,48.]:
-        m.box(WHITE,[3.98,y-23.7,1.3],[4.48,y+23.7,111.69],1.02)
-        m.box(STEEL,[4.38,y-20.,41.],[4.72,y-17.,52.],.88)
-        m.box(ALLOY,[4.66,y-19.2,42.],[5.01,y-17.7,51.])
-        for z in np.arange(6.,14.,2.):
-            m.box(STEEL,[4.41,y-18,z],[4.62,y+18,z+.76],.84)
-    m.box(SEAL,[4.43,-12.1,74.9],[4.67,12.1,83.8])
-    m.box(LEAF,[4.59,-9.6,78.6],[4.71,3.8,80.8],1.17)
+        m.box(WHITE,[3.98,y-23.6,15.08],[4.48,y+23.6,111.42],.97)
+        m.box(WHITE,[3.98,y-23.6,.62],[4.49,y+23.6,14.4],.77)
+        m.box(STEEL,[4.38,y+17.,39.],[4.72,y+20.3,50.],.70)
+        m.box(ALLOY,[4.66,y+17.68,40.5],[5.01,y+19.5,48.5])
+        for z in 4.1+1.75*np.arange(5):
+            m.box(STEEL,[4.41,y-17.3,z],[4.62,y+17.3,z+.64],.67)
+    # Share the chart, sight opening and sill height of instruments.service().
+    # The solid cabinet projects farther out of the wall on this side.
+    m.box(STEEL,[4.43,inner-16.8,72.],[4.80,inner+16.8,89.],.91)
+    m.box(SEAL,[4.75,inner-16.,72.75],[4.91,inner+16.,88.25])
+    p=[[(4.96,inner+y,z) for y in (-15.96,15.96)] for z in (88.21,72.79)]
+    m.grid('pc_chart',smd(p),[[(0.,0.),(1.,0.)],[(0.,1.),(1.,1.)]],reverse=True)
     return m

@@ -9,16 +9,29 @@ import textiles
 
 # Each crossing consists of two inclines and a shared level crown. The split
 # at the truss is between material sheets, even across the same horizontal plane.
-PAGES={
-    'materials/greenline/gp_sun_stone.vtf':((7852,7842),(7854,),(9236,9265),(9237,)),
-    'materials/greenline/gm_stone_1.vtf':((7838,7862,7895),(7857,7863),(9190,9235,9264),(9227,9228)),
-}
+PAVING=((7852,7842),(7854,),(9236,9265),(9237,),
+        (7838,7862,7895),(7857,7863),(9190,9235,9264),(9227,9228))
+
+
+def pages(base):
+    # The number of wall sheets in front of this paving varies with the
+    # coverage of the roof shadows. Read the actual packing from the BSP.
+    result={}
+    for group in PAVING:
+        material=base.mats[group[0]]
+        if group[0] in sunprint.PAVING:
+            assert material=='greenline/gp_sun_stone'
+        else:
+            assert material.startswith('greenline/gm_stone_')
+        assert all(base.mats[k]==material for k in group)
+        result.setdefault('materials/'+material+'.vtf',[]).append(group)
+    return result
 
 
 def charts(s,base,tx,page):
     # Recover the padded charts from the input BSP, so the receiving faces
     # keep their existing texture projection and lightmap addressing.
-    for group in PAGES[page]:
+    for group in pages(base)[page]:
         i=group[0]
         axes=base.tinfo[base.faces['tx'][list(group)],:8].reshape(-1,2,4)
         uv=ground.axes(s,i,'mg_stone',*tx.meta['mg_stone'][3:])*.5
@@ -50,7 +63,7 @@ def recast(s,base,tx,keys,packs,dest):
     assets={}
     try:
         textiles.MATROOT=dest/'materials'
-        for page in PAGES:
+        for page in pages(base):
             src=base.zip.read(page)
             w,h=struct.unpack_from('<HH',src,16)
             assert src[52:56]==bytes([2,0,0,0]) and w==h==4096

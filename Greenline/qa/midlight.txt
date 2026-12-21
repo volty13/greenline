@@ -17,4 +17,4 @@ atrium:setpos_exact 536 293 863;setang -6 -37 0
 sun:setpos_exact -690 191 607;setang 13 38 0
 rim:setpos_exact 212 325 506;setang 29 -156 0
 sunlit:setpos_exact 188 -641 676;setang -6 -42 0
-observatory:setpos_exact -232 263 656;setang -11 5 0
+observatory:setpos_exact -83 303 797;setang -10 27 0

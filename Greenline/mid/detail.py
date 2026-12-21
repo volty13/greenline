@@ -77,7 +77,12 @@ def panels(s,keys,tx):
     for i,faces in patches.items():
         k=keys[i]
         curved=k in ('wall','band') and _curved(s,i)
-        if k in ('wall','band') and not curved and RETURNS.isdisjoint(faces):continue
+        # A coping, gutter or rail can cast well beyond its own facade.
+        # Project the entire sun-facing wall across its brush divisions.
+        # Keep the existing return charts on the shaded side of the court.
+        if k in ('wall','band') and not curved and RETURNS.isdisjoint(faces):
+            from mid.daylight import SUN
+            if n[i]@SUN<=.002 or abs(n[i,2])>=.03:continue
         if k=='stairface' and n[i,1]<.01:continue
         assert not any(f in seen for f in faces)
         seen.update(faces)

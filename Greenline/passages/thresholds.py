@@ -14,9 +14,11 @@ from sun import decode
 from stitch import weights
 from validation.edges import shared_segments
 
-def compatible(keys):
-    return {'floor':'gl_floor','wall':'gl_wall','ceiling':'gl_ceiling','mg_stone':'gm_stone_1',
-            'trim':'gl_trim','white':'gl_white'}.get(keys)
+def compatible(key,material):
+    if key=='mg_stone':return material.startswith('greenline/gm_stone_')
+    name={'floor':'gl_floor','wall':'gl_wall','ceiling':'gl_ceiling',
+            'trim':'gl_trim','white':'gl_white'}.get(key)
+    return name is not None and material=='greenline/'+name
 
 def join_set(s,base,keys):
     active=np.array([i for i in range(len(s.xyz)) if s.model[i]==0 and
@@ -28,12 +30,12 @@ def join_set(s,base,keys):
     for r,t,p,q in zip(i,j,a,b):
         if s.v.norm[r]@s.v.norm[t]<.99999 or np.linalg.norm(p-q)<.75:continue
         if r not in keys:r,t=t,r
-        if r not in keys or compatible(keys[r]) is None:continue
+        if r not in keys:continue
         if t in keys:
             if keys[r]!=keys[t]:continue
             pairs[r].append((t,p,q))
             pairs[t].append((r,p,q))
-        elif base.mats[t]=='greenline/'+compatible(keys[r]):
+        elif compatible(keys[r],base.mats[t]):
             contact.append((int(r),int(t),p,q))
     connected=set(r for r,_,_,_ in contact)
     queue=deque(sorted(connected))

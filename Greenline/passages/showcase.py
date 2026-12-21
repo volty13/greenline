@@ -35,7 +35,7 @@ AREAS = {
 AREA = {key: area for area, keys in AREAS.items() for key in keys.split()}
 LABELS = {'patch': 'MID sign', 'patchblu': 'BLU approach', 'glasshouse': 'IT gardens',
           'lastcheck': 'Last atrium', 'mid': 'Mid courtyard', 'homered': 'RED briefing room',
-          'briefblu': 'BLU route map', 'itpanes': 'Bamboo windows', 'split': 'Split stairs',
+          'briefblu': 'BLU world chart', 'itpanes': 'Bamboo windows', 'split': 'Split stairs',
           'bridgeglass': 'Sky bridge', 'glassred': 'Planted hall', 'chokeblu': 'BLU crest',
           'opsnear': 'Hall beyond IT', 'fitexitred': 'Exit to lobby',
           'fitendblu': 'BLU gallery lights', 'fitwatchred': 'Observation desks'}

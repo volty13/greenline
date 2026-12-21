@@ -36,7 +36,7 @@ def unit(x):
     return x/np.linalg.norm(x,axis=-1,keepdims=True)
 
 
-def enamel():
+def enamel(material='syc_enamel'):
     from textiles import write_model_texture,uv,color,mix
     # U runs from the EPDM gasket to the bright bevel, V controls the
     # difference between cool open shade and warm direct illumination.
@@ -45,7 +45,7 @@ def enamel():
                    (.87,(187,197,208)),(1.,(214,221,227))])
     sun=color(x,[(0.,(45,53,60)),(.35,(139,151,154)),(.72,(208,211,206)),
                  (.87,(235,235,224)),(1.,(252,250,242))])
-    write_model_texture('syc_enamel',mix(shade,sun,y),clamp=True,
+    write_model_texture(material,mix(shade,sun,y),clamp=True,
                         plus={'$color2':'[1.13 1.14 1.16]'})
 
 def roofs(side):
@@ -61,13 +61,18 @@ def roofs(side):
         east[0] = (1264,25,elbow+east[0][2])
     else:
         east.append((1248,25,elbow+[(2624,1600)]))
+    # Carry the eleven-unit cap across the entire choke. At the ends facing
+    # mid it turns around the original 48-unit chamfers and meets the two
+    # towers. No end grain or separate joint at the old y = 1376 boundary.
     hut = 2896 if side==1 else 2880
+    # Both high crowns now continue uninterrupted around Mid. They are
+    # compiled as complete polygons by midrim/build.py before the sun bake.
     return {
         'clinic':[
-            (1280,24,[(960,1472),(1024,1472),(1024,1600),(1408,1600),(1408,1376)]),
             (1104,23,[(1408,1600),(2048,1600),(2048,1408)]),
             (1008,14,[(2048,1600),(2464,1600)]),
-            (896,11,[(864,1376),(864,1552),(912,1600),(1024,1600)]),
+            (896,11,[(1024,1024),(912,1024),(864,1072),
+                     (864,1552),(912,1600),(1024,1600)]),
         ],
         'hillside':[
             (904,32,[(1920,2912),(1920,2736),(1408,2736),(1408,3072)]),
@@ -77,8 +82,8 @@ def roofs(side):
         'plant':east,
         'station':[
             (1024,21,[(-448,2304),(256,2304),(448,2112),(448,1472)]),
-            (1280,15,[(-400,2048),(80,2048),(288,1840),(288,1568),(376,1568),(448,1496),(448,1472)]),
-            (896,11,[(448,1680),(560,1680),(608,1632),(608,1376)]),
+            (896,11,[(448,1680),(560,1680),(608,1632),
+                     (608,1072),(560,1024),(448,1024)]),
         ],
         'radio':[
             (904,14,[(984,3072),(1024,3032),(1024,2808),(984,2768),(744,2768),(704,2808),(704,3032),(744,3072)]),
@@ -114,6 +119,12 @@ def backing(atlas,a,b,n):
     support=np.zeros(len(samples),bool)
     for i in near:
         vertices=s.xyz[i]
+        # BLU terrace face 8680 contains a doubled-back 0.14-unit spur
+        # along the right jamb. It has zero area but reverses one edge
+        # of the convex half-space test. Cut only exact A-B-A excursions.
+        if len(vertices)>3:
+            spike=(np.roll(vertices,1,axis=0)==np.roll(vertices,-1,axis=0)).all(axis=1)
+            vertices=vertices[~spike]
         edges=np.roll(vertices,-1,axis=0)-vertices
         signs=np.cross(edges,samples[:,None,:]-vertices)@n
         support|=(np.min(signs,axis=1)>=-.05)|(np.max(signs,axis=1)<=.05)
@@ -121,8 +132,9 @@ def backing(atlas,a,b,n):
 
 
 class Trim:
-    def __init__(self,name,side,s):
-        self.name='syc_'+name+('_r' if side==1 else '_b')
+    def __init__(self,name,side,s,prefix='syc_'):
+        self.material=prefix+'enamel'
+        self.name=prefix+name+('_r' if side==1 else '_b')
         self.scale=np.array([side,side,1.])
         self.atlas=s
         self.faces=[]
@@ -139,7 +151,7 @@ class Trim:
         self.faces.append((p,n,values))
         self.casters.extend(tris)
 
-    def eave(self,h,width,path):
+    def eave(self,h,width,path,*,end_cut=0.):
         z=np.broadcast_to(h,(len(path),))
         pts=np.column_stack((path,z)).astype(float)
         ns=unit(np.cross(UP,np.diff(pts,axis=0)))
@@ -149,6 +161,11 @@ class Trim:
         for a,b in zip(ns,ns[1:]):
             miters.append((a+b)/(1.+a@b))
         miters=np.array([*miters,ns[-1]])
+        closed=np.array_equal(pts[0],pts[-1])
+        if closed:
+            miters[0]=miters[-1]=(ns[-1]+ns[0])/(1.+ns[-1]@ns[0])
+        else:
+            miters[-1]+=np.cross(ns[-1],UP)*end_cut
         # A miter protruding at either end of the raking eave moves along
         # its pitched plane. Carry the rise through both short return folds.
         for i in np.flatnonzero(np.diff(z)):
@@ -173,15 +190,44 @@ class Trim:
                 # use the actual slope for the trapezoidal roof and its bevel.
                 normal=unit(np.cross(p[1,0]-p[0,0],p[0,1]-p[0,0]))
                 self.strip(p,normal,level)
+        if closed:
+            assert np.allclose(rings[-1],rings[0],atol=.0001)
+            return
         for k,sign in ((0,-1),(-1,1)):
             edge=rings[k]
             # Split the ends into strips across height, ending in the wall.
-            normal=sign*np.cross(ns[k],UP)
+            normal=sign*unit(np.cross(miters[k],UP))
             for i in (1,2,3,5,7):
                 low,high=edge[i:i+2]
                 inner=pts[k]-.48*miters[k]
                 p=[[inner+UP*(u[2]-inner[2]),u] for u in (low,high)]
                 self.strip(p,normal,(.38,.67) if i<7 else (.10,.12))
+
+    def sill(self):
+        # The shoulder outside the choke turns out of the wall on a
+        # 45-degree cut. Fit the top fold into that exact mitre and carry
+        # the narrow nose down the sloping outside stringer to grade.
+        sections=[(-15.9,.13),(-14.65,.17),(-14.28,.19),(0.,.19),
+                  (.74,-.85),(.74,-4.24),(.48,-4.59),(.29,-4.67),
+                  (.29,-5.58),(-.18,-5.58)]
+        tint=[(.46,.51),(.64,.8),(.845,.884),(.985,.912),(.852,.77),
+              (.67,.52),(.47,.37),(.31,.28),(.27,.29)]
+        def profile(y,z):
+            return np.array([[608.+u,y+(max(-u,0.) if y==1632 else 0.),z+v]
+                             for u,v in sections])
+        path=[profile(y,z) for y,z in ((1632,624),(2000,624),(2128,560))]
+        for a,b in zip(path,path[1:]):
+            for i,level in enumerate(tint):
+                p=np.stack((a[i:i+2],b[i:i+2]))
+                normal=np.cross(p[0,1]-p[0,0],p[1,0]-p[0,0])
+                self.strip(p,normal,level)
+        # Seal the reveal where the bevel comes out of the corner.
+        for end,side in ((path[0],-1),(path[-1],1)):
+            for idx in (3,4,5,7):
+                low,high=end[idx:idx+2]
+                depth=607.93
+                points=[[[depth,t[1],t[2]],t] for t in (low,high)]
+                self.strip(points,[0,side,0],(.48,.65) if idx<7 else (.24,.28))
 
     def jamb(self,x0,x1,y,z0,z1,sign):
         # Thin porcelain casings fastened to existing doorway faces. All
@@ -230,7 +276,7 @@ class Trim:
             uv=np.zeros(line.shape[:2]+(2,))
             uv[...,0]=np.clip(level,.01,.99)
             uv[...,1]=.01+.98*vis*np.sqrt(np.clip(n@SUN,0,1))
-            m.grid('syc_enamel',line-origin,uv)
+            m.grid(self.material,line-origin,uv)
         assert offset==len(lit)
         return m,origin
 
@@ -251,6 +297,12 @@ def make_sections(s):
         porch=Trim('portal2',side,s)
         porch.jamb(2144,2336,2688,679.92,808,-1)
         out.append(porch)
+    # Append both shoulders after the existing trim so its references
+    # retain their original order on either team.
+    for side in (+1,-1):
+        nose=Trim('sill',side,s)
+        nose.sill()
+        out.append(nose)
     return out
 
 
@@ -266,17 +318,17 @@ def shell(s):
     return np.array(tri,'f')
 
 
-def compile_one(m,origin,v):
+def compile_one(m,origin,v,work=WORK):
     from mesh import SRC
     stats=m.finish()
-    cmd=[str(TF/'bin/x64/studiomdl.exe'),'-game',str(WORK/'tf'),'-nop4',str(SRC/(m.name+'.qc'))]
-    job=subprocess.run(cmd,cwd=SRC,capture_output=True,env=dict(os.environ,VPROJECT=str(WORK/'tf')),
+    cmd=[str(TF/'bin/x64/studiomdl.exe'),'-game',str(work/'tf'),'-nop4',str(SRC/(m.name+'.qc'))]
+    job=subprocess.run(cmd,cwd=SRC,capture_output=True,env=dict(os.environ,VPROJECT=str(work/'tf')),
                        creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
     log=(job.stdout+job.stderr).decode('utf-8','replace')
     if job.returncode or 'ERROR:' in log:
         raise RuntimeError(log[-2400:])
     def lookup(key):
-        return WORK/'tf'/key
+        return work/'tf'/key
     rel='models/greenline/'+m.name+'.mdl'
     check_mdl(rel,lambda key:lookup(key).read_bytes(),lambda key:lookup(key).is_file())
     compiled=place(model(lookup(rel)),[0,0,0],ANGLE)
@@ -291,32 +343,38 @@ def compile_one(m,origin,v):
     return [m.name,origin.tolist(),ANGLE,lo.tolist(),hi.tolist()]
 
 
-def main():
-    (WORK/'tf').mkdir(exist_ok=True,parents=True)
-    shutil.copyfile(BASE/'kit/gameinfo.txt',WORK/'tf/gameinfo.txt')
+def packet(here,work,prefix,sections,context):
+    (work/'tf').mkdir(exist_ok=True,parents=True)
+    shutil.copyfile(BASE/'kit/gameinfo.txt',work/'tf/gameinfo.txt')
     before=Path.cwd()
     try:
-        os.chdir(WORK)
+        os.chdir(work)
         v=VMap(BASE/'build/passages/stock.bsp')
         s=Atlas(v)
-        parts=make_sections(s)
+        parts=sections(s)
         casters=np.concatenate([np.asarray(p.casters,'f') for p in parts])
-        scene=np.concatenate([shell(s),casters])
-        enamel()
-        placements=[compile_one(*p.mesh(scene),v) for p in parts]
-        for f in (WORK/'tf/materials/models/greenline').glob('syc_*.vtf'):
+        scene=np.concatenate([context(s),casters])
+        enamel(prefix+'enamel')
+        placements=[compile_one(*p.mesh(scene),v,work) for p in parts]
+        for f in (work/'tf/materials/models/greenline').glob(prefix+'*.vtf'):
             check_vtf(f.read_bytes(),f.name)
-        for f in (WORK/'tf').rglob('syc_*'):
+        for f in (work/'tf').rglob(prefix+'*'):
             if f.suffix not in ('.vmt','.vtf','.mdl','.vvd','.vtx'):
                 continue
-            out=HERE/f.relative_to(WORK)
+            if f.suffix in ('.mdl','.vvd','.vtx') and f.name.split('.')[0] not in {p.name for p in parts}:
+                continue
+            out=here/f.relative_to(work)
             out.parent.mkdir(exist_ok=True,parents=True)
             shutil.copyfile(f,out)
-        (HERE/'unique.json').write_text(json.dumps(placements,indent=2)+'\n')
-        np.save(HERE/'casters.npy',casters)
+        (here/'unique.json').write_text(json.dumps(placements,indent=2)+'\n')
+        np.save(here/'casters.npy',casters)
         print(len(placements),'placements,',len(casters),'caster triangles')
     finally:
         os.chdir(before)
+
+
+def main():
+    packet(HERE,WORK,'syc_',make_sections,shell)
 
 
 if __name__=='__main__':

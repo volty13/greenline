@@ -71,9 +71,15 @@ def model_plan(records,names):
 
     # Utility closets and the twin sets of observation desks.
     add([730,812,967,971,991,985],'computer_industrial','sp_service')
-    add([1052,968,992],'computer_industrial','sp_service_display')
-    add([731,733,984],'computer_industrial',instruments.service_panel())
-    add([639,642],'computer_industrial',finish.cabinet()) # paired 639+640 and 642+643
+    # Use the same monochrome glass on every metered cabinet.
+    # This includes the second pump panel and the cases by the two IT desks.
+    screen=instruments.service()
+    add([1052,968,992,731,733,984],'computer_industrial',screen)
+    add([1159,1161,1186,1207,1212,1215],'sp_service_display',screen)
+    # Both banks retain the two solid stock cabinets. Put the meters
+    # on the inner leaves at y=-1880 and y=-1952, opposite RED's pair.
+    add([639],'computer_industrial',finish.cabinet(inner=48.))
+    add([642],'computer_industrial',finish.cabinet(inner=0.))
     add([969,989,573,658],'control_room_console01',instruments.console(0))
     add([970,988,574,657],'control_room_console',instruments.console(2))
     add([575,633],'terminal_chair','sp_taskseat')
