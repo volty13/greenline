@@ -11,14 +11,15 @@
   const n = value => String(value).padStart(2, '0');
   const path = (id, suffix = '') => 'shots/' + id + suffix + '.webp';
   const photos = new Map(PHOTOS.map(photo => [photo.id, photo]));
-  const features = ['mid', 'glasshouse', 'stairgarden', 'brookblu', 'lobbywide', 'lastcheck'];
+  const features = ['mid', 'spireupper', 'glasshouse', 'courtred', 'spirechoke', 'lastcheck'];
   const first = [
-    'mid', 'glasshouse', 'lastcheck', 'stairgarden', 'freight', 'brookblu',
-    'lobbywide', 'glazing', 'spawnwinred', 'console', 'north', 'flankgarden',
+    'mid', 'glasshouse', 'lastcheck', 'spireupper', 'spirechoke', 'courtred',
+    'stairgarden', 'terraceblu', 'labnear', 'freight', 'console', 'brookblu',
+    'lobbywide', 'glazing', 'spawnwinred', 'spiresplit', 'north', 'flankview',
     'medbay', 'briefblu', 'chokeblu', 'capture', 'upperwell', 'bridgeglass',
   ];
   const all = first.map(id => photos.get(id)).concat(PHOTOS.filter(photo => !first.includes(photo.id)));
-  const areas = ['All', 'Mid', 'IT', 'Choke', 'Sewer', 'Lobby', 'Upper', 'Flank', 'Last', 'Spawns'];
+  const areas = ['All', 'Mid', 'IT', 'Choke', 'Sewer', 'Second', 'Approaches', 'Lobby', 'Upper', 'Flank', 'Last', 'Spawns'];
   const label = photo => photo.title + ' · ' + photo.area + ' in Team Fortress 2';
   const grid = byId('grid');
   const viewer = byId('viewer');
