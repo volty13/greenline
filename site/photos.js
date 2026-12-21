@@ -1,5 +1,488 @@
 const PHOTOS = [
   {
+    "id": "terracered",
+    "area": "Second",
+    "title": "RED second",
+    "camera": "setpos_exact 1140 2500 1078; setang 16 -29 0",
+    "previous": true
+  },
+  {
+    "id": "terraceblu",
+    "area": "Second",
+    "title": "BLU second",
+    "camera": "setpos_exact -1170 -2354 1008; setang 13 166 0",
+    "previous": true
+  },
+  {
+    "id": "courtentry",
+    "area": "Second",
+    "title": "Main approach",
+    "camera": "setpos_exact 880 1944 596; setang -10 14 0",
+    "previous": true
+  },
+  {
+    "id": "spireupper",
+    "area": "Second",
+    "title": "From the landing",
+    "camera": "setpos_exact -2360 -1852 1028; setang 25 -20 0",
+    "previous": true
+  },
+  {
+    "id": "axisred",
+    "area": "Second",
+    "title": "RED marker",
+    "camera": "setpos_exact 1044 2095 793; setang 0 0 0",
+    "previous": true
+  },
+  {
+    "id": "axisblu",
+    "area": "Second",
+    "title": "BLU marker",
+    "camera": "setpos_exact -1044 -2095 793; setang 0 180 0",
+    "previous": true
+  },
+  {
+    "id": "spireclose",
+    "area": "Second",
+    "title": "Capture deck",
+    "camera": "setpos_exact -2128 -1848 890; setang 18 -37 0",
+    "previous": true
+  },
+  {
+    "id": "spireplate",
+    "area": "Second",
+    "title": "Point to day room",
+    "camera": "setpos_exact -1674 -1989 768.03; setang 15 -82 0",
+    "previous": true
+  },
+  {
+    "id": "spiresplit",
+    "area": "Second",
+    "title": "Twin ramps",
+    "camera": "setpos_exact 1620 2656 664.03; setang -8 -84 0",
+    "previous": true
+  },
+  {
+    "id": "spireslope",
+    "area": "Second",
+    "title": "IT bridge",
+    "camera": "setpos_exact -1500 -1640 724; setang 12 -129 0",
+    "previous": true
+  },
+  {
+    "id": "spirehigh",
+    "area": "Second",
+    "title": "Above the point",
+    "camera": "setpos_exact 1350 2316 1081; setang 41 -18 0",
+    "previous": true
+  },
+  {
+    "id": "spirebay",
+    "area": "Second",
+    "title": "Service bay",
+    "camera": "setpos_exact -1658 -2520 576.03; setang -5 91 0",
+    "previous": true
+  },
+  {
+    "id": "dayroom",
+    "area": "Second",
+    "title": "Day room",
+    "camera": "setpos_exact 1664 2586 664.03; setang -17 90 0",
+    "previous": true
+  },
+  {
+    "id": "spirehill",
+    "area": "Second",
+    "title": "Satellite dish",
+    "camera": "setpos_exact -1680 -2325 815; setang -7 -51 0",
+    "previous": true
+  },
+  {
+    "id": "spiregrass",
+    "area": "Second",
+    "title": "From the lawn",
+    "camera": "setpos_exact -718 -2064 516; setang -9 -168 0",
+    "previous": true
+  },
+  {
+    "id": "spiresky",
+    "area": "Second",
+    "title": "Upper walk",
+    "camera": "setpos_exact -2088 -2442 976; setang 2 31 0",
+    "previous": true
+  },
+  {
+    "id": "spirechoke",
+    "area": "Approaches",
+    "title": "Choke to second",
+    "camera": "setpos_exact 845 1702 654; setang 0 29 0",
+    "previous": true
+  },
+  {
+    "id": "redwestlead",
+    "area": "Approaches",
+    "title": "First incline",
+    "camera": "setpos_exact 1054 1950 470; setang 1 45 0",
+    "previous": true
+  },
+  {
+    "id": "blueastlead",
+    "area": "Approaches",
+    "title": "Second incline",
+    "camera": "setpos_exact -1822 -1950 470; setang 1 -135 0",
+    "previous": true
+  },
+  {
+    "id": "redwestplan",
+    "area": "Approaches",
+    "title": "Road junction",
+    "camera": "setpos_exact 1188 2084 981; setang 87 45 0",
+    "previous": true
+  },
+  {
+    "id": "blueastfall",
+    "area": "Approaches",
+    "title": "Down to lobby",
+    "camera": "setpos_exact -2097 -2225 574; setang 28 45 0",
+    "previous": true
+  },
+  {
+    "id": "spireturn",
+    "area": "Approaches",
+    "title": "Fork in the road",
+    "camera": "setpos_exact 1848 1812 805; setang 20 149 0",
+    "previous": true
+  },
+  {
+    "id": "spirelip",
+    "area": "Approaches",
+    "title": "From mid",
+    "camera": "setpos_exact 746 1389 624.03; setang 15 79 0",
+    "previous": true
+  },
+  {
+    "id": "spirefoot",
+    "area": "Approaches",
+    "title": "Return to mid",
+    "camera": "setpos_exact -850 -1935 454; setang -20 59 0",
+    "previous": true
+  },
+  {
+    "id": "spireunder",
+    "area": "Approaches",
+    "title": "Pickup ledge",
+    "camera": "setpos_exact 1466 1730 512; setang -7 48 0",
+    "previous": true
+  },
+  {
+    "id": "spirebase",
+    "area": "Approaches",
+    "title": "At the pier",
+    "camera": "setpos_exact 1146 2248 594; setang -12 -3 0",
+    "previous": true
+  },
+  {
+    "id": "spiresouth",
+    "area": "Approaches",
+    "title": "IT catwalk",
+    "camera": "setpos_exact 1657 2223 850; setang -6 -98 0",
+    "previous": true
+  },
+  {
+    "id": "spirestairs",
+    "area": "Approaches",
+    "title": "Side stairs",
+    "camera": "setpos_exact 1186 2404 575; setang 1 36 0",
+    "previous": true
+  },
+  {
+    "id": "spiregate",
+    "area": "Approaches",
+    "title": "The fence",
+    "camera": "setpos_exact 645 2440 648; setang -5 -176 0",
+    "previous": true
+  },
+  {
+    "id": "spirelobby",
+    "area": "Approaches",
+    "title": "Lower lobby",
+    "camera": "setpos_exact 2184 2040 481; setang -5 -89 0",
+    "previous": true
+  },
+  {
+    "id": "spireloft",
+    "area": "Approaches",
+    "title": "Upper lobby",
+    "camera": "setpos_exact 2250 1828 734; setang -4 -106 0",
+    "previous": true
+  },
+  {
+    "id": "spirerail",
+    "area": "Approaches",
+    "title": "High ground",
+    "camera": "setpos_exact -2296 -1699 752; setang 19 -105 0",
+    "previous": true
+  },
+  {
+    "id": "spiresewer",
+    "area": "Approaches",
+    "title": "Sewer entrance",
+    "camera": "setpos_exact 1076 2120 791; setang 5 163 0",
+    "previous": true
+  },
+  {
+    "id": "spirespawn",
+    "area": "Approaches",
+    "title": "Forward spawn",
+    "camera": "setpos_exact 2118 2260 790; setang -4 73 0",
+    "previous": true
+  },
+  {
+    "id": "flankacross",
+    "area": "Flank",
+    "title": "Flank recess",
+    "camera": "setpos_exact 3066 2338 576.03; setang -9 90 0",
+    "previous": true
+  },
+  {
+    "id": "underpipes",
+    "area": "Sewer",
+    "title": "Pipe gallery",
+    "camera": "setpos_exact 71 1814 624.03; setang -10 160 0",
+    "previous": true
+  },
+  {
+    "id": "stockroom",
+    "area": "Spawns",
+    "title": "Storeroom window",
+    "camera": "setpos_exact 1093 -398 577; setang -10 3 0",
+    "previous": true
+  },
+  {
+    "id": "courtturn",
+    "area": "Lobby",
+    "title": "Lobby skylight",
+    "camera": "setpos_exact 2380 680 576.03; setang -14 -71 0",
+    "previous": true
+  },
+  {
+    "id": "lobbylink",
+    "area": "Lobby",
+    "title": "Planter to stairs",
+    "camera": "setpos_exact 2452 864 621; setang -11 163 0",
+    "previous": true
+  },
+  {
+    "id": "loftturn",
+    "area": "Lobby",
+    "title": "Stair landing",
+    "camera": "setpos_exact 2335 1128 576.03; setang -14 153 0",
+    "previous": true
+  },
+  {
+    "id": "turnwell",
+    "area": "Upper",
+    "title": "Upper hallway",
+    "camera": "setpos_exact 2702 2206 704.03; setang -14 179 0",
+    "previous": true
+  },
+  {
+    "id": "flankhead",
+    "area": "Flank",
+    "title": "Shutter roof",
+    "camera": "setpos_exact 3080 2467 576.03; setang -9 180 0",
+    "previous": true
+  },
+  {
+    "id": "stepsaround",
+    "area": "Sewer",
+    "title": "Stairwell",
+    "camera": "setpos_exact 128 1380 590; setang -22 -132 0",
+    "previous": true
+  },
+  {
+    "id": "pumpturn",
+    "area": "Sewer",
+    "title": "Exit alcove",
+    "camera": "setpos_exact 190 1908 624.03; setang -12 -14 0",
+    "previous": true
+  },
+  {
+    "id": "itspan",
+    "area": "IT",
+    "title": "IT transom",
+    "camera": "setpos_exact 1525 942 688; setang -12 177 0",
+    "previous": true
+  },
+  {
+    "id": "itpipes",
+    "area": "IT",
+    "title": "IT doorway",
+    "camera": "setpos_exact -1164 -319 544.03; setang -11 168 0",
+    "previous": true
+  },
+  {
+    "id": "briefreverse",
+    "area": "Spawns",
+    "title": "Sloped skylight",
+    "camera": "setpos_exact -4700 -1272 576.03; setang -12 -73 0",
+    "previous": true
+  },
+  {
+    "id": "lockerhead",
+    "area": "Spawns",
+    "title": "Equipment room",
+    "camera": "setpos_exact 4663 1280 576.03; setang -5 0 0",
+    "previous": true
+  },
+  {
+    "id": "fwout",
+    "area": "Spawns",
+    "title": "Forward spawn",
+    "camera": "setpos_exact -2320 -3054 680.03; setang -9 76 0",
+    "previous": true
+  },
+  {
+    "id": "storeturn",
+    "area": "Spawns",
+    "title": "Storeroom corner",
+    "camera": "setpos_exact 961 -562 552.03; setang -10 38 0",
+    "previous": true
+  },
+  {
+    "id": "drumroom",
+    "area": "Spawns",
+    "title": "Store window",
+    "camera": "setpos_exact 1093 -398 577; setang -10 3 0",
+    "previous": true
+  },
+  {
+    "id": "drumred",
+    "area": "Spawns",
+    "title": "Barrel lid",
+    "camera": "setpos_exact 1175 -424 583; setang 57 -46 0",
+    "previous": true
+  },
+  {
+    "id": "fitexitred",
+    "area": "Last",
+    "title": "Exit to lobby",
+    "camera": "setpos_exact 2840 697 576.03; setang 1 -152 0",
+    "previous": true
+  },
+  {
+    "id": "fitlobbyblu",
+    "area": "Lobby",
+    "title": "Lobby controls",
+    "camera": "setpos_exact -2470 -744 576.03; setang 2 175 0",
+    "previous": true
+  },
+  {
+    "id": "fitendblu",
+    "area": "IT",
+    "title": "BLU gallery lights",
+    "camera": "setpos_exact -1423 -882 672; setang -10 -65 0",
+    "previous": true
+  },
+  {
+    "id": "fitwatchred",
+    "area": "Spawns",
+    "title": "Observation desks",
+    "camera": "setpos_exact 4076 1280 584.03; setang 2 -180 0",
+    "previous": true
+  },
+  {
+    "id": "fitbriefred",
+    "area": "Spawns",
+    "title": "Briefing consoles",
+    "camera": "setpos_exact 4537 1280 576.03; setang 0 -180 0",
+    "previous": true
+  },
+  {
+    "id": "fitforwardred",
+    "area": "Spawns",
+    "title": "Forward terminal",
+    "camera": "setpos_exact 2342 3032 688.03; setang -5 -180 0",
+    "previous": true
+  },
+  {
+    "id": "flankview",
+    "area": "Flank",
+    "title": "Seating bay",
+    "camera": "setpos_exact -3269 -2456 576.03; setang -8 176 0",
+    "previous": true
+  },
+  {
+    "id": "pinenear",
+    "area": "IT",
+    "title": "Under the pine",
+    "camera": "setpos_exact 1558 1440 480.03; setang -4 0 0",
+    "previous": true
+  },
+  {
+    "id": "opsnear",
+    "area": "IT",
+    "title": "Hall beyond IT",
+    "camera": "setpos_exact 1443 192 544.03; setang -7 0 0",
+    "previous": true
+  },
+  {
+    "id": "labnear",
+    "area": "Spawns",
+    "title": "Plant bench",
+    "camera": "setpos_exact -4358 -875 576.03; setang -8 -177 0",
+    "previous": true
+  },
+  {
+    "id": "storeedge",
+    "area": "Spawns",
+    "title": "Storeroom",
+    "camera": "setpos_exact 1108 -447 595; setang -3 26 0",
+    "previous": true
+  },
+  {
+    "id": "courtred",
+    "area": "Lobby",
+    "title": "Maple court",
+    "camera": "setpos_exact 2456 395 641; setang 12 -90 0",
+    "previous": true
+  },
+  {
+    "id": "nichenear",
+    "area": "Lobby",
+    "title": "Bamboo case",
+    "camera": "setpos_exact 2198 476 576.03; setang -3 180 0",
+    "previous": true
+  },
+  {
+    "id": "beds",
+    "area": "Lobby",
+    "title": "Raised planter",
+    "camera": "setpos_exact 2364 596 576.03; setang -6 157 0",
+    "previous": true
+  },
+  {
+    "id": "lobbyband",
+    "area": "Lobby",
+    "title": "Stair lighting",
+    "camera": "setpos_exact 2260 1150 600; setang -3 173 0",
+    "previous": true
+  },
+  {
+    "id": "homeband",
+    "area": "Spawns",
+    "title": "Painted joints",
+    "camera": "setpos_exact 4331 1714 589; setang -6 7 0",
+    "previous": true
+  },
+  {
+    "id": "itband",
+    "area": "IT",
+    "title": "Upper gallery",
+    "camera": "setpos_exact 1525 942 688; setang -12 177 0",
+    "previous": true
+  },
+  {
     "id": "glasshouse",
     "area": "IT",
     "title": "IT gardens",
@@ -37,7 +520,7 @@ const PHOTOS = [
   {
     "id": "flankgarden",
     "area": "Flank",
-    "title": "Skyline garden",
+    "title": "Flank lounge",
     "camera": "setpos_exact 3040 2405 619; setang -1 7 0",
     "previous": true
   },
@@ -51,7 +534,7 @@ const PHOTOS = [
   {
     "id": "skywindow",
     "area": "IT",
-    "title": "Control room window",
+    "title": "IT window",
     "camera": "setpos_exact 1292 86 556; setang 1 23 0",
     "previous": true
   },
@@ -289,7 +772,7 @@ const PHOTOS = [
   {
     "id": "courtyard",
     "area": "Lobby",
-    "title": "Garden window",
+    "title": "Maple from the hall",
     "camera": "setpos_exact 2431 515 602; setang -8 -88 0",
     "previous": true
   },
@@ -331,7 +814,7 @@ const PHOTOS = [
   {
     "id": "uppersill",
     "area": "Upper",
-    "title": "Upper passage",
+    "title": "Rollout turn",
     "camera": "setpos_exact -2465 -2147 704.03; setang -2 -169 0",
     "previous": true
   },
@@ -408,7 +891,7 @@ const PHOTOS = [
   {
     "id": "spawnwinred",
     "area": "Spawns",
-    "title": "Pool garden",
+    "title": "Growing room",
     "camera": "setpos_exact 4290 884 576.03; setang -6 0 0",
     "previous": true
   },
@@ -443,7 +926,7 @@ const PHOTOS = [
   {
     "id": "advinred",
     "area": "Spawns",
-    "title": "Mid store room",
+    "title": "Mid storeroom",
     "camera": "setpos_exact 926 -395 552.03; setang -4 -29 0",
     "previous": true
   },

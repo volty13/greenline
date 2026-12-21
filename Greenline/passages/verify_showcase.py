@@ -36,9 +36,10 @@ def verify():
     rows = json.loads(match[1])
     ids = {row['id'] for row in rows}
     assert ids and len(ids) == len(rows)
-    assert {'mid', 'glasshouse', 'stairgarden', 'brookblu', 'lobbywide', 'lastcheck'} <= ids
+    assert {'mid', 'glasshouse', 'stairgarden', 'brookblu', 'lobbywide', 'lastcheck',
+            'terracered', 'terraceblu', 'spireupper', 'spirechoke', 'courtred', 'fitexitred'} <= ids
     expected = set()
-    small = previous = 0
+    previous = 0
     for row in rows:
         key = row['id']
         assert set(row) == {'id', 'title', 'area', 'camera', 'previous'}
@@ -57,8 +58,6 @@ def verify():
                 assert image.format == 'WEBP' and not image.is_animated, file
                 if frame.startswith('thumbs/'):
                     assert image.size == (768, 432), file
-                elif frame.endswith('-stock') and image.size == (1600, 900):
-                    small += 1
                 else:
                     assert image.size == (2560, 1440), file
                 assert not {'exif', 'xmp'} & image.info.keys(), file
@@ -75,14 +74,28 @@ def verify():
     assets = [url for url in page.urls if url.endswith('.bsp')]
     assert len(assets) == 2 and len(set(assets)) == 1
     assert re.fullmatch(re.escape(REPO) + r'/releases/download/v\d+\.\d+\.\d+/cp_process_f12\.bsp', assets[0])
-    assert assets[0] in (ROOT / 'README.md').read_text(encoding='utf8')
+    for guide in (ROOT / 'README.md', ROOT / 'Greenline/README.md'):
+        assert assets[0] in guide.read_text(encoding='utf8'), guide
+    version = assets[0].split('/')[-2]
+    assert REPO + '/releases/tag/' + version in page.urls
+    profile = (ROOT / 'Greenline/profile_build.py').read_text(encoding='utf8')
+    assert re.search(r"'[0-9a-f]{64}':\s*'" + re.escape(version) + "'", profile)
     app = (SITE / 'app.js').read_text(encoding='utf8')
     assert set(re.findall(r"byId\('([^']+)'\)", app)) <= page.ids
+    for name in ('features', 'first', 'areas'):
+        group = re.search(r'const ' + name + r' = \[(.*?)\];', app, re.S)
+        assert group, name
+        values = re.findall(r"'([^']+)'", group[1])
+        assert values and len(set(values)) == len(values), name
+        if name == 'areas':
+            assert set(values) == {'All'} | {row['area'] for row in rows}
+        else:
+            assert set(values) <= ids, name
     for file in [ROOT / 'README.md', SITE / 'README.md', *sorted((ROOT / 'Greenline').glob('*/README.md')),
                  ROOT / 'Greenline/mid/Quick start.md']:
         for key in re.findall(re.escape(BASE) + r'#view/([a-z0-9]+)', file.read_text(encoding='utf8')):
             assert key in ids, (file, key)
-    print(f'{len(ids)} matched cameras, {previous} previous builds, {small} native 900p references, '
+    print(f'{len(ids)} matched 1440p cameras, {previous} previous views, '
           f'{len(expected)} decoded WebPs. All local links and camera commands passed.')
 
 

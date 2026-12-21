@@ -15,20 +15,43 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'kit')]
 from mid.registration import poses
-from passages.gallery import cameras, SHOTS, stage
+from passages.gallery import cameras, include_yards, SHOTS, stage
 
 SITE=ROOT.parent/'site'
-AREA={'glasshouse':'IT','stairgarden':'Sewer','brookblu':'IT','lobbywide':'Lobby',
-      'bridgeglass':'IT','flankgarden':'Flank','medbay':'Sewer','skywindow':'IT',
-      'patch':'Choke','mid':'Mid','freight':'Mid','lastcheck':'Last'}
-LABELS={'patch':'MID sign','patchblu':'BLU approach','glasshouse':'IT gardens',
-        'lastcheck':'Last atrium','mid':'Mid courtyard','homered':'RED briefing room',
-        'briefblu':'BLU route map','itpanes':'Bamboo windows','split':'Split stairs',
-        'bridgeglass':'Sky bridge','glassred':'Planted hall','chokeblu':'BLU crest'}
+# Group views by the route a player would use, including the close-ups from
+# the indoor lighting and window surveys.
+AREAS = {
+    'Mid': 'mid freight',
+    'Last': 'lastcheck fitexitred',
+    'IT': 'glasshouse brookblu bridgeglass skywindow itspan itpipes pinenear opsnear fitendblu itband',
+    'Choke': 'patch',
+    'Sewer': 'stairgarden medbay underpipes stepsaround pumpturn',
+    'Lobby': 'lobbywide courtturn lobbylink loftturn fitlobbyblu courtred nichenear beds lobbyband',
+    'Upper': 'turnwell',
+    'Flank': 'flankgarden flankacross flankhead flankview',
+    'Spawns': ('briefreverse lockerhead fwout stockroom storeturn drumroom drumred fitwatchred '
+               'fitbriefred fitforwardred labnear storeedge homeband'),
+}
+AREA = {key: area for area, keys in AREAS.items() for key in keys.split()}
+LABELS = {'patch': 'MID sign', 'patchblu': 'BLU approach', 'glasshouse': 'IT gardens',
+          'lastcheck': 'Last atrium', 'mid': 'Mid courtyard', 'homered': 'RED briefing room',
+          'briefblu': 'BLU route map', 'itpanes': 'Bamboo windows', 'split': 'Split stairs',
+          'bridgeglass': 'Sky bridge', 'glassred': 'Planted hall', 'chokeblu': 'BLU crest',
+          'opsnear': 'Hall beyond IT', 'fitexitred': 'Exit to lobby',
+          'fitendblu': 'BLU gallery lights', 'fitwatchred': 'Observation desks'}
+EXTRA = {
+    'midmirror': 'Opposite courtyard', 'south': 'South lawn', 'north': 'Tree line',
+    'capture': 'Capture pad', 'bluhut': 'Garden window', 'glazing': 'Glass walkway',
+    'bamboo': 'Corner garden', 'skyline': 'City skyline', 'atrium': 'Observatory glass',
+    'garden': 'Rock garden', 'bridge': 'Freight crossing', 'front': 'Capture point',
+    'blulast': 'BLU approach',
+}
+
+
 def encode(item):
     source,output,width,quality=item
     with Image.open(source) as im:
-        assert im.format=='PNG' and im.size in ((2560,1440),(1600,900)),source
+        assert im.format=='PNG' and im.size==(2560,1440),source
         native=im.width
         assert width<=native,(source,width)
         im.verify()
@@ -51,52 +74,24 @@ def encode(item):
         im.load()
     temp.replace(output)
 
-def courtyard_pairs():
-    """Use the verified mid release for the additional courtyard close-ups."""
-    titles={'midmirror':'Opposite courtyard','south':'South lawn','north':'Tree line',
-            'capture':'Capture pad','bluhut':'Garden window','glazing':'Glass walkway',
-            'bamboo':'Corner garden'}
-    current=poses('mid15','midreview')
-    # Stock used the profile's own overview camera for the first image.
-    # The eight remaining views were then recorded in route order.
-    rows=(ROOT/'qa/midcompare.txt').read_text().splitlines()[1:]
-    log=(ROOT/'qa/midoriginal/console.log').read_text(encoding='utf8',errors='replace')
-    samples=re.findall(r'^setpos (.+);setang (.+)$',log,re.M)[3:]
-    assert len(rows)==len(samples)==8
-    for row,sample in zip(rows,samples):
-        key,text=row.split(':',1)
-        if key not in titles:continue
-        xyz=[float(v) for v in ' '.join(sample).split()]
-        assert len(xyz)==6 and max(abs(current[key]-xyz))<.002,key
-        yield key,titles[key],text.replace(';','; '),[
-            ROOT/'qa'/r/(key+'.png') for r in ('mid15','midoriginal')]
+def showcase_pairs(run, stock):
+    """Keep the original gallery links with new matched captures on both maps."""
+    current = poses(run + 'x', 'showcase')
+    reference = poses(stock, 'showcase')
+    assert current.keys() == reference.keys() == EXTRA.keys()
+    for line in (ROOT / 'qa/showcase.txt').read_text().splitlines():
+        if not line or line.startswith('#'):
+            continue
+        key, command = line.split(':', 1)
+        assert max(abs(current[key] - reference[key])) < .002, key
+        cmd = command[command.index('setpos_exact '):].replace(';', '; ')
+        area = 'Last' if key in ('front', 'blulast') else 'Mid'
+        yield key, area, EXTRA[key], cmd, [ROOT / 'qa' / name / (key + '.png')
+                                          for name in (run + 'x', stock)]
 
-def release_pairs():
-    """Additional shots using the native 1600px stock capture set."""
-    qa=ROOT/'qa'
-    current=poses('mid15','midreview')
-    log=(qa/'midstock/console.log').read_text(encoding='utf8',errors='replace')
-    readings=re.findall(r'^setpos (.+);setang (.+)$',log,re.M)
-    samples=[[float(v) for v in ' '.join(s).split()] for s in readings]
-    commands=dict(line.split(':',1) for line in (qa/'midreview.txt').read_text().splitlines()
-                  if line and not line.startswith('#'))
-    for key,title in [('skyline','City skyline'),('atrium','Observatory glass'),
-                      ('garden','Rock garden'),('bridge','Freight crossing'),
-                      ('lastcheck','Capture point')]:
-        assert min(max(abs(current[key]-s)) for s in samples[3:])<.002,key
-        frames=[qa/run/(key+'.png') for run in ('mid15','midstock')]
-        last=key=='lastcheck'
-        yield ('front' if last else key),('Last' if last else 'Mid'),title,commands[key].replace(';','; '),frames
-    # The published Last mirror shot used the BLU preset from gl_practice.
-    # Check the earlier stock console record against that preset's eye.
-    expected=[-2920.,-848.,644.03,.956,-143.998,0.]
-    assert max(abs(a-b) for a,b in zip(samples[2],expected))<.002
-    cfg=(ROOT/'config/tf/cfg/gl_practice.cfg').read_text()
-    cmd='setpos_exact -2920 -848 576.03; setang 0.96 -144 0'
-    assert cmd in cfg
-    yield 'blulast','Last','BLU approach',cmd,[qa/'polished/mirror.png',qa/'midstock/mirror.png']
 
-def build(run):
+def build(run, stock):
+    include_yards()
     original=stage(run)/'passages'
     commands=cameras()
     jobs=[]
@@ -110,7 +105,7 @@ def build(run):
         for source,suffix in zip(paths,('','-stock','-previous')):
             with Image.open(source) as image:
                 width=image.width
-                assert width==2560 or (suffix=='-stock' and width==1600)
+                assert width==2560
             jobs.append((source,SITE/'shots'/(key+suffix+'.webp'),width,92))
         jobs.append((paths[0],SITE/'thumbs'/(key+'.webp'),768,84))
         records.append(dict(id=key,area=area,title=title,camera=cmd,previous=len(paths)==3))
@@ -125,9 +120,7 @@ def build(run):
         elif key=='lastcheck':
             paths.pop()  # Last was already finished in the previous corridor build.
         photo(key,AREA.get(key,group),LABELS.get(key,name),commands[key],paths)
-    for key,title,cmd,paths in courtyard_pairs():
-        photo(key,'Mid',title,cmd,paths)
-    for row in release_pairs():
+    for row in showcase_pairs(run, stock):
         photo(*row)
     assert len({row['id'] for row in records})==len(records)
     assert len({p for _,p,_,_ in jobs})==len(jobs)
@@ -143,6 +136,8 @@ def build(run):
 if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('run')
+    args.add_argument('--stock', required=True, help='Stock capture from the showcase route')
     options=args.parse_args()
     assert re.fullmatch('[a-z0-9_]+',options.run)
-    build(options.run)
+    assert re.fullmatch('[a-z0-9_]+',options.stock)
+    build(options.run, options.stock)
