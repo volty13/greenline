@@ -555,7 +555,7 @@ const PHOTOS = [
   {
     "id": "readouts",
     "area": "IT",
-    "title": "Instrument panels",
+    "title": "Bamboo Glass consoles",
     "camera": "setpos_exact 1266 260 544.03; setang -10 161 0",
     "previous": true
   },
