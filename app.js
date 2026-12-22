@@ -9,7 +9,9 @@
     return node;
   };
   const n = value => String(value).padStart(2, '0');
-  const path = (id, suffix = '') => 'shots/' + id + suffix + '.webp';
+  const release = document.documentElement.dataset.release;
+  const revision = '?v=' + release.slice(1);
+  const path = (id, suffix = '') => 'shots/' + id + suffix + '.webp' + (suffix ? '' : revision);
   const photos = new Map(PHOTOS.map(photo => [photo.id, photo]));
   const features = ['mid', 'spireupper', 'glasshouse', 'courtred', 'spirechoke', 'lastcheck'];
   const first = [
@@ -69,7 +71,7 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = '';
-    img.src = 'thumbs/' + photo.id + '.webp';
+    img.src = 'thumbs/' + photo.id + '.webp' + revision;
     const icon = el('span', 'open');
     icon.innerHTML = '<svg aria-hidden="true"><use href="#expand"/></svg>';
     frame.append(img, icon);
@@ -115,7 +117,7 @@
     const threshold = Math.min(49, 100 * 135 / Math.max(1, byId('stage').clientWidth));
     byId('labelBefore').style.visibility = pct < threshold ? 'hidden' : 'visible';
     byId('labelAfter').style.visibility = pct > 100 - threshold ? 'hidden' : 'visible';
-    range.setAttribute('aria-valuetext', pct + '% ' + modeName() + ', ' + (100 - pct) + '% Greenline');
+    range.setAttribute('aria-valuetext', pct + '% ' + modeName() + ', ' + (100 - pct) + '% Greenline ' + release);
   }
   range.oninput = moveDivider;
   window.addEventListener('resize', () => { if (viewer.open) moveDivider(); });
@@ -154,7 +156,7 @@
         byId('failure').hidden = false;
       }
     };
-    setPhoto(after, '', 'Greenline · ' + label(photo));
+    setPhoto(after, '', 'Greenline ' + release + ' · ' + label(photo));
     byId('comparison').hidden = mode === 'green';
     if (mode !== 'green') {
       setPhoto(before, '-' + mode, modeName() + ' · ' + label(photo));

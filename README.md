@@ -11,19 +11,23 @@
 
 ## Files
 
-The download buttons point to v2.0.0. The four images in [v2/](v2/) show the new walkway, stair, IT and briefing room lighting in TF2 before the last pipe shadow adjustment. The [project README](https://github.com/volty13/greenline#greenline-2) displays them together.
+All 149 comparisons show the [v2.0.0 release](https://github.com/volty13/greenline/releases/tag/v2.0.0) beside stock Process F12 from the same camera. Both sides are 2560 × 1440 TF2 captures. For 135 of these views you can also select **Previous** to see an earlier development build. Two camera angles appear twice to preserve different earlier versions of the IT gallery and mid resupply room.
 
-All 149 camera positions pair the playable v1.3.0 map with stock Process F12 at 2560 × 1440. For 135 of those views you can also compare an earlier development build. The gallery preserves the full 16∶9 frame.
+The [walkway](https://volty13.github.io/greenline/#view/glazing/stock), [side gate](https://volty13.github.io/greenline/#view/spiregate/stock), [IT consoles](https://volty13.github.io/greenline/#view/readouts/stock) and [briefing room](https://volty13.github.io/greenline/#view/fitbriefred/stock) also appear in the [project README](https://github.com/volty13/greenline#greenline-2). The four PNGs in `v2/` come from the same capture session.
 
-`photos.js` lists the camera ID, area, title, position, angles and availability of an earlier build. The viewer reads it as a local script so the gallery works offline. `shots/` holds the full images and `thumbs/` holds the 768 × 432 previews. No account data or demo files are required.
+`photos.js` lists each camera ID, area, title, position, angles and availability of an earlier build. `shots/` holds the full images and `thumbs/` holds the 768 × 432 previews. No account data or demo files are required.
 
-The [exporter](../Greenline/passages/showcase.py) checks the camera positions and encodes the screenshots with FFmpeg. To verify a public checkout, run `passages/verify_showcase.py` with the project Python from the Greenline source directory.
+## Refreshing the Greenline views
 
-Regenerating the gallery requires the original private QA sessions for the [indoor routes](../Greenline/passages/README.md) and [second](../Greenline/second/README.md). Capture [the extra mid and Last angles](../Greenline/qa/showcase.txt) as Soldier on each map at 2560 × 1440. Use the same review name with the suffix `x` for Greenline. Supply the stock session name separately.
+Use the [project Python setup](https://github.com/volty13/greenline/blob/main/Greenline/README.md) with the local practice resources and FFmpeg on PATH. Put the released BSP in `Greenline/build/second/packed/`. The [exporter](https://github.com/volty13/greenline/blob/main/Greenline/passages/showcase.py) checks the BSP checksum against the version in the download links. It runs offline TF2 as Soldier, checks each camera against the published coordinates and updates only the current photos, previews and titles. The stock and earlier images are preserved.
+
+Start in the Greenline source directory with Steam open and TF2 closed. Use a fresh session name each time.
 
 ```powershell
-& $py -B .\passages\showcase.py spire08 --stock showstock08
+& $py -B .\passages\showcase.py gallery200 --refresh
 & $py -B .\passages\verify_showcase.py
 ```
+
+The second command checks the static site without launching TF2. For a new release, update the version in the page, the download links and the image and script query strings together.
 
 GitHub Pages serves the contents of this folder from the root of `gh-pages`. The branch contains the static site only. The map is a [release download](https://github.com/volty13/greenline/releases/latest).

@@ -254,7 +254,7 @@ const PHOTOS = [
   {
     "id": "stockroom",
     "area": "Spawns",
-    "title": "Storeroom window",
+    "title": "Storage wall",
     "camera": "setpos_exact 1093 -398 577; setang -10 3 0",
     "previous": true
   },
@@ -345,14 +345,14 @@ const PHOTOS = [
   {
     "id": "storeturn",
     "area": "Spawns",
-    "title": "Storeroom corner",
+    "title": "Supply corner",
     "camera": "setpos_exact 961 -562 552.03; setang -10 38 0",
     "previous": true
   },
   {
     "id": "drumroom",
     "area": "Spawns",
-    "title": "Store window",
+    "title": "Mid resupply",
     "camera": "setpos_exact 1093 -398 577; setang -10 3 0",
     "previous": true
   },
@@ -436,7 +436,7 @@ const PHOTOS = [
   {
     "id": "storeedge",
     "area": "Spawns",
-    "title": "Storeroom",
+    "title": "Storage panels",
     "camera": "setpos_exact 1108 -447 595; setang -3 26 0",
     "previous": true
   },
@@ -765,7 +765,7 @@ const PHOTOS = [
   {
     "id": "relay",
     "area": "Lobby",
-    "title": "Pump bay",
+    "title": "Boiler bay",
     "camera": "setpos_exact 2674 1260 576.03; setang -10 1 0",
     "previous": true
   },
@@ -870,7 +870,7 @@ const PHOTOS = [
   {
     "id": "briefblu",
     "area": "Spawns",
-    "title": "BLU route map",
+    "title": "BLU world chart",
     "camera": "setpos_exact -4696 -1368 576.03; setang -12 17 0",
     "previous": true
   },
@@ -926,7 +926,7 @@ const PHOTOS = [
   {
     "id": "advinred",
     "area": "Spawns",
-    "title": "Mid storeroom",
+    "title": "Mid resupply",
     "camera": "setpos_exact 926 -395 552.03; setang -4 -29 0",
     "previous": true
   },
