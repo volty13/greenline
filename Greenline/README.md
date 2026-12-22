@@ -1,6 +1,6 @@
 # Build Greenline for Process F12
 
-For local play or filming, download [the packed map](https://github.com/volty13/greenline/releases/download/v2.0.0/cp_process_f12.bsp). All custom assets are in the BSP. Keep your regular TF2 installation and its copy of Process intact. Use a separate profile for playback.
+For local play or filming, download [the packed map](https://github.com/volty13/greenline/releases/download/v2.0.1/cp_process_f12.bsp). All custom assets are in the BSP. Keep your regular TF2 installation and its copy of Process intact. Use a separate profile for playback.
 
 ## Optional Windows launcher
 
@@ -13,9 +13,9 @@ $env:PROCESS_TF_HOME = 'T:\SteamLibrary\steamapps\common\Team Fortress 2'
 .\prepare.ps1 -WithProfile
 $py = (Resolve-Path .\kit\python-portable\python.exe).Path
 New-Item -ItemType Directory -Force -Path .\build\inputs | Out-Null
-$bsp = '.\build\inputs\greenline-v2.0.0.bsp'
-Invoke-WebRequest -Uri 'https://github.com/volty13/greenline/releases/download/v2.0.0/cp_process_f12.bsp' -OutFile $bsp
-if ((Get-FileHash -LiteralPath $bsp).Hash -ne 'd8028969cf507852362c8324c7581d760758380e8a45a5ba7bd40b60579beabe') { throw 'Unexpected BSP' }
+$bsp = '.\build\inputs\greenline-v2.0.1.bsp'
+Invoke-WebRequest -Uri 'https://github.com/volty13/greenline/releases/download/v2.0.1/cp_process_f12.bsp' -OutFile $bsp
+if ((Get-FileHash -LiteralPath $bsp).Hash -ne '09d12ca9f59597dcb9ba3ad2a0074a248562c58a74721fd9e2c7e8ee88a1f680') { throw 'Unexpected BSP' }
 Push-Location .\launcher
 try {
     cargo build --locked --release --features mid
@@ -26,7 +26,7 @@ try {
 & $py -B .\profile_build.py $bsp
 ```
 
-Open `build/Greenline-v2.0.0/Greenline.exe` with Steam running and TF2 closed. The profile uses mastercomfig Ultra and LightHUD. It copies a limited set of numeric preferences and movement keys from the local TF2 configuration. An existing profile is left untouched. For the controls see the [launcher guide](launcher/README.md).
+Open `build/Greenline-v2.0.1/Greenline.exe` with Steam running and TF2 closed. The profile uses mastercomfig Ultra and LightHUD. It copies a limited set of numeric preferences and movement keys from the local TF2 configuration. An existing profile is left untouched. For the controls see the [launcher guide](launcher/README.md).
 
 ## Assemble the map from source
 
@@ -83,7 +83,7 @@ The [interior notes](passages/README.md) cover lighting, room boundaries, panel 
 & $py -B .\validation\polish.py
 ```
 
-The [second-point build](second/README.md) adds both yards, approaches and exterior catwalks. The final local output is **`build/second/packed/cp_process_f12.bsp`**. Use this BSP for local play, or use the v2.0.0 download above.
+The [second-point build](second/README.md) adds both yards, approaches and exterior catwalks. The final local output is **`build/second/packed/cp_process_f12.bsp`**. Use this BSP for local play, or use the v2.0.1 download above.
 
 ## Verification and captures
 

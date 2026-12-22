@@ -11,9 +11,9 @@
 
 ## Files
 
-All 149 comparisons show the [v2.0.0 release](https://github.com/volty13/greenline/releases/tag/v2.0.0) beside stock Process F12 from the same camera. Both sides are 2560 × 1440 TF2 captures. For 135 of these views you can also select **Previous** to see an earlier development build. Two camera angles appear twice to preserve different earlier versions of the IT gallery and mid resupply room.
+All 149 comparisons show the [v2.0.1 release](https://github.com/volty13/greenline/releases/tag/v2.0.1) beside stock Process F12 from the same camera. Both sides are 2560 × 1440 TF2 captures. For 135 of these views you can also select **Previous** to see an earlier development build. Two camera angles appear twice to preserve different earlier versions of the IT gallery and mid resupply room.
 
-The [walkway](https://volty13.github.io/greenline/#view/glazing/stock), [side gate](https://volty13.github.io/greenline/#view/spiregate/stock), [IT consoles](https://volty13.github.io/greenline/#view/readouts/stock) and [briefing room](https://volty13.github.io/greenline/#view/fitbriefred/stock) also appear in the [project README](https://github.com/volty13/greenline#greenline-2). The four PNGs in `v2/` come from the same capture session.
+The [walkway](https://volty13.github.io/greenline/#view/glazing/stock), [side gate](https://volty13.github.io/greenline/#view/spiregate/stock), [Bamboo Glass consoles](https://volty13.github.io/greenline/#view/readouts/stock) and [briefing room](https://volty13.github.io/greenline/#view/fitbriefred/stock) also appear in the [project README](https://github.com/volty13/greenline#greenline-2). Those four PNGs in `v2/` come from the same capture session. The [cabinet close-up](v2/cabinet.png) comes from an additional in-game check of all 14 electrical displays on the same BSP.
 
 `photos.js` lists each camera ID, area, title, position, angles and availability of an earlier build. `shots/` holds the full images and `thumbs/` holds the 768 × 432 previews. No account data or demo files are required.
 

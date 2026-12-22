@@ -1,6 +1,6 @@
 # Greenline · Process F12
 
-[**Download the BSP**](https://github.com/volty13/greenline/releases/download/v2.0.0/cp_process_f12.bsp) · [In-game showcase](https://volty13.github.io/greenline/) · [Release notes](https://github.com/volty13/greenline/releases/tag/v2.0.0) · [Build guide](Greenline/README.md) · [Launcher](Greenline/launcher/README.md)
+[**Download the BSP**](https://github.com/volty13/greenline/releases/download/v2.0.1/cp_process_f12.bsp) · [In-game showcase](https://volty13.github.io/greenline/) · [Release notes](https://github.com/volty13/greenline/releases/tag/v2.0.1) · [Build guide](Greenline/README.md) · [Launcher](Greenline/launcher/README.md)
 
 Greenline is a playable reskin of **cp_process_f12** for Team Fortress 2. Explore it locally or play back a Process F12 demo with the original routes, collision and camera movement.
 
@@ -8,15 +8,19 @@ Greenline is a playable reskin of **cp_process_f12** for Team Fortress 2. Explor
 
 ## Greenline 2
 
-Light now falls across the pipes, railings and equipment as it does on the walls around them. The roof trim follows the turns from mid to second, and the shutters share the same finish on both sides. Inside, the IT consoles and spawn briefing rooms have new Frutiger Aero graphics.
+**v2.0.1 brings Bamboo Glass to both sides of Process.** The lime stripe on the IT wall runs into the frosted display. Each console shows a different part of the bamboo, and the four screens in the [observation room](https://volty13.github.io/greenline/#view/fitwatchred) share one curved band. The [spawn chart](https://volty13.github.io/greenline/#view/fitbriefred) keeps its world map with a pair of faint stems at the edges.
+
+All 14 electrical boxes use the same frosted glass, with a small load graph beside the leaves. You can see the paired cabinets in the [pump room](https://volty13.github.io/greenline/#view/pump). Only the display materials changed. The lighting, routes and collision carry over from v2.0.0.
 
 | Mid walkway | Side gate at second |
 | --- | --- |
 | [![Bamboo behind green glazing along the sunlit walkway at mid](site/v2/walkway.png)](site/v2/walkway.png) | [![Outdoor steps and white roof trim in the shade at second](site/v2/second.png)](site/v2/second.png) |
 | **IT consoles** | **Spawn briefing room** |
-| [![Two consoles beneath a blue and green globe display in IT](site/v2/it.png)](site/v2/it.png) | [![A row of workstations beneath the world chart in spawn](site/v2/briefing.png)](site/v2/briefing.png) |
+| [![Frosted bamboo display above two consoles in IT](site/v2/it.png)](site/v2/it.png) | [![Bamboo Glass consoles and a lime world chart in spawn](site/v2/briefing.png)](site/v2/briefing.png) |
+| **Electrical panel** | **Observation room** |
+| [![Frosted glass and a small load graph on the cabinet](site/v2/cabinet.png)](site/v2/cabinet.png) | [![Four observation desks sharing a single curved band](site/shots/fitwatchred.webp)](site/shots/fitwatchred.webp) |
 
-These four screenshots come from the released v2.0.0 map. Open any image at full resolution or [compare the IT consoles with stock TF2](https://volty13.github.io/greenline/#view/readouts/stock).
+These six screenshots come from the released v2.0.1 map. Open any image at full resolution or [compare the IT consoles with stock TF2](https://volty13.github.io/greenline/#view/readouts/stock).
 
 ## All five points
 
@@ -30,11 +34,11 @@ At second, the asphalt splits around the rocks, follows the ramps up to the capt
 | **[Plant bench in spawn](https://volty13.github.io/greenline/#view/labnear)** | **[Last atrium](https://volty13.github.io/greenline/#view/lastcheck)** |
 | [![A plant bench lit by the window in spawn](site/thumbs/labnear.webp)](https://volty13.github.io/greenline/#view/labnear) | [![The capture point beneath the skylight at Last](site/thumbs/lastcheck.webp)](https://volty13.github.io/greenline/#view/lastcheck) |
 
-[Open the showcase](https://volty13.github.io/greenline/) to compare Greenline v2.0.0 with stock Process F12 in 149 matched views. Each pair was captured in TF2 at 2560 × 1440. You can browse by area, copy a camera position or open [site/index.html](site/index.html) offline after downloading the source.
+[Open the showcase](https://volty13.github.io/greenline/) to compare Greenline v2.0.1 with stock Process F12 in 149 matched views. Each pair was captured in TF2 at 2560 × 1440. You can browse by area, copy a camera position or open [site/index.html](site/index.html) offline after downloading the source.
 
 ## Play or film
 
-1. Download [`cp_process_f12.bsp`](https://github.com/volty13/greenline/releases/download/v2.0.0/cp_process_f12.bsp). Keep the original filename for demo playback.
+1. Download [`cp_process_f12.bsp`](https://github.com/volty13/greenline/releases/download/v2.0.1/cp_process_f12.bsp). Keep the original filename for demo playback.
 2. Place the file in `tf/maps/` inside a **separate local TF2 profile**. Keep the original map in your normal game installation for online matches.
 3. Start that profile and enter `map cp_process_f12` in the console, or load a Process F12 recording.
 
@@ -44,6 +48,7 @@ Custom models, materials and baked lighting are packed into the BSP. You need Te
 
 | Release | Highlights | BSP size |
 | --- | --- | ---: |
+| [v2.0.1](https://github.com/volty13/greenline/releases/tag/v2.0.1) | Bamboo Glass consoles, electrical panels and spawn charts | 269.1 MB |
 | [v2.0.0](https://github.com/volty13/greenline/releases/tag/v2.0.0) | Local lighting, continuous roof trim and Frutiger Aero displays | 269.3 MB |
 | [v1.3.0](https://github.com/volty13/greenline/releases/tag/v1.3.0) | All five points, connecting routes and spawns | 242.1 MB |
 | [v1.2.0](https://github.com/volty13/greenline/releases/tag/v1.2.0) | Mid, Last, corridors and spawns | 166.5 MB |

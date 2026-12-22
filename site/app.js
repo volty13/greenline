@@ -13,10 +13,11 @@
   const revision = '?v=' + release.slice(1);
   const path = (id, suffix = '') => 'shots/' + id + suffix + '.webp' + (suffix ? '' : revision);
   const photos = new Map(PHOTOS.map(photo => [photo.id, photo]));
-  const features = ['mid', 'spireupper', 'glasshouse', 'courtred', 'spirechoke', 'lastcheck'];
+  const features = ['mid', 'readouts', 'spireupper', 'glasshouse', 'courtred', 'spirechoke', 'lastcheck'];
   const first = [
-    'mid', 'glasshouse', 'lastcheck', 'spireupper', 'spirechoke', 'courtred',
-    'stairgarden', 'terraceblu', 'labnear', 'freight', 'console', 'brookblu',
+    'mid', 'readouts', 'glasshouse', 'lastcheck', 'spireupper', 'spirechoke',
+    'courtred', 'fitbriefred', 'stairgarden', 'terraceblu', 'labnear', 'freight',
+    'console', 'fitwatchred', 'brookblu',
     'lobbywide', 'glazing', 'spawnwinred', 'spiresplit', 'north', 'flankview',
     'medbay', 'briefblu', 'chokeblu', 'capture', 'upperwell', 'bridgeglass',
   ];
