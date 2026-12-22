@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,19 +65,28 @@ def verify():
                 image.load()
     assert expected == set(SITE.rglob('*.webp')), 'Unexpected image in site'
     page = Links()
-    page.feed((SITE / 'index.html').read_text(encoding='utf8'))
+    html = (SITE / 'index.html').read_text(encoding='utf8')
+    page.feed(html)
     assert set(page.labels) <= page.ids
     for url in page.urls:
         if url.startswith('#'):
             assert url[1:] in page.ids, url
         elif not url.startswith('https://'):
-            assert (SITE / url).is_file() and (SITE / url).resolve().is_relative_to(SITE), url
+            file = SITE / urlsplit(url).path
+            assert file.is_file() and file.resolve().is_relative_to(SITE), url
     assets = [url for url in page.urls if url.endswith('.bsp')]
     assert len(assets) == 2 and len(set(assets)) == 1
     assert re.fullmatch(re.escape(REPO) + r'/releases/download/v\d+\.\d+\.\d+/cp_process_f12\.bsp', assets[0])
     for guide in (ROOT / 'README.md', ROOT / 'Greenline/README.md'):
         assert assets[0] in guide.read_text(encoding='utf8'), guide
     version = assets[0].split('/')[-2]
+    assert f'data-release="{version}"' in html
+    lead = re.search(r'<p class="lead">(.*?)</p>', html, re.S)
+    assert lead and version in lead[1] and str(len(ids)) in lead[1]
+    assert f'id="labelAfter">Greenline {version}<' in html
+    for url in page.urls:
+        if url.startswith(('shots/', 'thumbs/', 'app.js', 'photos.js')):
+            assert urlsplit(url).query == 'v=' + version[1:], url
     assert REPO + '/releases/tag/' + version in page.urls
     profile = (ROOT / 'Greenline/profile_build.py').read_text(encoding='utf8')
     assert re.search(r"'[0-9a-f]{64}':\s*'" + re.escape(version) + "'", profile)

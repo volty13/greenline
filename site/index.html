@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-release="v2.0.0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Greenline — Process F12 for Team Fortress 2</title>
-  <meta name="description" content="See Greenline in Team Fortress 2. Compare all five points, connecting routes and spawns with the original Process F12, then download the playable map.">
+  <meta name="description" content="Compare Greenline v2.0.0 with the original Process F12 in 149 matching Team Fortress 2 screenshots, then download the playable map.">
   <meta name="theme-color" content="#101311">
   <meta property="og:title" content="Greenline · Process F12">
   <meta property="og:description" content="A playable Process F12 reskin. Explore matched views from Team Fortress 2.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://volty13.github.io/greenline/">
-  <meta property="og:image" content="https://volty13.github.io/greenline/shots/mid.webp">
+  <meta property="og:image" content="https://volty13.github.io/greenline/shots/mid.webp?v=2.0.0">
   <meta property="og:image:alt" content="The courtyard at Greenline mid in Team Fortress 2">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="shots/mid.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="shots/mid.webp?v=2.0.0" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
-  <script defer src="photos.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="photos.js?v=2.0.0"></script>
+  <script defer src="app.js?v=2.0.0"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,7 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="name">
-      <img class="scene" id="scene" src="shots/mid.webp" width="2560" height="1440" alt="The observatory, grass banks and freight containers of mid in TF2" fetchpriority="high">
+      <img class="scene" id="scene" src="shots/mid.webp?v=2.0.0" width="2560" height="1440" alt="The observatory, grass banks and freight containers of mid in TF2" fetchpriority="high">
       <div class="wrap heroInner">
         <div class="intro">
           <div class="eyebrow"><span class="line"></span>Team Fortress 2 <span class="slash">/</span> cp_process_f12</div>
@@ -78,15 +78,15 @@
         <h2 id="galleryTitle">In-game gallery</h2>
         <div class="summary mono" aria-live="polite" id="summary"></div>
       </div>
-      <p class="lead">Compare Greenline v1.3.0 with the original Process F12 at 149 matching camera positions. <a href="https://github.com/volty13/greenline#greenline-2">See what changed in Greenline 2</a>.</p>
+      <p class="lead">Compare Greenline v2.0.0 with the original Process F12 in 149 matched views. <a href="https://github.com/volty13/greenline#greenline-2">See what changed in Greenline 2</a>.</p>
       <div class="filters scripted" role="group" aria-label="Filter by area" id="filters"></div>
       <div class="grid" id="grid"></div>
       <button class="more button scripted" type="button" id="more" hidden>Show more views</button>
       <noscript>
         <p>Enable JavaScript for the comparison slider. You can also open the full-size screenshots below.</p>
-        <div class="grid"><a href="shots/mid.webp"><img src="thumbs/mid.webp" alt="Mid courtyard"></a>
-        <a href="shots/spireupper.webp"><img src="thumbs/spireupper.webp" alt="Second from the landing"></a>
-        <a href="shots/lastcheck.webp"><img src="thumbs/lastcheck.webp" alt="Last atrium"></a></div>
+        <div class="grid"><a href="shots/mid.webp?v=2.0.0"><img src="thumbs/mid.webp?v=2.0.0" alt="Mid courtyard"></a>
+        <a href="shots/spireupper.webp?v=2.0.0"><img src="thumbs/spireupper.webp?v=2.0.0" alt="Second from the landing"></a>
+        <a href="shots/lastcheck.webp?v=2.0.0"><img src="thumbs/lastcheck.webp?v=2.0.0" alt="Last atrium"></a></div>
       </noscript>
     </section>
     <section class="install" id="install" aria-labelledby="installTitle">
@@ -127,7 +127,7 @@
         <img id="after" width="2560" height="1440" alt="">
         <div class="comparison" id="comparison" hidden>
           <img id="before" width="2560" height="1440" alt="">
-          <div class="labels" aria-hidden="true"><span id="labelBefore"></span><span id="labelAfter">Greenline</span></div>
+          <div class="labels" aria-hidden="true"><span id="labelBefore"></span><span id="labelAfter">Greenline v2.0.0</span></div>
           <div class="divider" aria-hidden="true"><span><svg><use href="#drag"/></svg></span></div>
           <input type="range" min="0" max="100" step="1" value="50" id="range" aria-label="Comparison divider">
         </div>
@@ -135,7 +135,7 @@
       </div>
       <div class="toolbar">
         <div class="modes" role="group" aria-label="Comparison mode">
-          <button type="button" data-mode="green">Greenline</button>
+          <button type="button" data-mode="green">Greenline 2</button>
           <button type="button" data-mode="stock">Stock TF2</button>
           <button type="button" data-mode="previous" id="previousMode">Previous</button>
         </div>

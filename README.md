@@ -16,7 +16,7 @@ Light now falls across the pipes, railings and equipment as it does on the walls
 | **IT consoles** | **Spawn briefing room** |
 | [![Two consoles beneath a blue and green globe display in IT](site/v2/it.png)](site/v2/it.png) | [![A row of workstations beneath the world chart in spawn](site/v2/briefing.png)](site/v2/briefing.png) |
 
-These four TF2 captures show the lighting pass just before the final update to pipe shadows. Open any image at full resolution.
+These four screenshots come from the released v2.0.0 map. Open any image at full resolution or [compare the IT consoles with stock TF2](https://volty13.github.io/greenline/#view/readouts/stock).
 
 ## All five points
 
@@ -30,7 +30,7 @@ At second, the asphalt splits around the rocks, follows the ramps up to the capt
 | **[Plant bench in spawn](https://volty13.github.io/greenline/#view/labnear)** | **[Last atrium](https://volty13.github.io/greenline/#view/lastcheck)** |
 | [![A plant bench lit by the window in spawn](site/thumbs/labnear.webp)](https://volty13.github.io/greenline/#view/labnear) | [![The capture point beneath the skylight at Last](site/thumbs/lastcheck.webp)](https://volty13.github.io/greenline/#view/lastcheck) |
 
-[Open the showcase](https://volty13.github.io/greenline/) to drag between stock TF2 and Greenline, browse by area or copy a camera position. All 149 matched views were captured in TF2 for v1.3.0. The same gallery runs offline from [site/index.html](site/index.html) after downloading the source.
+[Open the showcase](https://volty13.github.io/greenline/) to compare Greenline v2.0.0 with stock Process F12 in 149 matched views. Each pair was captured in TF2 at 2560 × 1440. You can browse by area, copy a camera position or open [site/index.html](site/index.html) offline after downloading the source.
 
 ## Play or film
 

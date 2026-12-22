@@ -6,10 +6,13 @@ It never copies files from a user's TF2 profile or recorded matches.
 from pathlib import Path
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -90,6 +93,78 @@ def showcase_pairs(run, stock):
                                           for name in (run + 'x', stock)]
 
 
+def camera_route(rows):
+    """Replay the published poses, including camera IDs retired from newer QA routes."""
+    lines = ['# All public Greenline cameras at 2560x1440. Use a Soldier.']
+    number = r' -?(?:[0-9]*\.)?[0-9]+'
+    assert rows and len({row['id'] for row in rows}) == len(rows)
+    for i, row in enumerate(rows):
+        key, cmd = row['id'], row['camera']
+        assert re.fullmatch('[a-z0-9]+', key)
+        assert re.fullmatch('setpos_exact' + number*3 + '; setang' + number*3, cmd)
+        lines.append(key + ':' + ('r_shadows 0;' if not i else '') + cmd.replace('; ', ';'))
+    return '\n'.join(lines) + '\n'
+
+
+def export_current(run, rows):
+    """Only update the Greenline side. Stock and historical references stay intact."""
+    from passages.check_play import capture, images
+    from ship_mid import publish_file
+    folder, log = capture(run)
+    assert 'Server shutting down' in log and 'class=3' in log and 'preset=ultra' in log
+    assert (folder / 'cameras.txt').read_text() == camera_route(rows)
+    frames = poses(run, run + '/cameras')
+    images(folder, frames)
+    include_yards()
+    titles = {key: LABELS.get(key, title) for _, key, title in SHOTS}
+    covers = {'glazing':'walkway', 'spiregate':'second', 'readouts':'it', 'fitbriefred':'briefing'}
+    with tempfile.TemporaryDirectory(dir=ROOT/'build') as stage:
+        stage = Path(stage)
+        for name in ('shots', 'thumbs', 'v2'):
+            (stage/name).mkdir()
+        jobs = []
+        for row in rows:
+            key = row['id']
+            row['title'] = titles.get(key, row['title'])
+            source = folder/(key + '.png')
+            for name, width, quality in [('shots', 2560, 92), ('thumbs', 768, 84)]:
+                jobs.append((source, stage/name/(key+'.webp'), width, quality))
+            if key in covers:
+                shutil.copyfile(source, stage/'v2'/(covers[key]+'.png'))
+        with ThreadPoolExecutor(3) as pool:
+            for n, _ in enumerate(pool.map(encode, jobs), 1):
+                if n % 50 == 0:
+                    print(n, 'of', len(jobs), flush=True)
+        # A move from a private temporary directory would retain its
+        # creator-only permissions and break the offline viewer on Windows.
+        for file in stage.glob('*/*'):
+            publish_file(file, SITE/file.relative_to(stage))
+    data = json.dumps(rows, indent=2, ensure_ascii=False)
+    (SITE/'photos.js').write_text('const PHOTOS = ' + data + ';\n', encoding='utf8')
+    print(len(frames), 'registered Greenline photos refreshed')
+
+
+def refresh(run):
+    """Capture the exact published BSP into a new private session."""
+    from profile_build import RELEASES
+    def digest(path):
+        with path.open('rb') as src:
+            return hashlib.file_digest(src, 'sha256').hexdigest()
+    bsp = 'cp_process_f12.bsp'
+    release = digest(ROOT/'build/second/packed'/bsp)
+    assert '/releases/download/' + RELEASES[release] + '/' + bsp in (SITE/'index.html').read_text(encoding='utf8')
+    data = (SITE/'photos.js').read_text(encoding='utf8')
+    rows = json.loads(data.removeprefix('const PHOTOS = ').strip().removesuffix(';'))
+    route = camera_route(rows)
+    folder = ROOT/'qa'/run
+    folder.mkdir()
+    (folder/'cameras.txt').write_text(route, encoding='utf8')
+    subprocess.run([sys.executable, '-B', 'check_session.py', run, '--route', run+'/cameras',
+                    '--mid-profile', '--width', '2560', '--second', '--packed'], cwd=ROOT, check=True)
+    assert digest(ROOT/'build/tf/maps'/bsp) == release
+    export_current(run, rows)
+
+
 def build(run, stock):
     include_yards()
     original=stage(run)/'passages'
@@ -136,8 +211,13 @@ def build(run, stock):
 if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('run')
-    args.add_argument('--stock', required=True, help='Stock capture from the showcase route')
+    mode=args.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--stock', help='Stock capture from the showcase route')
+    mode.add_argument('--refresh', action='store_true', help='Recapture all published cameras on the release BSP in offline TF2')
     options=args.parse_args()
     assert re.fullmatch('[a-z0-9_]+',options.run)
     assert re.fullmatch('[a-z0-9_]+',options.stock)
-    build(options.run, options.stock)
+    if options.refresh:
+        refresh(options.run)
+    else:
+        build(options.run, options.stock)
