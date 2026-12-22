@@ -1,0 +1,20 @@
+# Soldier eye at the middle of each electrical display, 72 units from the glass.
+panel731:r_shadows 0;setpos_exact -231.710 1952.000 676.500;setang 0 -180 0
+panel733:setpos_exact 1446.710 396.000 564.500;setang 0 0 0
+panel968:setpos_exact 1446.710 28.000 564.500;setang 0 0 0
+panel984:setpos_exact -1446.710 -396.000 564.500;setang 0 -180 0
+panel992:setpos_exact -1446.710 -28.000 564.500;setang 0 -180 0
+panel1052:setpos_exact -231.710 1880.000 676.500;setang 0 -180 0
+panel1159:setpos_exact -3454.230 -548.710 597.500;setang 0 -90 0
+panel1161:setpos_exact -3456.000 -2015.290 597.500;setang 0 90 0
+panel1186:setpos_exact -4136.710 -1280.000 789.500;setang 0 -180 0
+panel1207:setpos_exact 4136.710 1280.000 789.500;setang 0 0 0
+panel1212:setpos_exact 3456.000 2015.290 597.500;setang 0 -90 0
+panel1215:setpos_exact 3456.000 548.710 597.500;setang 0 90 0
+panel1711:setpos_exact 230.040 -1880.000 676.500;setang 0 0 0
+panel1712:setpos_exact 230.040 -1952.000 676.500;setang 0 0 0
+# Reference views of the separate tape machines behind the tinted windows.
+bankred:setpos_exact 2912 197 577.5;setang 5 -90 0
+bankblu:setpos_exact -2912 -197 577.5;setang 5 90 0
+bankfarred:setpos_exact 2912 344 577.5;setang 1 -90 0
+bankfarblu:setpos_exact -2912 -344 577.5;setang 1 90 0

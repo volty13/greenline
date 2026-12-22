@@ -51,11 +51,14 @@ def check_hardware(game,new,rows,stats):
     for key,path in hardware.extras(rows).items():
         require(read(key)==path.read_bytes(),f'Stale model lighting asset {key}')
     spread=[]
+    cabinet_slots=set()
     for key,row in rows.items():
         name=row['source']
         original=shapes[name]
         old_points=np.concatenate([a.vertices[:,:3] for a in original])
         new_points,blocks=hardware.unpack(read,key)
+        if any(mat=='pc_chart' for mat,_ in blocks):
+            cabinet_slots.update(row['slots'])
         def extent(verts):
             return np.stack((verts[:,:3].min(0),verts[:,:3].max(0)))
         require(np.max(abs(extent(old_points)-extent(new_points)))<.035,
@@ -80,6 +83,10 @@ def check_hardware(game,new,rows,stats):
                     f'Invalid lighting coordinates on {key}')
             tone.append(light)
         spread.append(np.ptp(np.concatenate(tone))/60.)
+    # A pump bank on BLU uses two different cabinet meshes. Check the final
+    # lit models too, since the base mesh names disappear after this pass.
+    require(cabinet_slots=={731,733,968,984,992,1052,1159,1161,1186,1207,1212,1215,1711,1712},
+            'A service or pump cabinet is missing its Bamboo Glass panel')
     require(np.median(spread)>.1,'Static finishes have lost their shading')
     stats.append(f'{len(slots)} lit fittings, {len(rows)} lighting variants, dimensions and materials checked')
     return set(slots)
@@ -210,6 +217,9 @@ def verify(path):
     edited=check_tables(orig,base,new,s,keys,packs,stats,notes)
     from passglass.verify import courtyard
     courtyard(new,stats)
+    from passages.verify import readouts
+    readouts(new)
+    stats.append('Bamboo Glass materials checked on the finished map, including all 14 electrical panels')
     check_paint(s,base,new,keys,packs,stats)
     road_sheets=choke.pages(base)
     for entry in base.zip.infolist():

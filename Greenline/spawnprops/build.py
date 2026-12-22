@@ -245,10 +245,10 @@ def build():
     ver,names,_,count,original=scene.parse_props()
     assert ver==10
     rec=list(PROP.iter_unpack(original))
-    from passages import screens
+    from passages import bamboo, screens
     import textiles
     textiles.MATROOT=HERE/'tf/materials'
-    textiles.write_model_texture('psx_standby',screens.status(512,128),clamp=True,plus=screens.GAIN)
+    textiles.write_model_texture('psx_standby',bamboo.desk('psx_standby'),clamp=True,plus=screens.GAIN)
     entries=plan(rec,names)
     (HERE/'tf').mkdir(exist_ok=True)
     shutil.copyfile(ROOT/'kit/gameinfo.txt',HERE/'tf/gameinfo.txt')

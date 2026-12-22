@@ -1,4 +1,4 @@
-"""Original Frutiger Aero artwork for the installed glass panels.
+"""Original v2.0.0 Frutiger Aero panels. The current build uses bamboo.py.
 
 Screen coordinates are in physical panel heights. Generate at the actual
 aspect of the display before fitting Source's power-of-two UV rectangles.

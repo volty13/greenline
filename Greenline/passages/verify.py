@@ -15,7 +15,7 @@ from room import Atlas,VMap
 from validation import check
 from validation.assets import check_assets,require
 from validation.edges import shared_segments
-from passages import finish,foliage,thresholds,replay,probes,screens,inlays
+from passages import finish,foliage,thresholds,replay,probes,inlays
 from midcargo import verify as freight
 from passmarks import wayfind
 from sun import decode
@@ -379,65 +379,71 @@ def desk_clearance(s,new,stats):
 
 
 def readouts(new):
-    """Test the actual full-size VTFs, including each strip in the desk atlas."""
+    """Check each unscaled pane, including all four observation desk crops."""
     def image(name,w,h):
         stem=('materials/greenline/' if name=='gp_telemetry' else 'materials/models/greenline/')+name
         vmt=new.zip.read(stem+'.vmt').lower()
         require(stem[10:].encode() in vmt and b'$selfillum' not in vmt and b'$additive' not in vmt,
                 f'Incorrect glass or unexpected glow on {name}')
+        match=re.search(rb'"\$color2"\s*"\[([^\]]+)\]"',vmt)
+        expected=1.035 if name in ('gp_telemetry','psd_route') else 1.
+        require(match and list(map(float,match[1].split()))==[expected]*3,
+                f'Wrong display brightness or colour cast on {name}')
         raw=new.zip.read(stem+'.vtf')
         require(struct.unpack_from('<HH',raw,16)==(w,h) and struct.unpack_from('<I',raw,52)[0]==2
                 and raw[56]==max(w,h).bit_length(),f'Missing levels or incorrect screen on {name}')
         return np.frombuffer(raw,'u1')[-w*h*3:].reshape(h,w,3).astype('i2')
 
-    # A muted blue-green glass base and a lime highlight should survive
-    # without any full blue panels. Preserve both the quiet and bright sets.
     for name,w,h in [('pc_scope_2',1024,512),('psx_standby',512,128),('pc_scope_0',1024,512),
                      ('psd_meter',1024,512),('sp_telemetry',1024,1024),('pc_level',256,256),
-                     ('pc_water',512,256),('psd_route',2048,1024),('gp_telemetry',2048,1024)]:
+                     ('pc_water',512,256),('pc_chart',512,256),
+                     ('psd_route',2048,1024),('gp_telemetry',2048,1024)]:
         art=image(name,w,h)
         strips=np.split(art,4 if name=='sp_telemetry' else 1)
         for k,panel in enumerate(strips):
             r,g,b=panel.transpose(2,0,1)
             level=panel.mean(2)
             lo,mid,hi=np.percentile(level,[3,50,97])
-            pale=name in ('pc_scope_0','psd_meter')
-            require((195<mid<231 if pale else 117<mid<188) and 75<hi-lo<165 and level.std()>21,
-                    f'Blank, noisy or dim readout on {name} row {k}')
-            glass=(b>r+24)&(g>r+22)
+            normal=110<mid<165 if name=='pc_level' else 180<mid<226
+            require(normal and 80<hi-lo<145 and level.std()>23 and level.min()>46,
+                    f'Blank, noisy, clipped or dim readout on {name} row {k}')
+            # The glass is warm white even on its brightest edge. Neutral
+            # display gain lets the surrounding wall provide the cool shade.
+            paper=(g-b<25)&(level>152)
             lime=(g>b+35)&(g>r+15)
-            require(glass.mean()>.28 and (b>g+32).mean()<.003,f'Screen colour drift on {name}')
-            if name!='pc_level':
-                require(.045<lime.mean()<.42,f'Missing or excessive green accent on {name}')
+            require((b<=r).all() and (b<=g).all() and .26<paper.mean()<.85,
+                    f'Glass colour drift on {name} row {k}')
+            require(.15<lime.mean()<(.55 if name=='pc_level' else .48),
+                    f'Missing or excessive green on {name} row {k}')
             if name=='sp_telemetry':
                 for earlier in strips[:k]:
                     require(np.abs(panel-earlier).mean()>12.,'Duplicated observation desk')
             if name=='psd_route':
-                # Oceans, mainland and pin lights. Verify west/east orientation.
-                require(.63<glass.mean()<.78 and .16<lime.mean()<.26 and .003<(level>236).mean()<.015
-                        and lime[260:348,1310:1480].mean()>.94 and glass[330:455,168:266].mean()>.97,
-                        'Missing or reversed relief map in spawn')
+                require(.16<lime.mean()<.23 and lime[260:348,1310:1480].mean()>.94
+                        and paper[330:455,168:266].mean()>.93,
+                        'Missing or reversed world chart in spawn')
             if name=='gp_telemetry':
-                # The IT board rises from z612 to 714. Both ridges touch
-                # the green stripe at z672 to within half a Hammer unit.
+                # Both ends of the green course meet the wall at z672. Check the
+                # main spray against the softer and more open right-hand pane.
                 edges=[8,15,28,w-29,w-16,w-9]
                 rims=(g-b>55)[:,edges]
                 ridge=714.-(np.argmax(rims,axis=0)+.5)*102./h
-                require(np.max(np.abs(ridge-672.))<.5 and .31<lime.mean()<.40
-                        and .39<glass.mean()<.52,'IT landscape is out of register')
-                # The narrow line crossing the low hills continues the
-                # panel bevel. Find its actual peak near z640 at both ends.
+                require(np.max(np.abs(ridge-672.))<.5 and .34<lime.mean()<.45
+                        and lime[100:510,:512].mean()>lime[100:510,-512:].mean()+.035,
+                        'IT bamboo or green band is out of register')
                 lo_y,hi_y=[round((714.-z)*h/102.) for z in (643.,637.)]
                 patch=level[lo_y:hi_y,edges]
                 groove=714.-(lo_y+np.argmax(patch,axis=0)+.5)*102./h
                 require(np.max(np.abs(groove-640.))<.25 and
                         np.min(patch.max(axis=0)-np.median(patch,axis=0))>30.,
                         'IT highlight misses the groove at the edge of the glass')
-    graph=image('pc_chart',512,256)
-    value=graph.mean(2)
-    bars=value[183]>155
-    require(np.ptp(graph,axis=2).max()<32 and np.sum(bars[1:]&~bars[:-1])==14
-            and 34<np.median(value)<83,'Missing monochrome electrical cabinet chart')
+            if name=='pc_chart':
+                # Count the load profile above the sill, away from the bamboo.
+                bars=level[[75,102,136,157],238:478]<151
+                counts=np.sum(bars[:,1:] & ~bars[:,:-1],axis=1)
+                require(counts.tolist()==[1,3,6,7] and lime[20:175,:220].mean()>.07
+                        and lime[-24:,:].mean()>.78,
+                        'Missing bamboo glass, green sill or electrical load profile')
 
 
 def panel_geometry(new):
@@ -472,7 +478,7 @@ def panels(s,new,stats):
                                   (714.-s.xyz[i][:,2])*(1024./102.)))
         require(np.max(np.abs(uv-expected))<.003 and
                 np.max(np.abs(np.ptp(uv,axis=0)-[2048.,1024.]))<.003,
-                'Cropped or displaced IT landscape at the stripe')
+                'Cropped or displaced IT bamboo at the stripe')
         require(new.mats[i]=='greenline/gp_telemetry' and a[0,1]*s.side[i]>0 and a[1,2]<0,
                 'Misoriented or obsolete IT display')
     for style in (0,2):
@@ -492,7 +498,7 @@ def panels(s,new,stats):
     for i in (731,733,968,984,992,1052,1159,1161,1186,1207,1212,1215):
         prop=check.PROP.unpack_from(records,i*check.PROP.size)
         require(names[prop[6]]=='models/greenline/pc_service_glass.mdl',
-                f'Expected monochrome cabinet glass at {i}')
+                f'Expected Bamboo Glass cabinet at {i}')
     require(not counts['sp_service_display'] and not counts['pc_service_idle'] and not any('pc_service_idle.' in file for file in new.zip.namelist()),
             'Obsolete cabinet dial still present')
     for label,local_y in [('pc_cabinet',0.),('pc_cabinet_return',48.)]:
@@ -599,14 +605,15 @@ def verify(path):
     def approved(p):
         return max(abs(p[0]),abs(p[1]))<5200 or (p[1]>4000 and p[2]>2568)
     models,retired=check.props(orig,new,stats,notes.append,allowed=approved)
+    observation=inlays.workstation_atlas()
     for entry in base.zip.infolist():
         k=entry.filename
         vhv=re.fullmatch(r'sp_(?:hdr_)?(\d+)\.vhv',k,re.I)
         if vhv and int(vhv[1]) in changed:
             require(k not in new.zip.NameToInfo,'Stale vertex lighting')
             continue
-        if k==screens.ATLAS:
-            require(new.zip.read(k)==inlays.workstation_atlas(),'Stale observation desk readouts')
+        if k in observation:
+            require(new.zip.read(k)==observation[k],'Stale observation desk readouts')
             continue
         out=new.zip.getinfo(k)
         require((entry.file_size,entry.CRC)==(out.file_size,out.CRC),f'Earlier asset {k} changed')

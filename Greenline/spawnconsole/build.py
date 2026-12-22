@@ -2,14 +2,13 @@
 
 The original model slots, collision hulls, chair origins and wiring stay
 intact. Each end uses the actual desk and display orientations from F12.
-Only the ceramic board and the new central dial need additional assets.
+Only the ceramic board and the central screen need additional assets.
 """
 import os
 os.environ.update(OPENBLAS_NUM_THREADS='1')
 from pathlib import Path
 import sys,shutil,subprocess,json,math
 import numpy as np
-from PIL import Image
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
@@ -22,7 +21,6 @@ from validation.assets import check_mdl,check_vtf
 from occlusion.fittings import model,place
 
 STOCK=ROOT/'build/passages/stock.bsp'
-POWER='[1.26 1.27 1.28]'
 ANCHORS=[1110,1111,1112,1113]
 TWINS=[1128,1129,1130,1127]
 TURN=np.array([-1.,-1.,1.])
@@ -32,15 +30,14 @@ def assets():
     import textiles
     from plot import diagram
     assert textiles.MATROOT == TEMP/'tf/materials'
-    from passages import screens
+    from passages import bamboo, screens
     import booth
     from mesh import Mesh
     from fittings import smd
     sheet=diagram()
     sheet.save(TEMP/'plot.png')
-    textiles.write_model_texture('psd_route',sheet.resize((2048,1024),Image.Resampling.LANCZOS),
-                                 clamp=True,plus={'$color2':POWER})
-    textiles.write_model_texture('psd_meter',screens.meter(),clamp=True,plus={'$color2':POWER})
+    textiles.write_model_texture('psd_route',sheet,clamp=True,plus={'$color2':bamboo.WALL_POWER})
+    textiles.write_model_texture('psd_meter',bamboo.desk('psd_meter'),clamp=True,plus=screens.GAIN)
     board=Mesh('psd_route')
 
     def profile(x,w,h,r):
@@ -86,7 +83,7 @@ def assets():
     uv=[[(0.,0.),(1.,0.)],[(0.,1.),(1.,1.)]]
     board.grid('psd_route',smd([[[8.19,y,z] for y in (-123.72,123.72)]
                                for z in (77.61,-77.61)]),uv)
-    # Attach a dial only to the central desk. Its face sits .16 units above
+    # Attach an insert to the central desk. Its face sits .16 units above
     # the sloping glass of the existing pc_instrument_0 module.
     screen=Mesh('psd_meter')
     tilt=.298
@@ -158,7 +155,7 @@ def build():
     items=[]
     occlusion=[]
     models={}
-    # The middle desk has the small globe panel. The flanking consoles keep
+    # The middle desk has its own bamboo crop. The flanking consoles keep
     # their original orientation and the same 32 x 16 glass cutout.
     desk=('pc_instrument_2','pc_instrument_0','pc_instrument_2','psd_route')
     for name in set(desk)|{'psd_meter'}:models[name]=validate(name)

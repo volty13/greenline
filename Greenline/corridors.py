@@ -11,7 +11,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/'kit')]
 from room import Atlas,VMap,ORIG
 from assemble import prop_edits,planar_normals,write_map
 from middle import STOCK,OUTPUT as PREVIOUS
-from passages import finish,foliage,inlays,light,replay,screens
+from passages import finish,foliage,inlays,light,replay
 from passmarks import wayfind
 
 LOCAL=ROOT/'build/passages'
@@ -90,6 +90,7 @@ def check_paths(base):
 
 def pack(base,repl,assets):
     mem=io.BytesIO()
+    displays=inlays.workstation_atlas()
     def write(z,k,blob):
         assert k not in z.NameToInfo,k
         zi=zipfile.ZipInfo(k,date_time=(2026,1,1,0,0,0))
@@ -100,12 +101,12 @@ def pack(base,repl,assets):
             k=entry.filename
             vhv=re.fullmatch(r'sp_(?:hdr_)?(\d+)\.vhv',k,re.I)
             if vhv and int(vhv[1]) in repl:continue
-            # Refresh the screen pixels on the observation desks without
-            # touching their collision, model, material or light samples.
-            if k==screens.ATLAS:
-                write(z,k,inlays.workstation_atlas())
+            # Update both the atlas and its gain without touching the model or lighting.
+            if k in displays:
+                write(z,k,displays.pop(k))
             else:
                 write(z,k,base.zip.read(entry))
+        assert not displays, 'Observation desk material missing from the base map'
         for k,path in files():write(z,k,path.read_bytes())
         for k,v in sorted(assets.items()):write(z,k,v)
         print(len(z.NameToInfo),'packed assets',flush=True)

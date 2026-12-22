@@ -106,33 +106,37 @@ def interior_views(root):
     assert abs(offset)<.002*w,('Off-centre niche planter',offset)
     print(f'12 window views, three storage walls, two planted maple courts and a planter offset of {offset:.1f} pixels at {w}px')
 
-def readout(rgb,u,v,dx,dy,pale,label):
+def readout(rgb,u,v,dx,dy,label):
     """Sample an interior rectangle so the frame cannot pass as a lit trace."""
     h,w=rgb.shape[:2]
     panel=rgb[round((v-dy)*h):round((v+dy)*h),round((u-dx)*w):round((u+dx)*w)]
     value=panel.mean(axis=2)
     lo,mid,hi=np.percentile(value,[3,50,97])
-    if label[0].startswith(('fitpump','fitcabinet')):
-        assert 26.<mid<98. and hi-mid>50.,(label,'blank or overlit dial',lo,mid,hi)
-        return
     r,g,b=panel.astype(np.int16).transpose(2,0,1)
-    assert (g>r+15.).mean()>.55 and (b>g+43.).mean()<.04,(label,'wrong glass tint')
-    assert hi-lo>54. and hi>138.,(label,'blank glass or lost highlight',lo,hi)
-    if pale:
-        assert 150.<mid<219. and mid-lo>42.,(label,'missing leaf or globe',lo,mid)
-    else:
-        assert 79.<mid<166. and hi-mid>28.,(label,'missing water or reflection',mid,hi)
+    leaf=(g>b+25)&(g>r+5)
+    frost=(g-b<25)&(value>140)
+    assert (b>r+10).mean()<.025 and .11<leaf.mean()<.60,(label,'wrong glass tint')
+    assert .35<frost.mean()<.88 and 143.<mid<213.,(label,'missing frosted background',mid)
+    assert hi-lo>48. and hi>162. and hi<224.,(label,'blank glass or clipped highlight',lo,hi)
+    if label[0].startswith(('fitpump','fitcabinet')):
+        # The crop is inside the bezel. The spray is on the left and the
+        # darker, higher-contrast load graph occupies the right half.
+        split=panel.shape[1]//2
+        assert .06<leaf[:,:split].mean()<.26 and .15<leaf[:,split:].mean()<.36,(
+            label,'missing bamboo or electrical load graph')
+        assert .07<(value[:,split:]<126.).mean()<.35 and .68<frost.mean()<.88,(
+            label,'missing or obsolete cabinet display')
 
 
 def screens(root,spawn=False):
     """Check for readouts on the actual 2:1 glass in IT, the lobby and spawn."""
     stations={
-        'readouts':[(.274,.691,.043,.033,True),(.641,.670,.026,.023,False)],
-        'lowguide':[(.506,.781,.011,.010,False),(.573,.778,.010,.009,True)],
+        'readouts':[(.274,.691,.043,.033),(.641,.670,.026,.023)],
+        'lowguide':[(.506,.781,.011,.010),(.573,.778,.010,.009)],
     }
     if spawn:
-        stations={key:[(.440,.662,.010,.009,False),(.514,.663,.011,.010,True),
-                       (.599,.664,.012,.010,False)] for key in ('briefred','briefblu')}
+        stations={key:[(.440,.662,.010,.009),(.514,.663,.011,.010),
+                       (.599,.664,.012,.010)] for key in ('briefred','briefblu')}
     for key,points in stations.items():
         with Image.open(root/(key+'.png')) as im:
             rgb=np.asarray(im.convert('RGB'))
@@ -178,42 +182,65 @@ def station_views(frame,team):
     """Cover every visible console once. Check both pump banks, including the solid BLU cabinets."""
     # Centers and internal half-extents in 16:9 photos at the itfix poses.
     tests={
-        'station':[(.274,.691,.043,.033,True),(.641,.670,.026,.023,False)],
-        'lobby':[(.374,.526,.026,.020,False),(.548,.523,.024,.020,True)],
-        'brief':[(.335,.535,.018,.014,False),(.471,.535,.018,.014,True),
-                 (.609,.535,.018,.014,False)],
-        'watch':[(u,.522,.054,.027,False) for u in (.234,.411,.589,.766)],
-        'rear':[(u,.532,.076,.040,False) for u in (.298,.702)],
-        'forward':[(.5,.514,.040,.016,False)],
-        'locker':[(locker_alignment(frame('fitlocker'+team),'fitlocker'+team),.489,.040,.016,False)],
-        'cabinet':[(.435,.452,.031,.026,False)],
+        'station':[(.274,.691,.043,.033),(.641,.670,.026,.023)],
+        'lobby':[(.374,.526,.026,.020),(.548,.523,.024,.020)],
+        'brief':[(.335,.535,.018,.014),(.471,.535,.018,.014),
+                 (.609,.535,.018,.014)],
+        'watch':[(u,.522,.054,.027) for u in (.234,.411,.589,.766)],
+        'rear':[(u,.532,.076,.040) for u in (.298,.702)],
+        'forward':[(.5,.514,.040,.016)],
+        'locker':[(locker_alignment(frame('fitlocker'+team),'fitlocker'+team),.489,.040,.016)],
+        'cabinet':[(.435,.452,.031,.026)],
     }
-    tests['pump']=[(u,.499,.023,.020,False) for u in (.423,.577)]
+    tests['pump']=[(u,.499,.023,.020) for u in (.423,.577)]
     for label,boxes in tests.items():
         key='fit'+label+team
         rgb=frame(key)
         for area in boxes:
             readout(rgb,*area,(key,area[0]))
-            if label in ('pump','cabinet'):
-                u,v,dx,dy,_=area
-                h,w=rgb.shape[:2]
-                chart=rgb[round((v-dy)*h):round((v+dy)*h),round((u-dx)*w):round((u+dx)*w)]
-                assert np.percentile(np.ptp(chart,axis=2),97)<28.,(key,'coloured dial on service box')
-                assert .12<(chart.mean(axis=2)>110).mean()<.45,(key,'missing service graph')
         if label=='brief':
             h,w=rgb.shape[:2]
-            # Separate the pale land, tinted ocean and small point lights
-            # within the projection, avoiding the rolled frame and consoles.
+            # Sample inside the chart to avoid counting the rolled frame
+            # or the smaller consoles as part of the frosted ocean.
             board=rgb[round(.055*h):round(.45*h),round(.34*w):round(.66*w)].astype(np.int16)
             r,g,b=board.transpose(2,0,1)
             land=(g>b+30.)
-            sea=(b>r+30.)
+            sea=(g<b+24.)&(r>160)
             assert .21<land.mean()<.39 and .55<sea.mean()<.76,(key,'missing land or sea')
             low,high=np.percentile(board.mean(axis=2),[5,95])
             assert low>74. and high-low>50.,(key,'low map contrast',low,high)
-            lights=(b>195)&(g>195)&(r>187)
-            assert .0004<lights.mean()<.025,(key,'missing lights or clipped screen')
+            assert (b>r+10).mean()<.01 and (r>228).mean()<.005,(key,'tinted or clipped screen')
     return sum(map(len,tests.values()))
+
+
+def cabinets(run):
+    """Check all three cabinet meshes after static lighting, at the same distance."""
+    from mid.registration import poses
+    root,log=capture(run)
+    assert 'Server shutting down' in log and '"fov_desired" = "90"' in log
+    eyes=poses(run,'cabinets')
+    panels=[k for k in eyes if k.startswith('panel')]
+    assert len(panels)==14
+    images(root,eyes)
+    for key in panels:
+        # A 31.92 x 15.42 unit insert at 72 units, directly facing the eye.
+        with Image.open(root/(key+'.png')) as im:
+            w,h=im.size
+            scale=w*3/(8*72)
+            dx,dy=round(15.96*scale),round(7.71*scale)
+            rect=(w//2-dx,h//2-dy,w//2+dx,h//2+dy)
+            panel=np.asarray(im.crop(rect).convert('RGB'),dtype=np.int16)
+        light=panel.mean(2)
+        mid=np.median(light)
+        green=panel[:,:,1]-panel[:,:,2]>28
+        assert 153<mid<210 and green[-dy//6:].mean()>.75,(key,'missing lime sill')
+        assert .08<green[:round(dy*1.6),:dx].mean()<.30,(key,'missing bamboo')
+        # Count separated strokes above and below the shorter marks.
+        sample=light[[round(dy*y) for y in (.60,1.24)],round(dx*.93):round(dx*1.81)]
+        bars=sample<mid-40
+        counts=(bars[:,1:] & ~bars[:,:-1]).sum(1)
+        assert counts.tolist()==[1,7],(key,'unreadable or reversed load graph',counts)
+    print('14 cabinet displays verified on RED and BLU, including the two solid pump cabinets')
 
 
 def interiors(run):
@@ -271,7 +298,7 @@ def spawn_views(root):
             assert 125<rgb.mean()<195,(key,side,'room brightness',rgb.mean())
             band=(rgb[:,:,1]-rgb[:,:,2]>65).mean()
             assert .055<band<.25,(key,side,'green band or garden',band)
-            # Exclude the teal map and lockers from the skylight mask.
+            # Exclude the chart and lockers from the skylight mask.
             r,g,b=rgb.transpose(2,0,1)
             sky=((b-r>70)&(b-g>25)).mean()
             assert lo<=sky<hi,(key,side,'window coverage',sky)
@@ -638,6 +665,7 @@ if __name__=='__main__':
     mode=args.add_mutually_exclusive_group()
     mode.add_argument('--demo',action='store_true')
     mode.add_argument('--cameras',action='store_true')
+    mode.add_argument('--cabinets',action='store_true')
     mode.add_argument('--interiors',action='store_true')
     mode.add_argument('--roof',action='store_true')
     mode.add_argument('--climb',action='store_true')
@@ -646,6 +674,7 @@ if __name__=='__main__':
     ns=args.parse_args()
     if ns.demo:demo(ns.run)
     elif ns.cameras:cameras(ns.run)
+    elif ns.cabinets:cabinets(ns.run)
     elif ns.interiors:interiors(ns.run)
     elif ns.roof:roof(ns.run)
     elif ns.climb:climb(ns.run)

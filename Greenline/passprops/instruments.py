@@ -3,15 +3,15 @@ import math
 import numpy as np
 import booth
 from textiles import write_model_texture
-from passages import screens
+from passages import bamboo, screens
 
 
 def materials():
-    write_model_texture('pc_scope_0',screens.signal(),clamp=True,plus=screens.LIGHT)
-    write_model_texture('pc_scope_2',screens.status(),clamp=True,plus=screens.GAIN)
-    write_model_texture('pc_chart',screens.cabinet(),clamp=True,plus=screens.LIGHT)
-    write_model_texture('pc_water',screens.boiler(),clamp=True,plus=screens.GAIN)
-    write_model_texture('pc_level',screens.level(),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_scope_0',bamboo.desk('pc_scope_0'),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_scope_2',bamboo.desk('pc_scope_2'),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_chart',screens.cabinet(),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_water',bamboo.desk('pc_water'),clamp=True,plus=screens.GAIN)
+    write_model_texture('pc_level',bamboo.fluid_level(),clamp=True,plus=screens.GAIN)
 
 
 def service():

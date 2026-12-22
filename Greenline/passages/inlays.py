@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 import textiles
-from passages import joinery,screens
+from passages import bamboo,joinery,screens
 
 ROOT=Path(__file__).resolve().parents[1]
 # Width and height in texels, then the two nominal texel densities.
@@ -65,8 +65,7 @@ def coastlines():
 
 def telemetry():
     # The original IT display is 208 by 102 on both sides.
-    from passages.aero import island
-    return island()
+    return bamboo.it_glass()
 
 
 def paint(base,name):
@@ -107,8 +106,9 @@ def workstation_atlas():
     saved=textiles.MATROOT
     try:
         textiles.MATROOT=ROOT/'build/passages/inlays/materials'
-        name=textiles.MODEL+'sp_telemetry'
-        return textiles.vtf(name,screens.workstations(),clamp=True).read_bytes()
+        textiles.write_model_texture('sp_telemetry',bamboo.observation(),clamp=True,plus=screens.GAIN)
+        return {key:(textiles.MATROOT.parent/key).read_bytes()
+                for key in (screens.ATLAS,screens.ATLAS_VMT)}
     finally:
         textiles.MATROOT=saved
 
@@ -130,7 +130,7 @@ def assets(s,base):
             if single:
                 shader='UnlitGeneric' if key=='telemetry' else 'LightmappedGeneric'
                 settings={'$basetexture':name,'$surfaceprop':'metal'}
-                if key=='telemetry':settings['$color2']='[1.14 1.14 1.14]'
+                if key=='telemetry':settings['$color2']=bamboo.WALL_POWER
                 textiles.write_vmt(name,shader,settings)
                 vmt=fn.with_suffix('.vmt').read_bytes()
             else:
