@@ -39,6 +39,10 @@ def verify():
     assert ids and len(ids) == len(rows)
     assert {'mid', 'glasshouse', 'stairgarden', 'brookblu', 'lobbywide', 'lastcheck',
             'terracered', 'terraceblu', 'spireupper', 'spirechoke', 'courtred', 'fitexitred'} <= ids
+    # The website restores dynamic models in copied cameras for exactly these keys.
+    assert {key for key in ids if key.startswith('pad')} == {
+        'padredlast', 'padredsecond', 'padmid', 'padblusecond', 'padblulast'
+    }
     expected = set()
     previous = 0
     for row in rows:
@@ -88,6 +92,7 @@ def verify():
         if url.startswith(('shots/', 'thumbs/', 'app.js', 'photos.js')):
             assert urlsplit(url).query == 'v=' + version[1:], url
     assert REPO + '/releases/tag/' + version in page.urls
+    assert REPO + '/blob/main/RESKINNING.md' in page.urls
     profile = (ROOT / 'Greenline/profile_build.py').read_text(encoding='utf8')
     assert re.search(r"'[0-9a-f]{64}':\s*'" + re.escape(version) + "'", profile)
     app = (SITE / 'app.js').read_text(encoding='utf8')
@@ -101,7 +106,7 @@ def verify():
             assert set(values) == {'All'} | {row['area'] for row in rows}
         else:
             assert set(values) <= ids, name
-    for file in [ROOT / 'README.md', SITE / 'README.md', *sorted((ROOT / 'Greenline').glob('*/README.md')),
+    for file in [ROOT / 'README.md', ROOT / 'RESKINNING.md', SITE / 'README.md', *sorted((ROOT / 'Greenline').glob('*/README.md')),
                  ROOT / 'Greenline/mid/Quick start.md']:
         for key in re.findall(re.escape(BASE) + r'#view/([a-z0-9]+)', file.read_text(encoding='utf8')):
             assert key in ids, (file, key)

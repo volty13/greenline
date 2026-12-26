@@ -13,11 +13,11 @@
   const revision = '?v=' + release.slice(1);
   const path = (id, suffix = '') => 'shots/' + id + suffix + '.webp' + (suffix ? '' : revision);
   const photos = new Map(PHOTOS.map(photo => [photo.id, photo]));
-  const features = ['mid', 'readouts', 'spireupper', 'glasshouse', 'courtred', 'spirechoke', 'lastcheck'];
+  const features = ['mid', 'padblusecond', 'readouts', 'spireupper', 'glasshouse', 'courtred', 'spirechoke', 'lastcheck'];
   const first = [
-    'mid', 'readouts', 'glasshouse', 'lastcheck', 'spireupper', 'spirechoke',
+    'mid', 'padblusecond', 'readouts', 'glasshouse', 'padredlast', 'lastcheck', 'spireupper', 'spirechoke',
     'courtred', 'fitbriefred', 'stairgarden', 'terraceblu', 'labnear', 'freight',
-    'console', 'fitwatchred', 'brookblu',
+    'console', 'padmid', 'fitwatchred', 'padredsecond', 'brookblu', 'padblulast',
     'lobbywide', 'glazing', 'spawnwinred', 'spiresplit', 'north', 'flankview',
     'medbay', 'briefblu', 'chokeblu', 'capture', 'upperwell', 'bridgeglass',
   ];
@@ -273,7 +273,11 @@
     byId('feedback').textContent = copied ? success : 'Copy the selected text below.';
     if (copied) cameraTimer = setTimeout(hint, 4200);
   }
-  byId('copyCamera').onclick = () => copyView(group[index].camera,
+  // F7 hides moving models. The five pad photos were taken with them back on.
+  function cameraCommand(photo) {
+    return photo.camera + (photo.id.startsWith('pad') ? '; r_drawothermodels 1; r_shadows 1' : '');
+  }
+  byId('copyCamera').onclick = () => copyView(cameraCommand(group[index]),
     'Camera copied. In the Greenline profile, use F7 as Soldier, then paste into the F10 console.');
   byId('copyLink').onclick = () => copyView('https://volty13.github.io/greenline/' + hashFor(group[index], mode),
     'Public link copied.');

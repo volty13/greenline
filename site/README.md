@@ -6,14 +6,16 @@
 
 - Choose an area, then open a view. Select **Stock TF2** and drag the divider to compare Process with Greenline. **Previous** shows an earlier development pass where one is available.
 - Use the arrow keys to browse. When the divider has focus, the arrows adjust the split. Escape closes the viewer.
-- **Copy camera** copies only the position and angles. In the [optional practice profile](../Greenline/README.md#optional-windows-launcher), play as Soldier, press F7, then paste into the F10 console. F9 returns to mid.
+- **Copy camera** copies only the position and angles. In the [optional practice profile](../Greenline/README.md#optional-windows-launcher), play as Soldier, press F7, then paste into the F10 console. F9 returns to mid. To see the five physical pads and holograms in photo mode, also enter `r_drawothermodels 1` and `r_shadows 1`. The gallery copies only camera coordinates.
 - The link button shares a specific view and comparison. For example, [stock and Greenline at Last](https://volty13.github.io/greenline/#view/lastcheck/stock) opens with the divider active.
 
 ## Files
 
-All 149 comparisons show the [v2.0.1 release](https://github.com/volty13/greenline/releases/tag/v2.0.1) beside stock Process F12 from the same camera. Both sides are 2560 × 1440 TF2 captures. For 135 of these views you can also select **Previous** to see an earlier development build. Two camera angles appear twice to preserve different earlier versions of the IT gallery and mid resupply room.
+All 154 comparisons show the [v2.0.2 release](https://github.com/volty13/greenline/releases/tag/v2.0.2) beside stock Process F12 from the same camera. Both sides are 2560 × 1440 TF2 captures. For 135 of these views you can also select **Previous** to see an earlier development build. Two camera angles appear twice to preserve different earlier versions of the IT gallery and mid resupply room.
 
-The [walkway](https://volty13.github.io/greenline/#view/glazing/stock), [side gate](https://volty13.github.io/greenline/#view/spiregate/stock), [Bamboo Glass consoles](https://volty13.github.io/greenline/#view/readouts/stock) and [briefing room](https://volty13.github.io/greenline/#view/fitbriefred/stock) also appear in the [project README](https://github.com/volty13/greenline#greenline-2). Those four PNGs in `v2/` come from the same capture session. The [cabinet close-up](v2/cabinet.png) comes from an additional in-game check of all 14 electrical displays on the same BSP.
+The five new views show [RED Last](https://volty13.github.io/greenline/#view/padredlast/stock), [RED second](https://volty13.github.io/greenline/#view/padredsecond/stock), [mid](https://volty13.github.io/greenline/#view/padmid/stock), [BLU second](https://volty13.github.io/greenline/#view/padblusecond/stock) and [BLU Last](https://volty13.github.io/greenline/#view/padblulast/stock) with the dynamic bases visible. When you copy a camera for one of these views, the command restores dynamic models and shadows after F7 hides them. The holograms rotate independently. The [reskinning guide](https://github.com/volty13/greenline/blob/main/RESKINNING.md) explains how the lighting follows each location.
+
+The [walkway](https://volty13.github.io/greenline/#view/glazing/stock), [side gate](https://volty13.github.io/greenline/#view/spiregate/stock), [Bamboo Glass consoles](https://volty13.github.io/greenline/#view/readouts/stock) and [briefing room](https://volty13.github.io/greenline/#view/fitbriefred/stock) also appear in the [project README](https://github.com/volty13/greenline#greenline-2). Those four PNGs in `v2/` come from the same capture session. The [cabinet close-up](v2/cabinet.png) comes from an additional in-game check of all 14 electrical displays on v2.0.1, whose cabinet textures are unchanged in v2.0.2. The [close-up at mid](v2/pad-detail.png) and the [RED](v2/deck-red.png) and [BLU](v2/deck-blu.png) floor checks are from the v2.0.2 point inspection.
 
 `photos.js` lists each camera ID, area, title, position, angles and availability of an earlier build. `shots/` holds the full images and `thumbs/` holds the 768 × 432 previews. No account data or demo files are required.
 
@@ -24,7 +26,7 @@ Use the [project Python setup](https://github.com/volty13/greenline/blob/main/Gr
 Start in the Greenline source directory with Steam open and TF2 closed. Use a fresh session name each time.
 
 ```powershell
-& $py -B .\passages\showcase.py gallery200 --refresh
+& $py -B .\passages\showcase.py gallery202 --refresh
 & $py -B .\passages\verify_showcase.py
 ```
 

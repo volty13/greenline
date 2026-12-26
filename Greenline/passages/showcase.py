@@ -93,16 +93,29 @@ def showcase_pairs(run, stock):
                                           for name in (run + 'x', stock)]
 
 
+# The practice clean view hides prop_dynamic bases and their holograms.
+# Keep the same switch for each location on both sides of a comparison.
+POINT_VIEWS = {'padredlast','padredsecond','padmid','padblusecond','padblulast'}
+
+
 def camera_route(rows):
     """Replay the published poses, including camera IDs retired from newer QA routes."""
     lines = ['# All public Greenline cameras at 2560x1440. Use a Soldier.']
     number = r' -?(?:[0-9]*\.)?[0-9]+'
     assert rows and len({row['id'] for row in rows}) == len(rows)
+    models = False
     for i, row in enumerate(rows):
         key, cmd = row['id'], row['camera']
         assert re.fullmatch('[a-z0-9]+', key)
         assert re.fullmatch('setpos_exact' + number*3 + '; setang' + number*3, cmd)
-        lines.append(key + ':' + ('r_shadows 0;' if not i else '') + cmd.replace('; ', ';'))
+        live = key in POINT_VIEWS
+        if live != models:
+            switch = f';r_drawothermodels {int(live)};r_shadows {int(live)}'
+        else:
+            switch = ''
+        prefix = 'r_shadows 0;' if not i and not live else ''
+        lines.append(key + ':' + prefix + cmd.replace('; ', ';') + switch)
+        models = live
     return '\n'.join(lines) + '\n'
 
 

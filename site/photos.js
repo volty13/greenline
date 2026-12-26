@@ -1041,5 +1041,40 @@ const PHOTOS = [
     "title": "BLU approach",
     "camera": "setpos_exact -2920 -848 576.03; setang 0.96 -144 0",
     "previous": false
+  },
+  {
+    "id": "padredlast",
+    "area": "Last",
+    "title": "RED last point",
+    "camera": "setpos_exact 3300 1390 665.25; setang 15 -24.624 0",
+    "previous": false
+  },
+  {
+    "id": "padredsecond",
+    "area": "Second",
+    "title": "RED second point",
+    "camera": "setpos_exact 1621 1874 840.25; setang 4 81.89 0",
+    "previous": false
+  },
+  {
+    "id": "padmid",
+    "area": "Mid",
+    "title": "Mid in shadow",
+    "camera": "setpos_exact -245 -26 543; setang 12.5 6.082 0",
+    "previous": false
+  },
+  {
+    "id": "padblusecond",
+    "area": "Second",
+    "title": "BLU second point",
+    "camera": "setpos_exact -1740 -1930 869; setang 17.5 -72.833 0",
+    "previous": false
+  },
+  {
+    "id": "padblulast",
+    "area": "Last",
+    "title": "BLU last point",
+    "camera": "setpos_exact -3300 -1390 665; setang 15 155.376 0",
+    "previous": false
   }
 ];
