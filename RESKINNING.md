@@ -294,6 +294,36 @@ Get-FileHash -LiteralPath $final -Algorithm SHA256
 
 A quick development bake can omit final lighting work. Use the full yard build for sign-off. The [packer](Greenline/packsize/pack.py) checks logical lump contents and embedded files after compression. Record both the packed hash and the build revision. A checksum confirms which download you have. It cannot establish how a frame looks.
 
+### Why a fresh build can have a different hash
+
+Use the published SHA-256 to verify a **download**. A clean local build can produce a different hash even from the same commit. In the v2.0.2 clean build, all 62 regular BSP sections and four game records matched. Of 4,153 embedded files, 3,763 matched byte for byte. The only differences were small ranges in 390 `models/greenline/ph_*.mdl` files produced by the [hardware compiler pass](Greenline/second/hardware.py). Their QC and SMD inputs, VVD and VTX files and internal model checksums matched. Compiling `ph_0006` three times from the same inputs also gave three distinct MDL byte streams.
+
+To locate differences, keep the verified download at `build/inputs/greenline-v2.0.2.bsp` as in the [launcher instructions](Greenline/README.md#optional-windows-launcher). Run this after `yards.py`. It reads the published BSP and your raw build without writing to either. You can compare the contents before waiting for compression.
+
+```powershell
+@'
+from collections import Counter
+from pathlib import Path
+import sys
+sys.path[:0] = [str(Path.cwd()), str(Path.cwd() / 'kit')]
+from room import VMap
+
+release = VMap(Path('build/inputs/greenline-v2.0.2.bsp'))
+build = VMap(Path('build/second/cp_process_f12.bsp'))
+print('Changed regular lumps', [i for i in range(64) if i not in (35, 40)
+                                and release.lumps[i] != build.lumps[i]])
+print('Game records match', release.gl == build.gl)
+a, b = release.zip, build.zip
+before, after = set(a.namelist()), set(b.namelist())
+print('Removed', len(before - after), 'added', len(after - before))
+changed = sorted(k for k in before & after if a.read(k) != b.read(k))
+print('Changed files', Counter(Path(k).suffix for k in changed))
+print('First five', changed[:5])
+'@ | & $py -B -
+```
+
+Treat this as a way to narrow the investigation. A change to a model can also be real. Inspect the inputs, the matching vertex files, the model checks and a paired capture. If you did not intend to change the map, investigate differences in geometry, game records, lighting or textures before publishing. The packer should always report a byte match between a given raw build and its own packed contents.
+
 ### Matched practice shots
 
 Use the optional profile resources, Steam running and TF2 closed. The local harness creates a throwaway game directory in `build/tf`. Keep anything you need elsewhere. Run one capture at a time with a fresh lowercase name. Use only trusted camera files. Route entries contain console commands.
