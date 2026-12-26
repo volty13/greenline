@@ -13,8 +13,7 @@ ROOT=HERE.parent
 sys.path[:0]=[str(ROOT),str(ROOT/'kit')]
 import textiles
 from textiles import mix,sm,gauss
-from midcargo.livery import Paint
-from secondpoint import point
+from secondpoint import capture, point
 from validation.assets import check_vtf
 
 WHITE=(227,231,228)
@@ -23,7 +22,6 @@ PEARL=(205,216,218)
 ALLOY=(133,153,154)
 SLATE=(62,83,83)
 LIME=(152,198,13)
-LEAF=(107,156,20)
 
 
 def spec(k):
@@ -96,8 +94,7 @@ def pad(x,y):
     base+=(seam(u,.27)+seam(v,.27))[...,None]*.56
     base=mix(base,SLATE,between(edge,-.84,10.))
     base=mix(base,LIME,between(edge,.05,8.35))
-    # A quiet graphite channel and a recessed white annulus sit outside
-    # the dynamic control point base, which retains its stock ownership skin.
+    # Keep the outline legible in photo mode, when the moving base is hidden.
     base=mix(base,ALLOY,sm(87.8,87.1,r))
     base=mix(base,IVORY,sm(85.2,84.8,r))
     base=mix(base,SLATE,sm(78.1,77.7,r))
@@ -113,13 +110,7 @@ def pad(x,y):
 
 
 def deck():
-    image=field('sq_pad',pad)
-    icon=Paint(256,256,(-32,-32,32,32))
-    icon.leaf(-26,-25,52,1,2)
-    colors=np.array([(*PEARL,0),(*LEAF,255),(*LIME,255)],'u1')
-    ink=Image.fromarray(colors[np.asarray(icon.mask)]).resize((256,256),Image.Resampling.LANCZOS)
-    image.paste(ink,(896,896),ink)
-    save('sq_pad',image)
+    save('sq_pad',field('sq_pad',pad))
 
 
 def wall(x,y):
@@ -185,3 +176,4 @@ if __name__=='__main__':
     graphics()
     panels()
     deck()
+    capture.emit(textiles.MATROOT)

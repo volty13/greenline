@@ -1,0 +1,60 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/greenline/sq_capture_blue"
+    "$model" "1"
+    "$surfaceprop" "metal"
+    "$selfillum" "1"
+    "$detail" "models/greenline/sq_capture_light"
+    "$detailscale" "1"
+    "$detailblendmode" "0"
+    "$detailblendfactor" "1"
+    "$detailframe" "0"
+    "$entityorigin" "[1664 0 0]"
+    "$westend" "-2500"
+    "$west" "-1000"
+    "$east" "1000"
+    "$eastend" "2500"
+    "$yard" "0"
+    "$center" "1"
+    "$redlast" "2"
+    "$blulast" "3"
+    "$first" "0"
+    "$next" "0"
+    "$third" "0"
+    "Proxies"
+    {
+        "EntityOrigin" {}
+        "LessOrEqual"
+        {
+            "srcVar1" "$entityorigin"
+            "srcVar2" "$westend"
+            "lessEqualVar" "$blulast"
+            "greaterVar" "$yard"
+            "resultVar" "$first"
+        }
+        "LessOrEqual"
+        {
+            "srcVar1" "$entityorigin"
+            "srcVar2" "$west"
+            "lessEqualVar" "$first"
+            "greaterVar" "$center"
+            "resultVar" "$next"
+        }
+        "LessOrEqual"
+        {
+            "srcVar1" "$entityorigin"
+            "srcVar2" "$east"
+            "lessEqualVar" "$next"
+            "greaterVar" "$yard"
+            "resultVar" "$third"
+        }
+        "LessOrEqual"
+        {
+            "srcVar1" "$entityorigin"
+            "srcVar2" "$eastend"
+            "lessEqualVar" "$third"
+            "greaterVar" "$redlast"
+            "resultVar" "$detailframe"
+        }
+    }
+}

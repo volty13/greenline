@@ -120,7 +120,7 @@ def world_box(local, transform):
 TEX = re.compile(r'(?im)^\s*"?\$(basetexture2?|envmap|envmapmask|normalmap|bumpmap2?|detail|selfillummask|phongexponenttexture)"?\s+"?([^"\s]+)')
 
 
-def check_assets(base, new, models, retired, folders, stats, warn, *, sky_files=(), lamp_files=()):
+def check_assets(base, new, models, retired, folders, stats, warn, *, sky_files=(), lamp_files=(), point_files=()):
     """Resolve the actual packed names first. Optional loose paths support development builds."""
     original = {pathkey(e.filename): e for e in base.zip.infolist()}
     packed = {pathkey(e.filename): e for e in new.zip.infolist()}
@@ -164,7 +164,8 @@ def check_assets(base, new, models, retired, folders, stats, warn, *, sky_files=
             warn(f'{k} still present for a replaced prop')
     extra = set(packed).difference(original)
     for k in extra:
-        require((k in sky_files or k in lamp_files or k.startswith(('materials/greenline/', 'materials/models/greenline/', 'models/greenline/')))
+        require((k in sky_files or k in lamp_files or k in point_files or
+                 k.startswith(('materials/greenline/', 'materials/models/greenline/', 'models/greenline/')))
                 and Path(k).suffix in ('.vmt', '.vtf', '.mdl', '.vtx', '.vvd', '.phy'), f'Unexpected asset in pak {k}')
     custom = extra.union(loose)
     textures = {}

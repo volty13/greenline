@@ -16,7 +16,7 @@ from validation import check
 from validation.assets import check_assets,require
 from passages import probes,replay
 from second import daylight,shadows,choke,hardware
-from secondpoint import point
+from secondpoint import point,capture
 from secondground import ground
 
 
@@ -38,6 +38,26 @@ def overlays(base,new):
     require({86,88}<=point.retired() and len(point.repainted())==6,
             'High logo panels are still visible')
     return changes
+
+
+def control_points(base,new,stats):
+    from secondpoint.verify import blank_deck,verify_bases
+    expected={'cp_red1_prop':'1','cp_red2_prop':'1','prop_cap_C':'0',
+              'cp_blu1_prop':'2','cp_blu2_prop':'2'}
+    bases=[e for e in new.ents if e.get('model')=='models/props_gameplay/cap_point_base.mdl']
+    require(len(bases)==5 and {e['targetname']:e['skin'] for e in bases}==expected,
+            'Wrong control point model or starting skin')
+    require(new.lumps[0]==base.lumps[0],'Control point logic or map entities changed')
+    require(not any('cappoint_' in f.lower() for f in new.zip.namelist()),
+            'Unexpected override of a floating team hologram')
+    verify_bases(new.zip.read)
+    blank_deck(new.zip.read('materials/greenline/sq_pad.vtf'),1024,1024)
+    for i,side in [(1232,-1),(1267,1)]:
+        axes=new.tinfo[new.faces[i]['tx'],:8].reshape(2,4)
+        uv=axes@np.array([1664*side,2176*side,768,1])
+        require(np.allclose(uv,np.rint(uv)),'Offset cap centre')
+        blank_deck(new.zip.read('materials/'+new.mats[i]+'.vtf'),*np.rint(uv).astype(int))
+    stats.append('5 control points, 3 base skins, 2 clear decks and original holograms')
 
 
 def check_hardware(game,new,rows,stats):
@@ -219,6 +239,7 @@ def verify(path):
     courtyard(new,stats)
     from passages.verify import readouts
     readouts(new)
+    control_points(base,new,stats)
     stats.append('Bamboo Glass materials checked on the finished map, including all 14 electrical panels')
     check_paint(s,base,new,keys,packs,stats)
     road_sheets=choke.pages(base)
@@ -241,7 +262,8 @@ def verify(path):
         return max(abs(p[0]),abs(p[1]))<5200 or (p[1]>4000 and p[2]>2568)
     models,retired=check.props(orig,new,stats,notes.append,allowed=approved)
     sky={k for k in base.zip.namelist() if k.startswith('materials/skybox/')}
-    check_assets(orig,new,models,retired,[],stats,notes.append,sky_files=sky,lamp_files=replay.LAMPS)
+    check_assets(orig,new,models,retired,[],stats,notes.append,sky_files=sky,lamp_files=replay.LAMPS,
+                 point_files=capture.OVERRIDES)
     for line in stats:print(line)
     for line in notes:print('REVIEW:',line)
     require(not notes,'Unresolved review notes')

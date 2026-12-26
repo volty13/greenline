@@ -1,0 +1,42 @@
+# Use the live models and local lights with the weapon and HUD out of view.
+redsecondview:setpos_exact 1676 1988 778.000;setang 19.8479 93.6522 0;r_drawothermodels 1;r_shadows 1
+redsecondlow:setpos_exact 1546 2174 731.000;setang 11.4950 0.9710 0
+redsecondabove:setpos_exact 1659 2176 864.000;setang 88.2430 0.0000 0
+blusecondview:setpos_exact -1676 -1988 778.000;setang 19.8479 -86.3478 0
+blusecondlow:setpos_exact -1546 -2174 731.000;setang 11.4950 -179.0290 0
+blusecondabove:setpos_exact -1659 -2176 864.000;setang 88.2430 180.0000 0
+middleview:setpos_exact -155 -38 490.000;setang 23.2048 13.8610 0
+middlelow:setpos_exact -119 -2 443.000;setang 11.4950 0.9710 0
+middleabove:setpos_exact -6 0 576.000;setang 88.2430 0.0000 0
+redlastview:setpos_exact 3388 1364 586.250;setang 21.3831 -28.9264 0
+redlastlow:setpos_exact 3422 1278 539.250;setang 11.4950 0.9710 0
+redlastabove:setpos_exact 3535 1280 672.250;setang 88.2430 0.0000 0
+blulastview:setpos_exact -3388 -1364 586.000;setang 21.3831 151.0736 0
+blulastlow:setpos_exact -3422 -1278 539.000;setang 11.4950 -179.0290 0
+blulastabove:setpos_exact -3535 -1280 672.000;setang 88.2430 180.0000 0
+redseconddeck:setpos_exact 1676 1988 778.000;setang 19.8479 93.6522 0;r_drawothermodels 0
+bluseconddeck:setpos_exact -1676 -1988 778.000;setang 19.8479 -86.3478 0;r_drawothermodels 0
+redlastdeck:setpos_exact 3535 1280 672.250;setang 88.2430 0.0000 0;r_drawothermodels 0
+blulastdeck:setpos_exact -3535 -1280 672.000;setang 88.2430 180.0000 0;r_drawothermodels 0
+middledeck:setpos_exact -6 0 576.000;setang 88.2430 0.0000 0;r_drawothermodels 0
+# Ground-level approach views
+midrun:setpos_exact 240 12 488;setang 11 -178 0;r_drawothermodels 1
+midrunhold:setpos_exact 240 12 488;setang 11 -178 0;r_drawothermodels 1
+redrun:setpos_exact 3094 1280 582;setang -3 0 0
+redrunhold:setpos_exact 3094 1280 582;setang -3 0 0
+blurun:setpos_exact -3094 -1280 582;setang -3 180 0
+blurunhold:setpos_exact -3094 -1280 582;setang -3 180 0
+# Normal dynamic point models with neutral and team ownership visible.
+redwide:setpos_exact 1621 1874 840.25;setang 4 81.89 0
+bluwide:setpos_exact -1621 -1874 840.25;setang 4 -98.11 0
+midwide:setpos_exact 359 3 498;setang 1.5 -179.523 0
+redlasthero:setpos_exact 3300 1390 665.25;setang 15 -24.624 0
+blulasthero:setpos_exact -3300 -1390 665;setang 15 155.376 0
+redsecondhero:setpos_exact 1740 1930 869;setang 17.5 107.167 0
+blusecondhero:setpos_exact -1740 -1930 869;setang 17.5 -72.833 0
+middlehero:setpos_exact -245 -26 543;setang 12.5 6.082 0
+# Change just one prop's lamp, leaving ownership and the actual point alone.
+# End with the initial neutral skin. This is a throwaway local QA session.
+lampred:setpos_exact -6 0 576;setang 88.2435 0 0;ent_fire prop_cap_C Skin 1
+lampblu:setpos_exact -6 0 576;setang 88.2435 0 0;ent_fire prop_cap_C Skin 2
+lampclear:setpos_exact -6 0 576;setang 88.2435 0 0;ent_fire prop_cap_C Skin 0

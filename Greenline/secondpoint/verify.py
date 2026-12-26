@@ -90,6 +90,59 @@ def audit(base,s,keys):
     return records
 
 
+def verify_bases(load):
+    """Check all three base skins. Only the small centre lens may change colour."""
+    from secondpoint import capture
+    light='materials/'+capture.LIGHT+'.vtf'
+    data=load(light)
+    assert check_vtf(data,light)==(512,512,False)
+    assert struct.unpack_from('<H',data,24)[0]==4 and data[56]==10
+    assert struct.unpack_from('<I',data,52)[0]==2
+    # Compare the four full-size lighting frames to their geometric sources.
+    # This catches a swapped skylight, a stale shadow or a bad frame stride.
+    shades=np.frombuffer(data,'u1')[-4*512*512*3:].reshape(4,512,512,3)
+    for baked,expected in zip(shades,capture.lighting(),strict=True):
+        assert np.array_equal(baked,expected),'Incorrect pad illumination'
+    pixels=[]
+    uv=(np.arange(1024, dtype='f')+.5)/1024
+    radius=np.hypot(uv[None,:]-.499494,uv[:,None]-.517732)/.004738
+    for suffix in ('','_red','_blue'):
+        key='models/greenline/sq_capture'+suffix
+        vmt=load('materials/models/props_gameplay/cap_point_base'+suffix+'.vmt').lower()
+        assert vmt.decode('ascii').splitlines()==capture.material(key).lower().splitlines()
+        path='materials/'+key+'.vtf'
+        raw=load(path)
+        assert check_vtf(raw,path)==(1024,1024,False)
+        assert struct.unpack_from('<I',raw,52)[0]==0 and raw[56]==11
+        img=np.frombuffer(raw,'u1')[-1024*1024*4:].reshape(1024,1024,4).astype('i2')
+        pixels.append(img)
+        r,g,b,glow=img.transpose(2,0,1)
+        green=(g>r+15)&(g>b+75)
+        assert green[(radius>70.5)&(radius<78.5)].all()
+        white=((radius>26)&(radius<58))|((radius>83)&(radius<97))
+        assert np.min(img[white,:3])>155 and np.ptp(img[white,:3],axis=1).max()<20
+        assert np.median(img[white,:3])>190 and not green[white].any()
+        # An even fill on the enamel prevents the stock vertex lighting
+        # turning the top black at shallow angles. Keep the lamp brighter.
+        assert np.ptp(glow[radius>19])==0 and 80<=glow[0,0]<210
+        assert glow[radius<16].min()>=220
+        assert np.ptp(img[radius<10,:3],axis=0).max()<36
+    for skin in pixels[1:]:
+        assert np.array_equal(skin[radius>19],pixels[0][radius>19])
+    signal=np.stack([a[(radius>15)&(radius<16),:3].mean(0) for a in pixels])
+    assert np.ptp(signal[0])<50
+    assert signal[1,0]>signal[1,2]+100 and signal[2,2]>signal[2,0]+100
+
+
+def blank_deck(raw,u,v):
+    """Reject residual decals in the live or source floor beneath a dynamic pad."""
+    w,h=struct.unpack_from('<HH',raw,16)
+    assert 136<u<w-136 and 136<v<h-136
+    rgb=np.frombuffer(raw,'u1')[-w*h*3:].reshape(h,w,3)
+    patch=rgb[v-132:v+132,u-132:u+132]
+    assert np.ptp(patch,axis=2).max()<32 and patch.mean()>128,'Unexpected mark below point'
+
+
 def barrier(k,data,w,h):
     # Read the largest RGB888 mip and exclude the metal frame. Check that
     # only the olive stencil and short team rule colour the enamel.
@@ -118,6 +171,8 @@ def verify(audit_dir=None):
     keys=point.select(s)
     specs=point.specs()
     assert len(specs)==13
+    verify_bases(lambda name:(HERE/'tf'/name).read_bytes())
+    blank_deck((HERE/'tf/materials/greenline/sq_pad.vtf').read_bytes(),1024,1024)
     assert not list((HERE/'tf/materials/greenline').glob('sq_home_*'))
     for k,(name,w,h,us,vs) in specs.items():
         file=HERE/'tf/materials'/name

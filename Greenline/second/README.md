@@ -22,6 +22,7 @@ The working map lives in **build/second**. The self-contained playable BSP is **
 
 - [Ground](../secondground/ground.py) maps road edges and lawn pockets onto the original displacement mesh. The pickup shelf has a pale stone top.
 - [Point](../secondpoint/point.py) ties the painted deck to the six planes of each original capture trigger. The entrance numbers are projections on their original receivers.
+- [Capture pads](../secondpoint/capture.py) give all five bases a white enamel finish with one lime band. The inset light follows ownership. A shared detail texture carries the shadow at mid and the two skylight patterns at last. Its frame follows the location of the pad so the shadow stays in place after a capture. The original floating holograms, models and triggers stay in place. Both second decks are clear of logos even when the bases are hidden. Run `& $py -B .\secondpoint\paint.py` before `yards.py` to regenerate the finishes.
 - [Walls](../secondwalls/surfaces.py) share panel and stripe alignment across cuts. [Roof and door trim](../secondtrim/build.py) follows both choke walls through the 45° corners to the towers at mid. The [Mid roof meshes](../midrim/build.py) close the two taller crowns. The [final inspection](../validation/polish.py) checks their compiled edges and the finish on both sides of the moving shutters.
 - [Equipment](../secondprops/build.py) includes the receiver dish, white pipework and fence covers. [Glazing](../secondglass/build.py) frames the three windows of the day room. Seven ash slats reach the ceiling. The highest windows repeat the depth, mullions and ceiling light of the adjoining gallery. [Planting and rockwork](../secondgrove/build.py) follow the original yard silhouettes.
 - The sunlight bake uses the compiled pipe surfaces and curved rail joints to prevent gaps around bends. After editing those models, run `& $py -B .\secondprops\build.py` before `yards.py` to refresh `secondprops/casters.npy`. The extra triangles are used only during the bake.
@@ -37,12 +38,16 @@ The working map lives in **build/second**. The self-contained playable BSP is **
 TF2 must be closed before running a test. Use one session at a time with a fresh name. The test scripts use the separate offline profile in **build/tf**. The [second route](../qa/second.txt) includes the storage drums in the mid resupply rooms. The [ramp route](../qa/secondjoins.txt) covers both approaches in each team’s half, plus both IT panels. The [overview route](../qa/spirehero.txt) includes the day room and the view from each terrace. The [terrain route](../qa/terrainjoins.txt) covers the approaches and mid, and the [choke route](../qa/chokelight.txt) follows the shadow from the road to the crest.
 
 ```powershell
+& $py -B .\check_session.py padcheck --route controlpoints --mid-profile --width 2560 --second --packed
+& $py -B .\secondcam\pads.py padcheck
 & $py -B .\check_session.py yardscheck --route second --mid-profile --width 2560 --second --packed
 & $py -B .\check_session.py yardswalk --route secondwalk --mid-profile --width 1920 --second --packed
 & $py -B .\secondcam\check.py --photos yardscheck --walk yardswalk
 & $py -B .\check_session.py lastcheck --route lastwalk --mid-profile --width 1920 --second --packed
 & $py -B .\passages\check_play.py lastcheck --rollout
 ```
+
+The [control point cameras](../qa/controlpoints.txt) show each base from above, from the approach and at the rim. They also hide the bases for a clear view of both second decks. The last three shots cycle the centre lamp on the mid prop in the local test session.
 
 [Appearance checks](../secondcam/appearance.py) compare the asphalt, IT walls, 02 panels, barrel surface and camera registration across the yard routes. They also follow the light and lower stripe around the boiler, check both choke ledges and look for blocked windows or a gap above the ash slats. Run them with the shared name of the captured sessions before the route suffix.
 
